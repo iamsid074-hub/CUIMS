@@ -3,7 +3,6 @@ import {
   ChevronRight,
   MapPin,
   User,
-  Clock,
   CalendarCheck,
   Layers,
   GraduationCap,
@@ -35,7 +34,6 @@ function getAttendanceColor(pct) {
 
 export default function HomeScreen({ onNavigate }) {
   const currentClass = TODAY_CLASSES[0];
-  const nextClass = TODAY_CLASSES[1];
 
   return (
     <div style={{ padding: '8px 18px 34px', display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -76,7 +74,6 @@ export default function HomeScreen({ onNavigate }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'space-between',
             position: 'relative',
             zIndex: 1,
           }}
@@ -91,24 +88,6 @@ export default function HomeScreen({ onNavigate }) {
             }}
           >
             {currentClass.code}
-          </span>
-
-          <span
-            className="tabular"
-            style={{
-              fontSize: 11.5,
-              fontWeight: 700,
-              color: '#ffffff',
-              background: 'rgba(255, 255, 255, 0.18)',
-              border: '1px solid rgba(255, 255, 255, 0.24)',
-              padding: '4px 10px',
-              borderRadius: 999,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 5,
-            }}
-          >
-            <Clock size={12} color="#ffffff" /> 28 min left
           </span>
         </div>
 
@@ -198,38 +177,6 @@ export default function HomeScreen({ onNavigate }) {
             11:10 AM
           </span>
         </div>
-
-        {/* Subtle Divider */}
-        <div style={{ height: 1, background: 'rgba(255, 255, 255, 0.18)', marginTop: 14, marginBottom: 12 }} />
-
-        {/* Up Next Pill Button */}
-        <button
-          type="button"
-          onClick={() => onNavigate?.('timetable')}
-          style={{
-            width: '100%',
-            padding: '9px 12px',
-            borderRadius: 999,
-            border: '1px solid rgba(255, 255, 255, 0.22)',
-            background: 'rgba(255, 255, 255, 0.16)',
-            color: '#ffffff',
-            fontSize: 11.5,
-            fontWeight: 700,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: 6,
-            cursor: 'pointer',
-            position: 'relative',
-            zIndex: 1,
-          }}
-        >
-          <CalendarDays size={13.5} />
-          <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            UP NEXT – {nextClass.subject} at {nextClass.time.split(' – ')[0]} AM
-          </span>
-          <ChevronRight size={14} />
-        </button>
       </div>
 
       {/* Two Apple-Style Side-by-Side Pill Buttons */}
