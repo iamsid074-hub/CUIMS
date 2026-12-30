@@ -38,9 +38,10 @@ function BackBtn() {
 /* 1. ATTENDANCE */
 export function AttendanceScreen({ onBack }) {
   const [filter, setFilter] = useState('All');
-  const [expanded, setExpanded] = useState('25CSH-290');
+  const [expanded, setExpanded] = useState('25CSH-276');
   const [attendNext, setAttendNext] = useState(3);
   const [missNext, setMissNext] = useState(0);
+  const [detailSub, setDetailSub] = useState(null);
 
   const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.attended, 0);
   const totalDelivered = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.total, 0);
@@ -305,96 +306,303 @@ export function AttendanceScreen({ onBack }) {
               key={sub.code}
               style={{
                 background: '#ffffff',
-                borderRadius: 18,
-                padding: 15,
-                border: '1px solid #e4ecf7',
-                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+                borderRadius: 24,
+                padding: '18px 18px',
+                border: '1px solid #d2dff2',
+                boxShadow: '0 6px 18px rgba(15, 23, 42, 0.05)',
               }}
             >
+              {/* Normal Collapsed Header: Subject Name on top, Code + Classes Attended below, % + Arrow on right */}
               <div
                 onClick={() => setExpanded(isOpen ? null : sub.code)}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, cursor: 'pointer' }}
               >
-                <div>
-                  <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: '#0b63e5' }}>
-                    {sub.code}
-                  </div>
-                  <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>
+                <div style={{ minWidth: 0 }}>
+                  <div className="font-display" style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', lineHeight: 1.25 }}>
                     {sub.name}
                   </div>
-                  <div className="tabular" style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
-                    {sub.total > 0 ? `${sub.attended} / ${sub.total} classes attended` : 'No classes delivered yet'}
+                  <div className="tabular" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5, fontSize: 12.5 }}>
+                    <span style={{ fontWeight: 700, color: '#0b63e5' }}>{sub.code}</span>
+                    <span style={{ color: '#cbd5e1' }}>•</span>
+                    <span style={{ fontWeight: 500, color: '#64748b' }}>
+                      {sub.total > 0 ? `${sub.attended}/${sub.total} attended` : '0/0 attended'}
+                    </span>
                   </div>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <span className="tabular font-display" style={{ fontSize: 19, fontWeight: 800, color }}>
+
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+                  <span className="tabular font-display" style={{ fontSize: 20, fontWeight: 800, color }}>
                     {pct !== null ? `${pct}%` : '—'}
                   </span>
-                  {isOpen ? <ChevronUp size={17} color="#64748b" /> : <ChevronDown size={17} color="#64748b" />}
+                  <div
+                    style={{
+                      width: 30,
+                      height: 30,
+                      borderRadius: '50%',
+                      background: isOpen ? '#0b63e5' : '#eef4ff',
+                      color: isOpen ? '#ffffff' : '#0b63e5',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  </div>
                 </div>
               </div>
 
-              {isOpen && sub.total > 0 && (
-                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #eff4fb' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 5 }}>
-                      <Calculator size={14} color="#0b63e5" /> Predictor
-                    </span>
-                    <span
-                      className="tabular"
-                      style={{
-                        fontSize: 11.5,
-                        fontWeight: 700,
-                        padding: '3px 9px',
-                        borderRadius: 999,
-                        background: pred >= 75 ? '#ecfdf5' : '#fef2f2',
-                        color: pred >= 75 ? '#16a34a' : '#dc2626',
-                      }}
-                    >
-                      Projected: {pred}%
-                    </span>
-                  </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              {/* Expanded Dropdown: Detailed Breakdown + Predictor + VIEW ATTENDANCE */}
+              {isOpen && (
+                <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid #e6eef9' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     {[
-                      { label: 'Attend', val: attendNext, set: setAttendNext },
-                      { label: 'Miss', val: missNext, set: setMissNext },
-                    ].map((c) => (
+                      { label: 'Total Delv.', val: sub.total },
+                      { label: 'Total Attd.', val: sub.attended },
+                      { label: 'Duty Leave N P', val: 0 },
+                      { label: 'Duty Leave Others', val: 0 },
+                      { label: 'Medical Leave', val: 0 },
+                      { label: 'Eligible Delivered', val: sub.total },
+                      { label: 'Eligible Attended', val: sub.attended },
+                      {
+                        label: 'Eligible Percentage',
+                        val: pct !== null ? `${pct}%` : '—',
+                        highlight: color,
+                      },
+                    ].map((row) => (
                       <div
-                        key={c.label}
+                        key={row.label}
                         style={{
-                          padding: '8px 10px',
-                          borderRadius: 12,
-                          background: '#f4f7fb',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
+                          fontSize: 13,
                         }}
                       >
-                        <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>{c.label}</span>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <button
-                            onClick={() => c.set((v) => Math.max(0, v - 1))}
-                            style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
-                          >
-                            -
-                          </button>
-                          <span className="tabular" style={{ fontSize: 13, fontWeight: 700 }}>{c.val}</span>
-                          <button
-                            onClick={() => c.set((v) => v + 1)}
-                            style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
-                          >
-                            +
-                          </button>
-                        </div>
+                        <span style={{ fontWeight: 600, color: '#334155' }}>{row.label}</span>
+                        <span
+                          className="tabular"
+                          style={{
+                            fontWeight: 800,
+                            color: row.highlight || '#0f172a',
+                          }}
+                        >
+                          {row.val}
+                        </span>
                       </div>
                     ))}
                   </div>
+
+                  {sub.total > 0 && (
+                    <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid #eff4fb' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 5 }}>
+                          <Calculator size={14} color="#0b63e5" /> Predictor
+                        </span>
+                        <span
+                          className="tabular"
+                          style={{
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            padding: '3px 9px',
+                            borderRadius: 999,
+                            background: pred >= 75 ? '#ecfdf5' : '#fef2f2',
+                            color: pred >= 75 ? '#16a34a' : '#dc2626',
+                          }}
+                        >
+                          Projected: {pred}%
+                        </span>
+                      </div>
+                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                        {[
+                          { label: 'Attend', val: attendNext, set: setAttendNext },
+                          { label: 'Miss', val: missNext, set: setMissNext },
+                        ].map((c) => (
+                          <div
+                            key={c.label}
+                            style={{
+                              padding: '8px 10px',
+                              borderRadius: 12,
+                              background: '#f4f7fb',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                            }}
+                          >
+                            <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>{c.label}</span>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                              <button
+                                onClick={() => c.set((v) => Math.max(0, v - 1))}
+                                style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
+                              >
+                                -
+                              </button>
+                              <span className="tabular" style={{ fontSize: 13, fontWeight: 700 }}>{c.val}</span>
+                              <button
+                                onClick={() => c.set((v) => v + 1)}
+                                style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
+                              >
+                                +
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => setDetailSub(sub)}
+                    style={{
+                      marginTop: 14,
+                      width: '100%',
+                      height: 46,
+                      borderRadius: 999,
+                      border: 'none',
+                      background: 'linear-gradient(135deg, #094ec0 0%, #0b63e5 100%)',
+                      color: '#ffffff',
+                      fontSize: 13,
+                      fontWeight: 800,
+                      letterSpacing: '0.04em',
+                      cursor: 'pointer',
+                      boxShadow: '0 8px 20px rgba(11, 99, 229, 0.25)',
+                    }}
+                  >
+                    VIEW ATTENDANCE
+                  </button>
                 </div>
               )}
             </div>
           );
         })}
       </div>
+
+      {/* Distinct Big Detail Card Modal on VIEW ATTENDANCE Click */}
+      {detailSub && (
+        <div
+          onClick={() => setDetailSub(null)}
+          className="anim-backdrop"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.45)',
+            backdropFilter: 'blur(8px)',
+            WebkitBackdropFilter: 'blur(8px)',
+            zIndex: 50,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 18,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="anim-tab"
+            style={{
+              width: '100%',
+              maxWidth: 400,
+              background: '#ffffff',
+              borderRadius: 28,
+              padding: 20,
+              border: '1px solid #dbe7f7',
+              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.3)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
+              <div>
+                <div className="tabular" style={{ fontSize: 11.5, fontWeight: 700, color: '#0b63e5' }}>
+                  {detailSub.code}
+                </div>
+                <h3 className="font-display" style={{ fontSize: 19, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
+                  {detailSub.name}
+                </h3>
+                <div className="tabular" style={{ fontSize: 12.5, color: '#64748b', marginTop: 3 }}>
+                  {detailSub.attended} / {detailSub.total} classes attended
+                </div>
+              </div>
+
+              <div
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: 16,
+                  background: '#eef4ff',
+                  color: '#0b63e5',
+                  textAlign: 'center',
+                }}
+              >
+                <div className="tabular font-display" style={{ fontSize: 20, fontWeight: 800 }}>
+                  {detailSub.total > 0 ? `${Math.round((detailSub.attended / detailSub.total) * 100)}%` : '—'}
+                </div>
+                <div style={{ fontSize: 9.5, fontWeight: 700 }}>OVERALL</div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 16, fontSize: 11.5, fontWeight: 700, color: '#64748b', letterSpacing: '0.05em' }}>
+              RECENT LECTURE LOG
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
+              {[
+                { date: '30 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+                { date: '29 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+                { date: '27 Dec 2026', time: '11:20 AM', type: 'Lecture', status: 'Absent' },
+                { date: '26 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+              ].map((log, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 14,
+                    background: '#f4f7fb',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <div>
+                    <div className="tabular" style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
+                      {log.date} • {log.time}
+                    </div>
+                    <div style={{ fontSize: 11, color: '#64748b' }}>{log.type}</div>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: 11,
+                      fontWeight: 700,
+                      padding: '4px 10px',
+                      borderRadius: 999,
+                      background: log.status === 'Present' ? '#ecfdf5' : '#fef2f2',
+                      color: log.status === 'Present' ? '#16a34a' : '#dc2626',
+                    }}
+                  >
+                    {log.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setDetailSub(null)}
+              style={{
+                marginTop: 16,
+                width: '100%',
+                height: 44,
+                borderRadius: 999,
+                border: '1px solid #cbd5e1',
+                background: '#f8fafc',
+                color: '#0f172a',
+                fontSize: 13.5,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
