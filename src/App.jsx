@@ -20,7 +20,7 @@ import {
 } from './screens/ServiceScreens';
 
 export default function App() {
-  const [screen, setScreen] = useState('home');
+  const [screen, setScreen] = useState('signin');
   const [prevScreen, setPrevScreen] = useState('home');
   const [subBack, setSubBack] = useState(null);
   const [navAnim, setNavAnim] = useState('anim-tab');
@@ -156,7 +156,7 @@ export default function App() {
         }}
       >
         <main className="app-scroll no-nav" style={{ paddingBottom: 0 }}>
-          <SignInScreen />
+          <SignInScreen onSignIn={() => navigateTo('home')} />
         </main>
       </div>
     );

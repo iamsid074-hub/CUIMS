@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { ArrowRight, Eye, EyeOff, Lock, User } from 'lucide-react';
 
-export default function SignInScreen() {
-  const [uid, setUid] = useState('25BCY70199');
+export default function SignInScreen({ onSignIn }) {
+  const [uid, setUid] = useState('');
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    onSignIn?.();
+  };
 
   return (
     <div
@@ -62,7 +67,8 @@ export default function SignInScreen() {
       </div>
 
       {/* Main White Sign-In Card */}
-      <div
+      <form
+        onSubmit={handleSubmit}
         style={{
           margin: '4px 20px 26px',
           background: '#ffffff',
@@ -215,7 +221,7 @@ export default function SignInScreen() {
 
         {/* Login Pill Button */}
         <button
-          type="button"
+          type="submit"
           style={{
             width: '100%',
             height: 48,
@@ -310,7 +316,7 @@ export default function SignInScreen() {
         >
           Click Here for Registration
         </button>
-      </div>
+      </form>
     </div>
   );
 }
