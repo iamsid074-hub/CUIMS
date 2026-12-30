@@ -34,7 +34,7 @@ export function HomeTopBar({
   hideIsland = false,
 }) {
   const hasContent = canGoBack || Boolean(title);
-  const islandWidth = canGoBack ? 196 : title ? 156 : 102;
+  const islandWidth = canGoBack ? 210 : title ? 168 : 116;
 
   return (
     <div
@@ -56,7 +56,7 @@ export function HomeTopBar({
         aria-label={canGoBack ? `Go back from ${title}` : title || 'Pull down for ID Card'}
         style={{
           width: islandWidth,
-          height: hasContent ? 32 : 27,
+          height: hasContent ? 34 : 30,
           padding: canGoBack ? '0 4px' : hasContent ? '0 12px' : '0 10px',
           borderRadius: 999,
           border: 'none',

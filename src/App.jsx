@@ -94,15 +94,15 @@ export default function App() {
     if (!isDragging) return;
 
     const handleMove = (e) => {
-      const delta = Math.max(0, Math.min(260, e.clientY - dragStartY.current));
+      const delta = Math.max(0, Math.min(340, e.clientY - dragStartY.current));
       setPullPx(delta);
     };
 
     const handleUp = (e) => {
       const delta = Math.max(0, e.clientY - dragStartY.current);
       setIsDragging(false);
-      // Drag-only: open full ID card only if pulled down > 75px
-      if (delta > 75) {
+      // Require a deliberate pull-down (> 155px) to open full ID card
+      if (delta > 155) {
         setIdOpen(true);
       } else if (delta > 4) {
         setIsClosing(true);
@@ -207,10 +207,10 @@ export default function App() {
   };
 
   const closeProgress = isClosingDrag ? Math.min(1, closeDragPx / 180) : 0;
-  const progress = idOpen ? 1 - closeProgress * 0.65 : Math.min(1, pullPx / 180);
+  const progress = idOpen ? 1 - closeProgress * 0.65 : Math.min(1, pullPx / 280);
   const showMorphOverlay = idOpen || isDragging || isClosing;
-  const morphWidth = idOpen ? 344 - closeProgress * 160 : 102 + progress * 242;
-  const morphHeight = idOpen ? 536 - closeProgress * 320 : 27 + progress * 460;
+  const morphWidth = idOpen ? 344 - closeProgress * 160 : 116 + progress * 228;
+  const morphHeight = idOpen ? 536 - closeProgress * 320 : 30 + progress * 470;
   const morphRadius = idOpen ? 28 + closeProgress * 200 : 999 - progress * 971;
 
   return (
