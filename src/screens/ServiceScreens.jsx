@@ -1,0 +1,1468 @@
+import React, { useState } from 'react';
+import {
+  ChevronLeft,
+  ChevronDown,
+  ChevronUp,
+  ChevronRight,
+  Calculator,
+  Clock,
+  MapPin,
+  User,
+  CalendarCheck,
+  BriefcaseMedical,
+  Search,
+  Copy,
+  Check,
+  Building2,
+  Calendar,
+  Star,
+  Lock,
+  Shield,
+  QrCode,
+  Send,
+  Plus,
+} from 'lucide-react';
+import {
+  STUDENT,
+  TODAY_CLASSES,
+  SUBJECTS_ATTENDANCE,
+  ANNOUNCEMENTS,
+  MESSAGES,
+  QUERIES,
+} from '../data/mockData';
+
+function BackBtn() {
+  return null;
+}
+
+/* 1. ATTENDANCE */
+export function AttendanceScreen({ onBack }) {
+  const [filter, setFilter] = useState('All');
+  const [expanded, setExpanded] = useState('25CSH-290');
+  const [attendNext, setAttendNext] = useState(3);
+  const [missNext, setMissNext] = useState(0);
+
+  const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.attended, 0);
+  const totalDelivered = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.total, 0);
+  const overallPct = totalDelivered > 0 ? Math.round((totalAttended / totalDelivered) * 100) : 0;
+
+  const filtered = SUBJECTS_ATTENDANCE.filter((s) => (filter === 'All' ? true : s.status === filter));
+
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #07399e 0%, #0b63e5 52%, #3b82f6 100%)',
+          borderRadius: 26,
+          padding: '24px 20px',
+          color: '#fff',
+          position: 'relative',
+          overflow: 'hidden',
+          boxShadow: '0 16px 36px rgba(11, 99, 229, 0.28)',
+        }}
+      >
+        {/* Layered Blue Ambient Shades */}
+        <div
+          style={{
+            position: 'absolute',
+            right: -36,
+            top: -36,
+            width: 170,
+            height: 170,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(147, 197, 253, 0.28) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            left: -40,
+            bottom: -40,
+            width: 150,
+            height: 150,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(30, 58, 138, 0.45) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 14,
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
+          {/* Left: Large Stacked Editorial Name */}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div
+              className="font-display"
+              style={{
+                fontSize: 32,
+                fontWeight: 900,
+                letterSpacing: '-0.02em',
+                lineHeight: 0.95,
+                color: '#ffffff',
+                textTransform: 'uppercase',
+              }}
+            >
+              ANSHU
+            </div>
+            <div
+              className="font-display"
+              style={{
+                fontSize: 17,
+                fontWeight: 800,
+                letterSpacing: '0.08em',
+                lineHeight: 1.15,
+                color: 'rgba(255, 255, 255, 0.9)',
+                textTransform: 'uppercase',
+                marginTop: 2,
+              }}
+            >
+              YADAV
+            </div>
+            <div
+              className="tabular"
+              style={{
+                display: 'inline-block',
+                fontSize: 11,
+                fontWeight: 600,
+                color: 'rgba(255, 255, 255, 0.85)',
+                background: 'rgba(255, 255, 255, 0.14)',
+                padding: '3px 9px',
+                borderRadius: 999,
+                marginTop: 10,
+              }}
+            >
+              {STUDENT.uid} • {STUDENT.semester}
+            </div>
+          </div>
+
+          {/* Right: Upgraded SVG Circular Gauge with Rounded Caps & Tick Ring */}
+          <div style={{ position: 'relative', width: 104, height: 104, flexShrink: 0 }}>
+            <svg width="104" height="104" viewBox="0 0 104 104" style={{ transform: 'rotate(-90deg)' }}>
+              <defs>
+                <linearGradient id="attRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#ffffff" />
+                  <stop offset="100%" stopColor="#93c5fd" />
+                </linearGradient>
+              </defs>
+              {/* Subtle dashed outer tick ring */}
+              <circle
+                cx="52"
+                cy="52"
+                r="48"
+                fill="none"
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth="1.5"
+                strokeDasharray="2 5"
+              />
+              {/* Track */}
+              <circle
+                cx="52"
+                cy="52"
+                r="39"
+                fill="none"
+                stroke="rgba(255,255,255,0.18)"
+                strokeWidth="9"
+              />
+              {/* Progress Arc with Round Caps */}
+              <circle
+                cx="52"
+                cy="52"
+                r="39"
+                fill="none"
+                stroke="url(#attRingGrad)"
+                strokeWidth="9"
+                strokeLinecap="round"
+                strokeDasharray={2 * Math.PI * 39}
+                strokeDashoffset={2 * Math.PI * 39 * (1 - overallPct / 100)}
+                style={{ filter: 'drop-shadow(0 0 6px rgba(255,255,255,0.45))' }}
+              />
+            </svg>
+
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <div className="tabular font-display" style={{ display: 'flex', alignItems: 'baseline', lineHeight: 1 }}>
+                <span style={{ fontSize: 24, fontWeight: 900 }}>{overallPct}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, marginLeft: 1, opacity: 0.9 }}>%</span>
+              </div>
+              <span style={{ fontSize: 8.5, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.8, marginTop: 3 }}>
+                OVERALL
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* 3 Shaded Glass Stat Tiles */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, 1fr)',
+            gap: 10,
+            marginTop: 18,
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
+          <div
+            style={{
+              padding: '10px 10px',
+              borderRadius: 14,
+              background: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+            }}
+          >
+            <div className="tabular font-display" style={{ fontSize: 16, fontWeight: 800 }}>
+              {totalAttended}/{totalDelivered}
+            </div>
+            <div style={{ opacity: 0.85, fontSize: 10.5, marginTop: 2 }}>Attended</div>
+          </div>
+
+          <div
+            style={{
+              padding: '10px 10px',
+              borderRadius: 14,
+              background: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+            }}
+          >
+            <div className="tabular font-display" style={{ fontSize: 16, fontWeight: 800 }}>
+              3
+            </div>
+            <div style={{ opacity: 0.85, fontSize: 10.5, marginTop: 2 }}>On track</div>
+          </div>
+
+          <div
+            style={{
+              padding: '10px 10px',
+              borderRadius: 14,
+              background: 'rgba(255, 255, 255, 0.14)',
+              border: '1px solid rgba(255, 255, 255, 0.16)',
+            }}
+          >
+            <div className="tabular font-display" style={{ fontSize: 16, fontWeight: 800, color: '#fde047' }}>
+              1
+            </div>
+            <div style={{ opacity: 0.85, fontSize: 10.5, marginTop: 2 }}>Below 75%</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="no-scrollbar" style={{ display: 'flex', gap: 8, overflowX: 'auto' }}>
+        {['All', 'Short', 'Borderline', 'On track'].map((chip) => {
+          const active = filter === chip;
+          return (
+            <button
+              key={chip}
+              onClick={() => setFilter(chip)}
+              style={{
+                padding: '7px 14px',
+                borderRadius: 999,
+                border: active ? '1px solid #0b63e5' : '1px solid #e4ecf7',
+                background: active ? '#0b63e5' : '#ffffff',
+                color: active ? '#ffffff' : '#475569',
+                fontSize: 12,
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              {chip}
+            </button>
+          );
+        })}
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        {filtered.map((sub) => {
+          const pct = sub.total > 0 ? Math.round((sub.attended / sub.total) * 100) : null;
+          const isOpen = expanded === sub.code;
+          const color =
+            pct === null ? '#94a3b8' : pct > 75 ? '#16a34a' : pct === 75 ? '#ca8a04' : '#dc2626';
+          const pred =
+            sub.total + attendNext + missNext > 0
+              ? Math.round(((sub.attended + attendNext) / (sub.total + attendNext + missNext)) * 100)
+              : 0;
+
+          return (
+            <div
+              key={sub.code}
+              style={{
+                background: '#ffffff',
+                borderRadius: 18,
+                padding: 15,
+                border: '1px solid #e4ecf7',
+                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+              }}
+            >
+              <div
+                onClick={() => setExpanded(isOpen ? null : sub.code)}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}
+              >
+                <div>
+                  <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: '#0b63e5' }}>
+                    {sub.code}
+                  </div>
+                  <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>
+                    {sub.name}
+                  </div>
+                  <div className="tabular" style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
+                    {sub.total > 0 ? `${sub.attended} / ${sub.total} classes attended` : 'No classes delivered yet'}
+                  </div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span className="tabular font-display" style={{ fontSize: 19, fontWeight: 800, color }}>
+                    {pct !== null ? `${pct}%` : '—'}
+                  </span>
+                  {isOpen ? <ChevronUp size={17} color="#64748b" /> : <ChevronDown size={17} color="#64748b" />}
+                </div>
+              </div>
+
+              {isOpen && sub.total > 0 && (
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid #eff4fb' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 5 }}>
+                      <Calculator size={14} color="#0b63e5" /> Predictor
+                    </span>
+                    <span
+                      className="tabular"
+                      style={{
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        padding: '3px 9px',
+                        borderRadius: 999,
+                        background: pred >= 75 ? '#ecfdf5' : '#fef2f2',
+                        color: pred >= 75 ? '#16a34a' : '#dc2626',
+                      }}
+                    >
+                      Projected: {pred}%
+                    </span>
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                    {[
+                      { label: 'Attend', val: attendNext, set: setAttendNext },
+                      { label: 'Miss', val: missNext, set: setMissNext },
+                    ].map((c) => (
+                      <div
+                        key={c.label}
+                        style={{
+                          padding: '8px 10px',
+                          borderRadius: 12,
+                          background: '#f4f7fb',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      >
+                        <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>{c.label}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <button
+                            onClick={() => c.set((v) => Math.max(0, v - 1))}
+                            style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
+                          >
+                            -
+                          </button>
+                          <span className="tabular" style={{ fontSize: 13, fontWeight: 700 }}>{c.val}</span>
+                          <button
+                            onClick={() => c.set((v) => v + 1)}
+                            style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* 2. TIME TABLE */
+const DAYS = [
+  { day: 'MON', date: '28' },
+  { day: 'TUE', date: '29' },
+  { day: 'WED', date: '30' },
+  { day: 'THU', date: '31' },
+  { day: 'FRI', date: '1' },
+  { day: 'SAT', date: '2' },
+  { day: 'SUN', date: '3' },
+];
+
+const TIMETABLE_SLOTS = [
+  { id: 1, subject: 'Operating System', type: 'Lecture', start: 620, end: 670, room: 'D3, 507', faculty: 'Mandeep Singh' },
+  { id: 2, subject: 'Computer Networks', type: 'Lecture', start: 680, end: 730, room: 'D3, 405', faculty: 'Ankit Kumar Dubey' },
+  { id: 3, subject: 'Fundamental of Cybersecurity', type: 'Lecture', start: 730, end: 780, room: 'D3, 401', faculty: 'Shweta' },
+  { id: 4, subject: 'Soft Skills – II', type: 'Practical', start: 835, end: 885, room: 'D2, 317', faculty: 'Jaspreet Kaur' },
+  { id: 5, subject: 'Soft Skills – II', type: 'Practical', start: 885, end: 935, room: 'D2, 317', faculty: 'Jaspreet Kaur' },
+  { id: 6, subject: 'Advanced Data Structures Lab', type: 'Practical', start: 945, end: 985, room: 'D2, 204', faculty: 'Mandeep Singh' },
+];
+
+const START_MIN = 540; // 9:00 AM
+const END_MIN = 985; // 4:25 PM
+const PX_PER_MIN = 1.75;
+const TIMELINE_MARKS = [
+  { min: 540, label: '9' },
+  { min: 600, label: '10' },
+  { min: 660, label: '11' },
+  { min: 720, label: '12' },
+  { min: 780, label: '1' },
+  { min: 840, label: '2' },
+  { min: 900, label: '3' },
+  { min: 960, label: '4' },
+];
+
+export function TimetableScreen({ onBack }) {
+  const [selectedDay, setSelectedDay] = useState('30');
+  const nowMin = 642; // 10:42 AM
+  const isWeekend = selectedDay === '2' || selectedDay === '3';
+  const totalHeight = (END_MIN - START_MIN) * PX_PER_MIN;
+  const nowTop = Math.max(0, Math.min(totalHeight, (nowMin - START_MIN) * PX_PER_MIN));
+
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+
+      <div
+        style={{
+          background: 'linear-gradient(135deg, #07399e 0%, #0b63e5 55%, #3b82f6 100%)',
+          borderRadius: 24,
+          padding: 18,
+          color: '#fff',
+          boxShadow: '0 14px 30px rgba(11, 99, 229, 0.24)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+          <div>
+            <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.8 }}>9:30 AM – 4:25 PM</div>
+            <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>Wednesday</div>
+          </div>
+          <span
+            className="tabular"
+            style={{
+              padding: '5px 12px',
+              borderRadius: 999,
+              background: 'rgba(255, 255, 255, 0.18)',
+              fontSize: 12,
+              fontWeight: 700,
+            }}
+          >
+            {isWeekend ? '0 Classes' : `${TIMETABLE_SLOTS.length} Classes`}
+          </span>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
+          {DAYS.map((d) => {
+            const active = selectedDay === d.date;
+            return (
+              <button
+                key={d.date}
+                onClick={() => setSelectedDay(d.date)}
+                style={{
+                  padding: '8px 0',
+                  borderRadius: 14,
+                  border: 'none',
+                  background: active ? '#fff' : 'transparent',
+                  color: active ? '#0b63e5' : 'rgba(255,255,255,0.85)',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: 3,
+                }}
+              >
+                <span style={{ fontSize: 10, fontWeight: 600 }}>{d.day}</span>
+                <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800 }}>{d.date}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {isWeekend ? (
+        <div style={{ background: '#fff', borderRadius: 22, padding: 32, textAlign: 'center', border: '1px solid #e4ecf7' }}>
+          <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>No Classes Scheduled</div>
+          <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>Weekend break.</p>
+        </div>
+      ) : (
+        <>
+          {/* Centered TIMELINE Heading */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 10,
+              marginTop: 4,
+            }}
+          >
+            <div style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
+            <span
+              className="font-display"
+              style={{
+                fontSize: 11.5,
+                fontWeight: 800,
+                letterSpacing: '0.14em',
+                color: '#64748b',
+              }}
+            >
+              TIMELINE
+            </span>
+            <div style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
+          </div>
+
+          {/* Smart Proportional Timeline (9:30 AM - 4:25 PM) */}
+          <div style={{ position: 'relative', height: totalHeight + 16, marginTop: 4 }}>
+            {/* Continuous Vertical Spine */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 46,
+                top: 0,
+                bottom: 16,
+                width: 2,
+                background: '#dbeafe',
+                borderRadius: 999,
+              }}
+            />
+
+            {/* Exact Time Marks & Guidelines */}
+            {TIMELINE_MARKS.map((h) => {
+              const top = (h.min - START_MIN) * PX_PER_MIN;
+              return (
+                <div
+                  key={h.label}
+                  style={{
+                    position: 'absolute',
+                    top,
+                    left: 0,
+                    right: 0,
+                    transform: 'translateY(-50%)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    pointerEvents: 'none',
+                  }}
+                >
+                  <span
+                    className="tabular"
+                    style={{
+                      width: 38,
+                      textAlign: 'right',
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      color: '#64748b',
+                    }}
+                  >
+                    {h.label}
+                  </span>
+                  <div
+                    style={{
+                      width: 7,
+                      height: 7,
+                      borderRadius: '50%',
+                      background: '#93c5fd',
+                      marginLeft: 5.5,
+                    }}
+                  />
+                  <div
+                    style={{
+                      flex: 1,
+                      height: 1,
+                      borderTop: '1px dashed #e2e8f0',
+                      marginLeft: 6,
+                    }}
+                  />
+                </div>
+              );
+            })}
+
+            {/* Smartly Placed Class Cards (Aligned Exactly to Start Time) */}
+            {TIMETABLE_SLOTS.map((cls) => {
+              const top = (cls.start - START_MIN) * PX_PER_MIN;
+              const height = Math.max(64, (cls.end - cls.start) * PX_PER_MIN - 10);
+              const isLive = nowMin >= cls.start && nowMin < cls.end;
+              const isDone = nowMin >= cls.end;
+              const minsLeft = isLive ? cls.end - nowMin : cls.end - cls.start;
+              const isWarm = cls.type === 'Practical';
+
+              return (
+                <div
+                  key={cls.id}
+                  style={{
+                    position: 'absolute',
+                    top,
+                    left: 60,
+                    right: 0,
+                    height,
+                    background: isWarm
+                      ? 'linear-gradient(135deg, #fffbeb 0%, #ffedd5 100%)'
+                      : 'linear-gradient(135deg, #f8fafc 0%, #e6eef9 100%)',
+                    borderRadius: 18,
+                    padding: '10px 13px',
+                    border: isLive
+                      ? '1.5px solid #0b63e5'
+                      : isWarm
+                      ? '1px solid #fed7aa'
+                      : '1px solid #cbd5e1',
+                    boxShadow: isLive
+                      ? '0 8px 20px rgba(11, 99, 229, 0.14)'
+                      : '0 3px 10px rgba(15, 23, 42, 0.04)',
+                    opacity: isDone ? 0.58 : 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    zIndex: 2,
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 }}>
+                    <div
+                      className="font-display"
+                      style={{
+                        fontSize: 13.5,
+                        fontWeight: 800,
+                        color: '#0f172a',
+                        lineHeight: 1.2,
+                      }}
+                    >
+                      {cls.subject}
+                    </div>
+
+                    <div style={{ textAlign: 'right', flexShrink: 0, lineHeight: 1 }}>
+                      <div
+                        className="tabular font-display"
+                        style={{
+                          fontSize: 14,
+                          fontWeight: 900,
+                          color: isDone
+                            ? '#94a3b8'
+                            : isLive
+                            ? '#0b63e5'
+                            : isWarm
+                            ? '#c2410c'
+                            : '#334155',
+                        }}
+                      >
+                        {isDone ? 'DONE' : `${minsLeft}m`}
+                      </div>
+                      {!isDone && (
+                        <div style={{ fontSize: 7, fontWeight: 700, letterSpacing: '0.05em', color: '#64748b', marginTop: 2 }}>
+                          REMAINING
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Extreme Small Highlighted Location & Teacher at Bottom-Left */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 2,
+                        padding: '1.5px 5px',
+                        borderRadius: 999,
+                        background: isWarm ? '#fff7ed' : '#eef4ff',
+                        color: isWarm ? '#ea580c' : '#0b63e5',
+                        fontSize: 8,
+                        fontWeight: 700,
+                      }}
+                    >
+                      <MapPin size={8} /> {cls.room}
+                    </span>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 2,
+                        padding: '1.5px 5px',
+                        borderRadius: 999,
+                        background: 'rgba(255, 255, 255, 0.75)',
+                        color: '#475569',
+                        fontSize: 8,
+                        fontWeight: 600,
+                      }}
+                    >
+                      <User size={8} /> {cls.faculty}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Live Moving Dot + Cross-Timeline Line */}
+            <div
+              style={{
+                position: 'absolute',
+                top: nowTop,
+                left: 41,
+                right: 0,
+                transform: 'translateY(-50%)',
+                display: 'flex',
+                alignItems: 'center',
+                zIndex: 10,
+                pointerEvents: 'none',
+              }}
+            >
+              <div
+                style={{
+                  width: 12,
+                  height: 12,
+                  borderRadius: '50%',
+                  background: '#ef4444',
+                  border: '2.5px solid #ffffff',
+                  boxShadow: '0 0 0 3px rgba(239, 68, 68, 0.28)',
+                  flexShrink: 0,
+                }}
+              />
+              <div
+                style={{
+                  flex: 1,
+                  height: 2,
+                  background: 'linear-gradient(90deg, #ef4444 0%, rgba(239, 68, 68, 0.35) 100%)',
+                }}
+              />
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* 3. LEAVE */
+export function LeaveScreen({ onBack, onRegisterSubBack }) {
+  const [selected, setSelected] = useState(null); // 'Duty Leave' | 'Medical Leave'
+  const [showForm, setShowForm] = useState(false);
+
+  React.useEffect(() => {
+    if (!onRegisterSubBack) return;
+    if (selected && showForm) {
+      onRegisterSubBack(() => () => setShowForm(false));
+    } else if (selected) {
+      onRegisterSubBack(() => () => setSelected(null));
+    } else {
+      onRegisterSubBack(null);
+    }
+    return () => onRegisterSubBack(null);
+  }, [selected, showForm, onRegisterSubBack]);
+  const [leaveType, setLeaveType] = useState('day'); // 'day' | 'lecture'
+  const [category, setCategory] = useState('');
+  const [date, setDate] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [declared, setDeclared] = useState(false);
+  const [appliedLeaves, setAppliedLeaves] = useState([
+    {
+      id: 1,
+      kind: 'Duty Leave',
+      title: 'Smart India Hackathon — Internal Round',
+      date: '14 Nov 2026',
+      mode: 'Day Bases',
+      status: 'Approved',
+    },
+  ]);
+
+  const items = [
+    { id: 'duty', title: 'Duty Leave', desc: 'Official work assignments & events', icon: CalendarCheck, color: '#0b63e5', bg: '#eef4ff', ok: true },
+    { id: 'medical', title: 'Medical Leave', desc: 'Health & wellness leave', icon: BriefcaseMedical, color: '#16a34a', bg: '#ecfdf5', ok: true },
+    { id: 'general', title: 'General Leave', desc: 'Personal time off — Coming soon', icon: Clock, color: '#94a3b8', bg: '#f1f5f9', ok: false },
+  ];
+
+  // Form Screen (after tapping +)
+  if (selected && showForm) {
+    return (
+      <div style={{ padding: '6px 18px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <BackBtn onBack={() => setShowForm(false)} label={selected} />
+
+        {/* Type * */}
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #e4ecf7' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+            Type <span style={{ color: '#dc2626' }}>*</span>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            {[
+              { id: 'day', title: 'Day Bases', sub: 'All lectures of the day' },
+              { id: 'lecture', title: 'Lecture Bases', sub: 'Only the lectures you pick' },
+            ].map((t) => {
+              const active = leaveType === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setLeaveType(t.id)}
+                  style={{
+                    padding: '10px 10px',
+                    borderRadius: 16,
+                    border: active ? '1.5px solid #0b63e5' : '1px solid #cbd5e1',
+                    background: active ? '#eef4ff' : '#ffffff',
+                    textAlign: 'left',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div className="font-display" style={{ fontSize: 13, fontWeight: 700, color: active ? '#0b63e5' : '#0f172a' }}>
+                    {t.title}
+                  </div>
+                  <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 2 }}>{t.sub}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Category * */}
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #e4ecf7' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+            Category <span style={{ color: '#dc2626' }}>*</span>
+          </div>
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            style={{
+              width: '100%',
+              height: 44,
+              padding: '0 12px',
+              borderRadius: 14,
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              fontSize: 13,
+              color: category ? '#0f172a' : '#64748b',
+              outline: 'none',
+            }}
+          >
+            <option value="">Select category</option>
+            <option value="Technical / Hackathon">Technical / Hackathon</option>
+            <option value="Sports / Cultural">Sports / Cultural</option>
+            <option value="NCC / NSS">NCC / NSS</option>
+          </select>
+        </div>
+
+        {/* Select Date * */}
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #e4ecf7' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+            Select Date <span style={{ color: '#dc2626' }}>*</span>
+          </div>
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            style={{
+              width: '100%',
+              height: 44,
+              padding: '0 12px',
+              borderRadius: 14,
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              fontSize: 13,
+              color: '#0f172a',
+            }}
+          />
+          <div style={{ fontSize: 11, color: '#64748b', marginTop: 7, lineHeight: 1.4 }}>
+            A leave can be applied up to 48 hours ahead, or for a past date. Not for today.
+          </div>
+        </div>
+
+        {/* Purpose * */}
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #e4ecf7' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+            Purpose of {selected} <span style={{ color: '#dc2626' }}>*</span>
+          </div>
+          <textarea
+            rows={3}
+            value={purpose}
+            onChange={(e) => setPurpose(e.target.value)}
+            placeholder={`Write the reason for this ${selected.toLowerCase()}`}
+            style={{
+              width: '100%',
+              padding: 12,
+              borderRadius: 14,
+              border: '1px solid #cbd5e1',
+              background: '#f8fafc',
+              fontSize: 13,
+              outline: 'none',
+            }}
+          />
+        </div>
+
+        {/* Supporting document */}
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #e4ecf7' }}>
+          <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
+            Supporting document
+          </div>
+          <div
+            style={{
+              padding: '12px 14px',
+              borderRadius: 14,
+              border: '1px dashed #93c5fd',
+              background: '#f0f6ff',
+              textAlign: 'center',
+              fontSize: 12.5,
+              fontWeight: 600,
+              color: '#0b63e5',
+              cursor: 'pointer',
+            }}
+          >
+            Choose File (jpeg / pdf, max 1MB)
+          </div>
+        </div>
+
+        {/* Declaration */}
+        <label
+          style={{
+            background: '#fff',
+            borderRadius: 18,
+            padding: '12px 14px',
+            border: '1px solid #e4ecf7',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            cursor: 'pointer',
+            fontSize: 12,
+            color: '#0f172a',
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={declared}
+            onChange={(e) => setDeclared(e.target.checked)}
+            style={{ width: 17, height: 17, accentColor: '#0b63e5' }}
+          />
+          <span>
+            <strong>Declaration:</strong> I have gone through all the Policies related to this Leave.
+          </span>
+        </label>
+
+        {/* Note */}
+        <div
+          style={{
+            background: '#fef2f2',
+            borderRadius: 18,
+            padding: '12px 14px',
+            border: '1px solid #fecaca',
+            fontSize: 11.5,
+            color: '#b91c1c',
+            lineHeight: 1.45,
+          }}
+        >
+          <strong>Note:</strong>
+          <div>1. You can Apply Duty Leave for 10 Working Lectures per semester.</div>
+          <div>2. In case of lecture base if timings are not shown, contact your HOD.</div>
+        </div>
+
+        {/* CLEAR + APPLY */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 10, marginTop: 4 }}>
+          <button
+            type="button"
+            onClick={() => {
+              setCategory('');
+              setDate('');
+              setPurpose('');
+              setDeclared(false);
+            }}
+            style={{
+              height: 48,
+              borderRadius: 999,
+              border: '1px solid #cbd5e1',
+              background: '#ffffff',
+              color: '#475569',
+              fontSize: 13.5,
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            CLEAR
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setAppliedLeaves((prev) => [
+                {
+                  id: Date.now(),
+                  kind: selected,
+                  title: purpose.trim() || category || `${selected} Application`,
+                  date: date || '31 Dec 2026',
+                  mode: leaveType === 'day' ? 'Day Bases' : 'Lecture Bases',
+                  status: 'Pending',
+                },
+                ...prev,
+              ]);
+              setPurpose('');
+              setDate('');
+              setCategory('');
+              setDeclared(false);
+              setShowForm(false);
+            }}
+            style={{
+              height: 48,
+              borderRadius: 999,
+              border: 'none',
+              background: '#0b63e5',
+              color: '#ffffff',
+              fontSize: 14,
+              fontWeight: 700,
+              cursor: 'pointer',
+              boxShadow: '0 8px 20px rgba(11, 99, 229, 0.28)',
+            }}
+          >
+            APPLY
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Earlier Applied Leaves Screen + Floating (+) Button at bottom
+  if (selected) {
+    const filteredLeaves = appliedLeaves.filter((l) => l.kind === selected);
+    return (
+      <div style={{ padding: '6px 18px 80px', display: 'flex', flexDirection: 'column', gap: 14, minHeight: '100%', position: 'relative' }}>
+        <BackBtn onBack={() => setSelected(null)} label="Leave Types" />
+
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
+          <span
+            style={{
+              fontSize: 11.5,
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: 999,
+              background: '#eef4ff',
+              color: '#0b63e5',
+            }}
+          >
+            {filteredLeaves.length} Applied
+          </span>
+        </div>
+
+        {filteredLeaves.length === 0 ? (
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: 26,
+              padding: 32,
+              textAlign: 'center',
+              border: '1px solid #e4ecf7',
+              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+            }}
+          >
+            <CalendarCheck size={30} color="#0b63e5" style={{ margin: '0 auto 10px' }} />
+            <div className="font-display" style={{ fontSize: 15.5, fontWeight: 700, color: '#0f172a' }}>
+              No Earlier Leaves Applied
+            </div>
+            <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>
+              Tap the <strong>+</strong> button below to submit a new {selected.toLowerCase()} request.
+            </p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {filteredLeaves.map((lv) => (
+              <div
+                key={lv.id}
+                style={{
+                  background: '#ffffff',
+                  borderRadius: 24,
+                  padding: '15px 16px',
+                  border: '1px solid #e4ecf7',
+                  boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                  <span className="tabular" style={{ fontSize: 11.5, fontWeight: 700, color: '#0b63e5' }}>
+                    {lv.date} • {lv.mode}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: 10.5,
+                      fontWeight: 700,
+                      padding: '3px 9px',
+                      borderRadius: 999,
+                      background: lv.status === 'Approved' ? '#ecfdf5' : '#fffbeb',
+                      color: lv.status === 'Approved' ? '#16a34a' : '#d97706',
+                    }}
+                  >
+                    {lv.status}
+                  </span>
+                </div>
+                <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', marginTop: 6 }}>
+                  {lv.title}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Floating + Button at Bottom-Right */}
+        <button
+          type="button"
+          onClick={() => setShowForm(true)}
+          aria-label="Apply New Leave"
+          style={{
+            position: 'sticky',
+            bottom: 16,
+            alignSelf: 'flex-end',
+            marginTop: 'auto',
+            width: 54,
+            height: 54,
+            borderRadius: '50%',
+            border: 'none',
+            background: '#0b63e5',
+            color: '#ffffff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            cursor: 'pointer',
+            boxShadow: '0 10px 26px rgba(11, 99, 229, 0.38)',
+            zIndex: 25,
+          }}
+        >
+          <Plus size={24} strokeWidth={2.5} />
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      {items.map((l) => {
+        const Icon = l.icon;
+        return (
+          <button
+            key={l.id}
+            onClick={() => l.ok && setSelected(l.title)}
+            style={{
+              background: '#fff',
+              borderRadius: 28,
+              padding: '16px 18px',
+              border: '1px solid #e4ecf7',
+              boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 13,
+              textAlign: 'left',
+              cursor: l.ok ? 'pointer' : 'not-allowed',
+              opacity: l.ok ? 1 : 0.65,
+            }}
+          >
+            <div style={{ width: 44, height: 44, borderRadius: '50%', background: l.bg, color: l.color, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+              <Icon size={20} />
+            </div>
+            <div style={{ flex: 1 }}>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{l.title}</div>
+              <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>{l.desc}</div>
+            </div>
+            {l.ok && <ChevronRight size={17} color="#94a3b8" />}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/* 4. MESSAGES & ANNOUNCEMENTS */
+export function MessagesScreen({ initialTab = 'messages', onBack }) {
+  const [tab, setTab] = useState(initialTab);
+  const [cat, setCat] = useState('All');
+  const [q, setQ] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const notices = ANNOUNCEMENTS.filter(
+    (a) => (cat === 'All' || a.category === cat) && a.title.toLowerCase().includes(q.toLowerCase())
+  );
+
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', padding: 4, borderRadius: 14, background: '#fff', border: '1px solid #e4ecf7' }}>
+        {[
+          { id: 'messages', label: 'Messages (1)' },
+          { id: 'announcements', label: 'Announcements (4)' },
+        ].map((t) => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            style={{
+              height: 36,
+              borderRadius: 10,
+              border: 'none',
+              background: tab === t.id ? '#0b63e5' : 'transparent',
+              color: tab === t.id ? '#fff' : '#64748b',
+              fontSize: 12.5,
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 12px', borderRadius: 12, background: '#fff', border: '1px solid #e4ecf7' }}>
+        <Search size={15} color="#94a3b8" />
+        <input
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Search..."
+          style={{ flex: 1, border: 'none', outline: 'none', fontSize: 13 }}
+        />
+      </div>
+
+      {tab === 'messages' ? (
+        MESSAGES.map((m) => (
+          <div key={m.id} style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid #e4ecf7', borderLeft: '4px solid #0b63e5' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, color: '#0b63e5', background: '#eef4ff', padding: '3px 9px', borderRadius: 999 }}>{m.tag}</span>
+              <span style={{ fontSize: 11, color: '#94a3b8' }}>{m.time}</span>
+            </div>
+            <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{m.title}</div>
+            <p style={{ fontSize: 12.5, color: '#475569', marginTop: 6, lineHeight: 1.5 }}>{m.body}</p>
+            <button
+              onClick={() => { navigator.clipboard?.writeText(m.body); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+              style={{ marginTop: 10, padding: '5px 10px', borderRadius: 999, border: '1px solid #e4ecf7', background: '#f8fafc', fontSize: 11.5, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+            >
+              {copied ? <Check size={12} color="#16a34a" /> : <Copy size={12} />} {copied ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+        ))
+      ) : (
+        <>
+          <div className="no-scrollbar" style={{ display: 'flex', gap: 7, overflowX: 'auto' }}>
+            {['All', 'Academics', 'Accounts', 'Events'].map((c) => (
+              <button
+                key={c}
+                onClick={() => setCat(c)}
+                style={{
+                  padding: '6px 12px',
+                  borderRadius: 999,
+                  border: cat === c ? '1px solid #0b63e5' : '1px solid #e4ecf7',
+                  background: cat === c ? '#0b63e5' : '#fff',
+                  color: cat === c ? '#fff' : '#475569',
+                  fontSize: 11.5,
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                }}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          {notices.map((a) => (
+            <div key={a.id} style={{ background: '#fff', borderRadius: 16, padding: 14, border: '1px solid #e4ecf7' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
+                <span style={{ fontSize: 10.5, fontWeight: 700, color: '#0b63e5', background: '#eef4ff', padding: '2px 8px', borderRadius: 999 }}>{a.category}</span>
+                {a.isNew && <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', background: '#dc2626', padding: '2px 7px', borderRadius: 999 }}>NEW</span>}
+              </div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{a.title}</div>
+              <p style={{ fontSize: 12, color: '#64748b', marginTop: 4, lineHeight: 1.4 }}>{a.summary}</p>
+            </div>
+          ))}
+        </>
+      )}
+    </div>
+  );
+}
+
+/* 5. HOSTEL */
+export function HostelScreen({ onBack }) {
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: 'linear-gradient(135deg, #094ec0, #0b63e5)', borderRadius: 22, padding: 18, color: '#fff' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.8 }}>HOSTEL DETAILS</div>
+        <div className="font-display" style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>No Hostel Allocation Found</div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
+          <div style={{ padding: 10, borderRadius: 12, background: 'rgba(255,255,255,0.14)' }}>
+            <div style={{ fontSize: 11, opacity: 0.8 }}>Seater</div>
+            <div style={{ fontSize: 14, fontWeight: 700 }}>—</div>
+          </div>
+          <div style={{ padding: 10, borderRadius: 12, background: 'rgba(255,255,255,0.14)' }}>
+            <div style={{ fontSize: 11, opacity: 0.8 }}>Room No</div>
+            <div style={{ fontSize: 14, fontWeight: 700 }}>—</div>
+          </div>
+        </div>
+      </div>
+      <div style={{ background: '#fff', borderRadius: 18, padding: 20, textAlign: 'center', border: '1px solid #e4ecf7' }}>
+        <Building2 size={28} color="#0b63e5" style={{ margin: '0 auto 8px' }} />
+        <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700 }}>Day Scholar / Unallocated</div>
+        <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>Hostel allocation updates appear here automatically.</p>
+      </div>
+    </div>
+  );
+}
+
+/* 6. ACCOUNTS */
+export function AccountsScreen({ onBack }) {
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: 'linear-gradient(135deg, #094ec0, #0b63e5)', borderRadius: 22, padding: 18, color: '#fff' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.8 }}>ACCOUNT DETAILS</div>
+        <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6 }}>
+          <div>
+            <div style={{ fontSize: 12, opacity: 0.8 }}>Pending Dues</div>
+            <div className="tabular font-display" style={{ fontSize: 30, fontWeight: 800 }}>₹0</div>
+          </div>
+          <span style={{ padding: '4px 10px', borderRadius: 999, background: 'rgba(22,163,74,0.25)', color: '#bbf7d0', fontSize: 11.5, fontWeight: 700 }}>
+            ● Fee Status: Paid
+          </span>
+        </div>
+      </div>
+      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid #e4ecf7', display: 'flex', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 13.5, fontWeight: 600, color: '#475569' }}>Fees Extension Taken</span>
+        <span className="font-display" style={{ fontWeight: 700, color: '#0f172a' }}>No</span>
+      </div>
+      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid #e4ecf7', display: 'flex', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 13.5, fontWeight: 600, color: '#475569' }}>Other Pending Dues</span>
+        <span className="tabular font-display" style={{ fontWeight: 700, color: '#16a34a' }}>₹0</span>
+      </div>
+    </div>
+  );
+}
+
+/* 7. EVENTS */
+export function EventsScreen({ onBack }) {
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: '#fff', borderRadius: 20, padding: 34, textAlign: 'center', border: '1px solid #e4ecf7' }}>
+        <Calendar size={32} color="#0b63e5" style={{ margin: '0 auto 10px' }} />
+        <div className="font-display" style={{ fontSize: 16, fontWeight: 800 }}>No Upcoming Events</div>
+        <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>Campus fests and workshops will appear here.</p>
+      </div>
+    </div>
+  );
+}
+
+/* 8. SRMS & QUERIES */
+export function QueriesScreen({ onBack }) {
+  const [rating, setRating] = useState(0);
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <BackBtn onBack={onBack} />
+      {!saved && (
+        <div style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid #fcd34d' }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: '#d97706' }}>SRMS • RATE CLOSED REQUEST (SW-489814)</div>
+          <div className="font-display" style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>Rate your resolved Hostel ticket</div>
+          <div style={{ display: 'flex', gap: 8, margin: '10px 0' }}>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <button key={n} onClick={() => setRating(n)} style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}>
+                <Star size={22} fill={n <= rating ? '#f59e0b' : 'transparent'} color={n <= rating ? '#f59e0b' : '#cbd5e1'} />
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => rating > 0 && setSaved(true)}
+            style={{ width: '100%', height: 38, borderRadius: 999, border: 'none', background: rating > 0 ? '#0b63e5' : '#e2e8f0', color: rating > 0 ? '#fff' : '#64748b', fontWeight: 700, cursor: 'pointer' }}
+          >
+            Save Rating
+          </button>
+        </div>
+      )}
+      {QUERIES.map((q) => (
+        <div key={q.id} style={{ background: '#fff', borderRadius: 18, padding: 15, border: '1px solid #e4ecf7' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <span className="tabular font-display" style={{ fontWeight: 700, color: '#0b63e5' }}>{q.id}</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', background: '#ecfdf5', padding: '2px 8px', borderRadius: 999 }}>{q.status}</span>
+          </div>
+          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 3 }}>{q.type} • {q.date}</div>
+          <p style={{ fontSize: 12.5, color: '#0f172a', marginTop: 8 }}>{q.subject}</p>
+          <div style={{ marginTop: 8, padding: 9, borderRadius: 10, background: '#f4f7fb', fontSize: 11.5, color: '#475569' }}>
+            <strong>Reply:</strong> {q.reply}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* 9. FEEDBACK */
+export function FeedbackScreen({ onBack }) {
+  const [sent, setSent] = useState(false);
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: '#fff', borderRadius: 20, padding: 18, border: '1px solid #e4ecf7' }}>
+        <p style={{ fontSize: 12.5, color: '#64748b' }}>Report bugs or share suggestions for CUIMS.</p>
+        <textarea
+          rows={4}
+          placeholder="Write your feedback..."
+          style={{ width: '100%', marginTop: 12, padding: 12, borderRadius: 12, border: '1px solid #cbd5e1', fontSize: 13, outline: 'none' }}
+        />
+        <button
+          onClick={() => setSent(true)}
+          style={{ marginTop: 12, width: '100%', height: 44, borderRadius: 999, border: 'none', background: '#0b63e5', color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer' }}
+        >
+          <Send size={15} /> {sent ? 'Feedback Sent!' : 'Submit Feedback'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* 10. SETTINGS */
+export function SettingsScreen({ onBack }) {
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #e4ecf7', overflow: 'hidden' }}>
+        <div style={{ padding: 15, borderBottom: '1px solid #eff4fb', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Lock size={18} color="#0b63e5" />
+          <div>
+            <div className="font-display" style={{ fontSize: 14, fontWeight: 700 }}>Change Password</div>
+            <div style={{ fontSize: 11.5, color: '#64748b' }}>Update CUIMS & Internet password</div>
+          </div>
+        </div>
+        <div style={{ padding: 15, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Shield size={18} color="#16a34a" />
+          <div>
+            <div className="font-display" style={{ fontSize: 14, fontWeight: 700 }}>Privacy Policy</div>
+            <div style={{ fontSize: 11.5, color: '#64748b' }}>How your student information is used</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 11. PROFILE / VIRTUAL ID */
+export function ProfileScreen({ onBack }) {
+  return (
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <BackBtn onBack={onBack} />
+      <div style={{ background: 'linear-gradient(135deg, #094ec0, #0b63e5)', borderRadius: 24, padding: 22, color: '#fff', textAlign: 'center', boxShadow: '0 14px 32px rgba(11,99,229,0.26)' }}>
+        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.85 }}>CHANDIGARH UNIVERSITY</div>
+        <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#fff', color: '#0b63e5', margin: '14px auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
+          AK
+        </div>
+        <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>{STUDENT.fullName}</div>
+        <div className="tabular" style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{STUDENT.uid} • {STUDENT.semester}</div>
+        <div style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>{STUDENT.program}</div>
+        <div style={{ margin: '18px auto 8px', width: 132, height: 132, borderRadius: 16, background: '#fff', color: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <QrCode size={98} strokeWidth={1.6} />
+        </div>
+        <div style={{ fontSize: 11, opacity: 0.8 }}>Virtual Student ID • Gate & Library Pass</div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,430 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { HomeTopBar, BottomNav } from './components/Shell';
+import { DynamicIDCardContent } from './components/DynamicIDCard';
+import SignInScreen from './screens/SignInScreen';
+import HomeScreen from './screens/HomeScreen';
+import MenuScreen from './screens/MenuScreen';
+import ExaminationScreen from './screens/ExaminationScreen';
+import {
+  AttendanceScreen,
+  TimetableScreen,
+  LeaveScreen,
+  MessagesScreen,
+  HostelScreen,
+  AccountsScreen,
+  EventsScreen,
+  QueriesScreen,
+  FeedbackScreen,
+  SettingsScreen,
+  ProfileScreen,
+} from './screens/ServiceScreens';
+
+export default function App() {
+  const [screen, setScreen] = useState('home');
+  const [prevScreen, setPrevScreen] = useState('home');
+  const [subBack, setSubBack] = useState(null);
+  const [navAnim, setNavAnim] = useState('anim-tab');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuClosing, setMenuClosing] = useState(false);
+
+  const closeMenuWithAnim = (afterClose) => {
+    if (!menuOpen) {
+      afterClose?.();
+      return;
+    }
+    setMenuClosing(true);
+    setTimeout(() => {
+      setMenuOpen(false);
+      setMenuClosing(false);
+      afterClose?.();
+    }, 250);
+  };
+
+  // Dynamic Island Pull-Down ID Card state
+  const [pullPx, setPullPx] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [idOpen, setIdOpen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
+  const [closeDragPx, setCloseDragPx] = useState(0);
+  const [isClosingDrag, setIsClosingDrag] = useState(false);
+  const dragStartY = useRef(0);
+  const closeDragStartY = useRef(0);
+
+  const closeIDCard = () => {
+    setIsClosing(true);
+    setIdOpen(false);
+    setTimeout(() => {
+      setIsClosing(false);
+    }, 420);
+  };
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }, []);
+
+  const rootTabs = ['home', 'leave', 'messages'];
+
+  const navigateTo = (target) => {
+    if (target === 'menu') {
+      if (menuOpen) {
+        closeMenuWithAnim();
+      } else {
+        setMenuClosing(false);
+        setMenuOpen(true);
+      }
+      return;
+    }
+    if (menuOpen) {
+      closeMenuWithAnim(() => {
+        setSubBack(null);
+        setPrevScreen('home');
+        setNavAnim('anim-push');
+        setScreen(target);
+      });
+      return;
+    }
+    setSubBack(null);
+    setPrevScreen(screen);
+    const isTabSwitch = rootTabs.includes(target) && rootTabs.includes(screen);
+    setNavAnim(isTabSwitch ? 'anim-tab' : 'anim-push');
+    setScreen(target);
+  };
+
+  useEffect(() => {
+    if (!isDragging) return;
+
+    const handleMove = (e) => {
+      const delta = Math.max(0, Math.min(260, e.clientY - dragStartY.current));
+      setPullPx(delta);
+    };
+
+    const handleUp = (e) => {
+      const delta = Math.max(0, e.clientY - dragStartY.current);
+      setIsDragging(false);
+      // Drag-only: open full ID card only if pulled down > 75px
+      if (delta > 75) {
+        setIdOpen(true);
+      } else if (delta > 4) {
+        setIsClosing(true);
+        setTimeout(() => setIsClosing(false), 380);
+      }
+      setPullPx(0);
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+    };
+  }, [isDragging]);
+
+  useEffect(() => {
+    if (!isClosingDrag) return;
+
+    const handleMove = (e) => {
+      const upDelta = Math.max(0, Math.min(220, closeDragStartY.current - e.clientY));
+      setCloseDragPx(upDelta);
+    };
+
+    const handleUp = (e) => {
+      const upDelta = Math.max(0, closeDragStartY.current - e.clientY);
+      setIsClosingDrag(false);
+      setCloseDragPx(0);
+      if (upDelta > 55) {
+        closeIDCard();
+      }
+    };
+
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    return () => {
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+    };
+  }, [isClosingDrag]);
+
+  if (screen === 'signin') {
+    return (
+      <div
+        className="app-shell"
+        style={{
+          backgroundImage: 'url(/assets/campus-bg.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center bottom',
+          backgroundRepeat: 'no-repeat',
+        }}
+      >
+        <main className="app-scroll no-nav" style={{ paddingBottom: 0 }}>
+          <SignInScreen />
+        </main>
+      </div>
+    );
+  }
+
+  const isRootTab = rootTabs.includes(screen);
+  const canGoBack = !isRootTab || Boolean(subBack);
+  const handleBack = () => {
+    if (subBack) {
+      subBack();
+    } else {
+      setNavAnim('anim-pop');
+      setScreen(prevScreen);
+    }
+  };
+  const PAGE_TITLES = {
+    home: '',
+    leave: 'Leave',
+    messages: 'Messages',
+    announcements: 'Announcements',
+    examination: 'Examination',
+    attendance: 'Attendance',
+    timetable: 'Time Table',
+    hostel: 'Hostel',
+    accounts: 'Accounts',
+    events: 'Events',
+    srms: 'SRMS',
+    queries: 'Queries',
+    feedback: 'Feedback',
+    settings: 'Settings',
+    profile: 'Profile',
+  };
+  const islandTitle = menuOpen && !menuClosing ? 'Menu' : PAGE_TITLES[screen] || '';
+  const activeNavTab = menuOpen && !menuClosing ? 'menu' : isRootTab ? screen : 'home';
+
+  const startIslandPull = (e) => {
+    if (canGoBack || isClosing) return;
+    dragStartY.current = e.clientY;
+    setIsDragging(true);
+    setPullPx(0);
+  };
+
+  const startCloseSwipe = (e) => {
+    if (!idOpen || isClosing) return;
+    closeDragStartY.current = e.clientY;
+    setIsClosingDrag(true);
+    setCloseDragPx(0);
+  };
+
+  const closeProgress = isClosingDrag ? Math.min(1, closeDragPx / 180) : 0;
+  const progress = idOpen ? 1 - closeProgress * 0.65 : Math.min(1, pullPx / 180);
+  const showMorphOverlay = idOpen || isDragging || isClosing;
+  const morphWidth = idOpen ? 344 - closeProgress * 160 : 102 + progress * 242;
+  const morphHeight = idOpen ? 536 - closeProgress * 320 : 27 + progress * 460;
+  const morphRadius = idOpen ? 28 + closeProgress * 200 : 999 - progress * 971;
+
+  return (
+    <div className="app-shell">
+      {/* Layer 1: Progressive Liquid Glass Blur Backdrop */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '100%',
+          maxWidth: 460,
+          height: 68,
+          zIndex: 20,
+          background:
+            'linear-gradient(180deg, rgba(244, 247, 251, 0.9) 0%, rgba(244, 247, 251, 0.65) 54%, rgba(244, 247, 251, 0) 100%)',
+          backdropFilter: 'blur(26px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(26px) saturate(180%)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0.45) 80%, transparent 100%)',
+          maskImage:
+            'linear-gradient(to bottom, #000 0%, #000 56%, rgba(0,0,0,0.45) 80%, transparent 100%)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Layer 2: Solid Black Dynamic Island */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 8,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: '100%',
+          maxWidth: 460,
+          zIndex: 26,
+          pointerEvents: 'none',
+        }}
+      >
+        <div style={{ pointerEvents: 'auto' }}>
+          <HomeTopBar
+            canGoBack={canGoBack}
+            title={islandTitle}
+            onBack={handleBack}
+            onIslandPointerDown={startIslandPull}
+            hideIsland={showMorphOverlay}
+          />
+        </div>
+      </div>
+
+      {/* Dimmed Blur Backdrop when Dynamic Island ID Card stretches/opens */}
+      {showMorphOverlay && (
+        <div
+          onClick={() => idOpen && closeIDCard()}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: `rgba(15, 23, 42, ${idOpen ? 0.42 : 0.42 * progress})`,
+            backdropFilter: `blur(${Math.round(8 * progress)}px)`,
+            WebkitBackdropFilter: `blur(${Math.round(8 * progress)}px)`,
+            zIndex: 35,
+            pointerEvents: idOpen ? 'auto' : 'none',
+            transition: isDragging ? 'none' : 'all 0.38s ease',
+          }}
+        />
+      )}
+
+      {/* Stretching Dynamic Island -> Full ID Card Morph */}
+      {showMorphOverlay && (
+        <div
+          onPointerDown={startCloseSwipe}
+          style={{
+            position: 'fixed',
+            top: idOpen ? 72 - closeProgress * 56 : 14,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: morphWidth,
+            height: morphHeight,
+            borderRadius: morphRadius,
+            background: progress > 0.25 ? '#ffffff' : '#000000',
+            boxShadow: '0 24px 60px rgba(15, 23, 42, 0.35)',
+            overflow: 'hidden',
+            zIndex: 40,
+            cursor: idOpen ? 'grab' : 'default',
+            touchAction: 'none',
+            transition:
+              isDragging || isClosingDrag
+                ? 'none'
+                : 'all 0.42s cubic-bezier(0.32, 0.72, 0, 1)',
+          }}
+        >
+          <div
+            style={{
+              width: 344,
+              height: 536,
+              opacity: Math.max(0, (progress - 0.18) / 0.82),
+              transform: `scale(${0.86 + 0.14 * progress})`,
+              transformOrigin: 'top center',
+              transition:
+                isDragging || isClosingDrag
+                  ? 'none'
+                  : 'opacity 0.22s ease, transform 0.38s ease',
+            }}
+          >
+            <DynamicIDCardContent />
+          </div>
+        </div>
+      )}
+
+      {/* Drag-Up Handle Pill Below Open ID Card */}
+      {idOpen && !isClosing && (
+        <div
+          onPointerDown={startCloseSwipe}
+          style={{
+            position: 'fixed',
+            top: 624 - closeProgress * 56,
+            left: '50%',
+            transform: 'translateX(-50%)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 6,
+            zIndex: 41,
+            cursor: 'grab',
+            touchAction: 'none',
+            padding: '8px 24px',
+            opacity: 1 - closeProgress,
+          }}
+        >
+          <div
+            style={{
+              width: 52,
+              height: 5,
+              borderRadius: 999,
+              background: 'rgba(255, 255, 255, 0.85)',
+              boxShadow: '0 2px 8px rgba(0, 0, 0, 0.25)',
+            }}
+          />
+          <span
+            style={{
+              fontSize: 11,
+              fontWeight: 600,
+              color: 'rgba(255, 255, 255, 0.88)',
+              letterSpacing: '0.02em',
+            }}
+          >
+            Drag up to close
+          </span>
+        </div>
+      )}
+
+      <main className="app-scroll">
+        <div key={screen} className={navAnim}>
+          {screen === 'home' && <HomeScreen onNavigate={navigateTo} />}
+          {screen === 'examination' && (
+            <ExaminationScreen onRegisterSubBack={setSubBack} />
+          )}
+          {screen === 'attendance' && <AttendanceScreen />}
+          {screen === 'timetable' && <TimetableScreen />}
+          {screen === 'leave' && <LeaveScreen onRegisterSubBack={setSubBack} />}
+          {screen === 'messages' && <MessagesScreen key="msg" initialTab="messages" />}
+          {screen === 'announcements' && <MessagesScreen key="ann" initialTab="announcements" />}
+          {screen === 'hostel' && <HostelScreen />}
+          {screen === 'accounts' && <AccountsScreen />}
+          {screen === 'events' && <EventsScreen />}
+          {(screen === 'srms' || screen === 'queries') && <QueriesScreen />}
+          {screen === 'feedback' && <FeedbackScreen />}
+          {screen === 'settings' && <SettingsScreen />}
+          {screen === 'profile' && <ProfileScreen />}
+        </div>
+      </main>
+
+      {/* Right-Half Floating Menu Drawer + Blurred Dimmed Backdrop */}
+      {(menuOpen || menuClosing) && (
+        <>
+          <div
+            onClick={() => closeMenuWithAnim()}
+            className={menuClosing ? 'anim-backdrop-exit' : 'anim-backdrop'}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.34)',
+              backdropFilter: 'blur(9px)',
+              WebkitBackdropFilter: 'blur(9px)',
+              zIndex: 28,
+            }}
+          />
+          <div
+            className={`${menuClosing ? 'anim-drawer-right-exit' : 'anim-drawer-right'} no-scrollbar`}
+            style={{
+              position: 'fixed',
+              top: 56,
+              bottom: 90,
+              right: 'max(12px, calc(50% - 218px))',
+              width: 'min(340px, 76vw)',
+              borderRadius: 26,
+              background: '#f4f7fb',
+              border: '1px solid #e2ecf8',
+              boxShadow: '-12px 16px 40px rgba(15, 23, 42, 0.22)',
+              overflowY: 'auto',
+              paddingTop: 10,
+              zIndex: 29,
+            }}
+          >
+            <MenuScreen
+              onNavigate={navigateTo}
+              onLogout={() => closeMenuWithAnim(() => setScreen('signin'))}
+            />
+          </div>
+        </>
+      )}
+
+      <BottomNav activeTab={activeNavTab} onChange={navigateTo} />
+    </div>
+  );
+}
