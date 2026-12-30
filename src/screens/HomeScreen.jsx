@@ -44,28 +44,52 @@ export default function HomeScreen({ onNavigate }) {
         Good Morning, <span style={{ color: '#0b63e5' }}>{STUDENT.name}</span>
       </h2>
 
-      {/* LIVE TIMETABLE HERO CARD — Clean Off-White & Blue Gradient */}
+      {/* LIVE TIMETABLE HERO CARD — Distinct Royal Blue Anchor */}
       <div
         style={{
-          background: 'linear-gradient(145deg, #ffffff 0%, #f4f8ff 52%, #dceafe 100%)',
+          background: 'linear-gradient(135deg, #0842a8 0%, #0b63e5 55%, #2575fc 100%)',
           borderRadius: 24,
           padding: 18,
-          color: '#0f172a',
-          border: '1.5px solid #cfe0ff',
+          color: '#ffffff',
+          border: '1px solid rgba(255, 255, 255, 0.18)',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 14px 32px rgba(11, 99, 229, 0.12)',
+          boxShadow: '0 16px 34px rgba(11, 99, 229, 0.28)',
         }}
       >
+        {/* Subtle decorative glow */}
+        <div
+          style={{
+            position: 'absolute',
+            right: -32,
+            top: -32,
+            width: 150,
+            height: 150,
+            borderRadius: '50%',
+            background: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%)',
+            pointerEvents: 'none',
+          }}
+        />
+
         {/* Top Row */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            position: 'relative',
+            zIndex: 1,
           }}
         >
-          <span className="tabular" style={{ fontSize: 13, fontWeight: 700, color: '#0b63e5' }}>
+          <span
+            className="tabular"
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              color: 'rgba(255, 255, 255, 0.85)',
+              letterSpacing: '0.03em',
+            }}
+          >
             {currentClass.code}
           </span>
 
@@ -74,24 +98,23 @@ export default function HomeScreen({ onNavigate }) {
             style={{
               fontSize: 11.5,
               fontWeight: 700,
-              color: '#0f172a',
-              background: 'rgba(255, 255, 255, 0.78)',
-              border: '1px solid #d8e7fe',
+              color: '#ffffff',
+              background: 'rgba(255, 255, 255, 0.18)',
+              border: '1px solid rgba(255, 255, 255, 0.24)',
               padding: '4px 10px',
               borderRadius: 999,
               display: 'inline-flex',
               alignItems: 'center',
               gap: 5,
-              backdropFilter: 'blur(8px)',
             }}
           >
-            <Clock size={12} color="#0b63e5" /> 28 min left
+            <Clock size={12} color="#ffffff" /> 28 min left
           </span>
         </div>
 
         {/* Subject */}
-        <div style={{ marginTop: 8 }}>
-          <h3 className="font-display" style={{ fontSize: 22.5, fontWeight: 800, color: '#0f172a', lineHeight: 1.15 }}>
+        <div style={{ marginTop: 8, position: 'relative', zIndex: 1 }}>
+          <h3 className="font-display" style={{ fontSize: 22.5, fontWeight: 800, color: '#ffffff', lineHeight: 1.15 }}>
             {currentClass.subject}
           </h3>
         </div>
@@ -103,6 +126,8 @@ export default function HomeScreen({ onNavigate }) {
             alignItems: 'center',
             gap: 10,
             marginTop: 10,
+            position: 'relative',
+            zIndex: 1,
           }}
         >
           <div
@@ -112,16 +137,16 @@ export default function HomeScreen({ onNavigate }) {
               gap: 4,
               padding: '4px 10px',
               borderRadius: 999,
-              background: '#e8f1ff',
+              background: '#ffffff',
               color: '#0b63e5',
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 800,
             }}
           >
             <MapPin size={11.5} /> {currentClass.room.replace('Block-', '').replace('-', ', ')}
           </div>
 
-          <div style={{ width: 1, height: 14, background: '#cbd5e1' }} />
+          <div style={{ width: 1, height: 14, background: 'rgba(255, 255, 255, 0.3)' }} />
 
           <div
             style={{
@@ -129,11 +154,11 @@ export default function HomeScreen({ onNavigate }) {
               alignItems: 'center',
               gap: 4,
               fontSize: 12,
-              fontWeight: 600,
-              color: '#475569',
+              fontWeight: 500,
+              color: 'rgba(255, 255, 255, 0.92)',
             }}
           >
-            <User size={12.5} color="#64748b" /> {currentClass.faculty.split(' (')[0]}
+            <User size={12.5} color="rgba(255, 255, 255, 0.85)" /> {currentClass.faculty.split(' (')[0]}
           </div>
         </div>
 
@@ -144,9 +169,11 @@ export default function HomeScreen({ onNavigate }) {
             display: 'flex',
             alignItems: 'center',
             gap: 10,
+            position: 'relative',
+            zIndex: 1,
           }}
         >
-          <span className="tabular font-display" style={{ fontSize: 12, fontWeight: 800, color: '#0f172a', flexShrink: 0 }}>
+          <span className="tabular font-display" style={{ fontSize: 12, fontWeight: 700, color: '#ffffff', flexShrink: 0 }}>
             10:20 AM
           </span>
           <div
@@ -154,7 +181,7 @@ export default function HomeScreen({ onNavigate }) {
               flex: 1,
               height: 6,
               borderRadius: 999,
-              background: '#dbeafe',
+              background: 'rgba(255, 255, 255, 0.25)',
               overflow: 'hidden',
             }}
           >
@@ -163,17 +190,17 @@ export default function HomeScreen({ onNavigate }) {
                 width: '44%',
                 height: '100%',
                 borderRadius: 999,
-                background: '#0b63e5',
+                background: '#ffffff',
               }}
             />
           </div>
-          <span className="tabular font-display" style={{ fontSize: 12, fontWeight: 800, color: '#0f172a', flexShrink: 0 }}>
+          <span className="tabular font-display" style={{ fontSize: 12, fontWeight: 700, color: '#ffffff', flexShrink: 0 }}>
             11:10 AM
           </span>
         </div>
 
         {/* Subtle Divider */}
-        <div style={{ height: 1, background: '#e2ecfb', marginTop: 14, marginBottom: 12 }} />
+        <div style={{ height: 1, background: 'rgba(255, 255, 255, 0.18)', marginTop: 14, marginBottom: 12 }} />
 
         {/* Up Next Pill Button */}
         <button
@@ -183,9 +210,9 @@ export default function HomeScreen({ onNavigate }) {
             width: '100%',
             padding: '9px 12px',
             borderRadius: 999,
-            border: '1px solid #d8e7fe',
-            background: 'rgba(232, 241, 255, 0.85)',
-            color: '#0b63e5',
+            border: '1px solid rgba(255, 255, 255, 0.22)',
+            background: 'rgba(255, 255, 255, 0.16)',
+            color: '#ffffff',
             fontSize: 11.5,
             fontWeight: 700,
             display: 'flex',
@@ -193,6 +220,8 @@ export default function HomeScreen({ onNavigate }) {
             justifyContent: 'center',
             gap: 6,
             cursor: 'pointer',
+            position: 'relative',
+            zIndex: 1,
           }}
         >
           <CalendarDays size={13.5} />
@@ -354,8 +383,8 @@ export default function HomeScreen({ onNavigate }) {
                   background: '#ffffff',
                   borderRadius: 24,
                   padding: 14,
-                  border: '1px solid #e4ecf7',
-                  boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
+                  border: `1.5px solid ${pct !== null && pct < 75 ? '#fecaca' : '#d2dff2'}`,
+                  boxShadow: '0 8px 20px rgba(15, 23, 42, 0.06)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -594,12 +623,12 @@ export default function HomeScreen({ onNavigate }) {
                   style={{
                     width: '100%',
                     height: 98,
-                    background: 'linear-gradient(155deg, #ffffff 0%, #f5f9ff 65%, #e8f1ff 100%)',
+                    background: 'linear-gradient(155deg, #f0f6ff 0%, #dbeafe 100%)',
                     borderRadius: 22,
                     padding: '14px 6px 12px',
-                    border: '1px solid #d8e7fe',
+                    border: '1.5px solid #bfdbfe',
                     boxShadow:
-                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.92), 0 8px 20px rgba(15, 23, 42, 0.06)',
+                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(11, 99, 229, 0.08)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -675,11 +704,11 @@ export default function HomeScreen({ onNavigate }) {
 
         <div
           style={{
-            background: '#ffffff',
-            borderRadius: 18,
-            padding: '14px 16px',
-            border: '1px solid #e4ecf7',
-            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+            background: '#0f172a',
+            borderRadius: 20,
+            padding: '15px 16px',
+            border: '1px solid #1e293b',
+            boxShadow: '0 10px 24px rgba(15, 23, 42, 0.14)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -692,8 +721,8 @@ export default function HomeScreen({ onNavigate }) {
                 width: 44,
                 height: 44,
                 borderRadius: 13,
-                background: '#eef4ff',
-                color: '#0b63e5',
+                background: 'rgba(59, 130, 246, 0.2)',
+                color: '#60a5fa',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -708,21 +737,21 @@ export default function HomeScreen({ onNavigate }) {
                 style={{
                   fontSize: 14.5,
                   fontWeight: 700,
-                  color: '#0f172a',
+                  color: '#ffffff',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                 }}
               >
                 {STUDENT.mentor.name}{' '}
-                <span className="tabular" style={{ fontSize: 12, fontWeight: 500, color: '#64748b' }}>
+                <span className="tabular" style={{ fontSize: 12, fontWeight: 500, color: '#94a3b8' }}>
                   ({STUDENT.mentor.empId})
                 </span>
               </div>
               <div
                 style={{
                   fontSize: 12,
-                  color: '#64748b',
+                  color: '#94a3b8',
                   marginTop: 2,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -741,8 +770,8 @@ export default function HomeScreen({ onNavigate }) {
               width: 36,
               height: 36,
               borderRadius: 11,
-              background: '#eef4ff',
-              color: '#0b63e5',
+              background: '#0b63e5',
+              color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

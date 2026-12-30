@@ -230,7 +230,7 @@ export default function App() {
           height: 68,
           zIndex: 20,
           background:
-            'linear-gradient(180deg, rgba(244, 247, 251, 0.9) 0%, rgba(244, 247, 251, 0.65) 54%, rgba(244, 247, 251, 0) 100%)',
+            'linear-gradient(180deg, rgba(232, 239, 248, 0.92) 0%, rgba(232, 239, 248, 0.68) 54%, rgba(232, 239, 248, 0) 100%)',
           backdropFilter: 'blur(26px) saturate(180%)',
           WebkitBackdropFilter: 'blur(26px) saturate(180%)',
           WebkitMaskImage:

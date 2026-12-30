@@ -15,17 +15,17 @@
   --sky: #0284c7;
   --sky-soft: rgba(2, 132, 199, 0.12);
 
-  /* White & Blue Theme */
-  --bg: #f4f7fb;
+  /* High-Contrast White & Blue Theme */
+  --bg: #e8eff8;
   --surface: #ffffff;
-  --surface-elevated: #eef3fb;
+  --surface-elevated: #dde7f5;
   --surface-glass: rgba(255, 255, 255, 0.92);
-  --border: #dfe7f3;
-  --border-subtle: #edf2f9;
+  --border: #cfdcf0;
+  --border-subtle: #e2eaf6;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
   --hero-bg: linear-gradient(135deg, #0b3bb8 0%, #155eef 55%, #2b72ff 100%);
   --hero-text: #ffffff;
   --hero-muted: rgba(255, 255, 255, 0.8);
