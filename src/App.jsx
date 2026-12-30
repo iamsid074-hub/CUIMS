@@ -93,16 +93,18 @@ export default function App() {
   useEffect(() => {
     if (!isDragging) return;
 
+    const maxDrag = Math.max(360, window.innerHeight * 0.55);
+
     const handleMove = (e) => {
-      const delta = Math.max(0, Math.min(340, e.clientY - dragStartY.current));
+      const delta = Math.max(0, Math.min(maxDrag + 40, e.clientY - dragStartY.current));
       setPullPx(delta);
     };
 
     const handleUp = (e) => {
       const delta = Math.max(0, e.clientY - dragStartY.current);
       setIsDragging(false);
-      // Require a deliberate pull-down (> 155px) to open full ID card
-      if (delta > 155) {
+      // Require dragging past half the screen (> 52% of viewport height) to snap open
+      if (delta > window.innerHeight * 0.52) {
         setIdOpen(true);
       } else if (delta > 4) {
         setIsClosing(true);
@@ -206,8 +208,9 @@ export default function App() {
     setCloseDragPx(0);
   };
 
+  const maxDrag = typeof window !== 'undefined' ? Math.max(360, window.innerHeight * 0.55) : 440;
   const closeProgress = isClosingDrag ? Math.min(1, closeDragPx / 180) : 0;
-  const progress = idOpen ? 1 - closeProgress * 0.65 : Math.min(1, pullPx / 280);
+  const progress = idOpen ? 1 - closeProgress * 0.65 : Math.min(1, pullPx / maxDrag);
   const showMorphOverlay = idOpen || isDragging || isClosing;
   const morphWidth = idOpen ? 344 - closeProgress * 160 : 116 + progress * 228;
   const morphHeight = idOpen ? 536 - closeProgress * 320 : 30 + progress * 470;
