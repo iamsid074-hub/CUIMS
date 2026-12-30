@@ -15,7 +15,6 @@ import {
   LogOut,
   ChevronRight,
 } from 'lucide-react';
-import { STUDENT } from '../data/mockData';
 
 const MENU_GROUPS = [
   {
@@ -50,38 +49,25 @@ const MENU_GROUPS = [
 export default function MenuScreen({ onNavigate, onLogout }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
-      {/* Compact Student Header Strip */}
+      {/* Clean Chandigarh University Logo Header */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #094ec0 0%, #0b63e5 100%)',
-          borderRadius: 20,
-          padding: '15px 16px',
-          color: '#ffffff',
+          padding: '6px 0 2px',
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          boxShadow: '0 10px 24px rgba(11, 99, 229, 0.22)',
+          justifyContent: 'center',
         }}
       >
-        <div>
-          <div className="font-display" style={{ fontSize: 17, fontWeight: 800 }}>
-            {STUDENT.fullName}
-          </div>
-          <div className="tabular" style={{ fontSize: 12, color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>
-            {STUDENT.uid} • {STUDENT.semester}
-          </div>
-        </div>
-        <span
+        <img
+          src="/assets/cu-logo.png"
+          alt="Chandigarh University"
           style={{
-            fontSize: 11,
-            fontWeight: 700,
-            padding: '4px 10px',
-            borderRadius: 999,
-            background: 'rgba(255,255,255,0.18)',
+            height: 58,
+            width: 'auto',
+            display: 'block',
+            borderRadius: 12,
+            boxShadow: '0 6px 18px rgba(15, 23, 42, 0.08)',
           }}
-        >
-          CUIMS
-        </span>
+        />
       </div>
 
       {/* Grouped Options */}
