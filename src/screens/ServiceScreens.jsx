@@ -287,7 +287,7 @@ export function AttendanceScreen({ onBack }) {
         })}
       </div>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {filtered.map((sub) => {
           const pct = sub.total > 0 ? Math.round((sub.attended / sub.total) * 100) : null;
           const isOpen = expanded === sub.code;
@@ -299,22 +299,22 @@ export function AttendanceScreen({ onBack }) {
               key={sub.code}
               style={{
                 background: '#ffffff',
-                borderRadius: 24,
-                padding: '18px 18px',
+                borderRadius: 26,
+                padding: '24px 20px',
                 border: '1px solid #d2dff2',
-                boxShadow: '0 6px 18px rgba(15, 23, 42, 0.05)',
+                boxShadow: '0 6px 20px rgba(15, 23, 42, 0.05)',
               }}
             >
-              {/* Normal Collapsed Header: Subject Name on top, Code + Classes Attended below, % + Arrow on right */}
+              {/* Normal Collapsed Header: Subject Name on top, Code + Classes Attended below, Arrow on right */}
               <div
                 onClick={() => setExpanded(isOpen ? null : sub.code)}
-                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, cursor: 'pointer' }}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, cursor: 'pointer' }}
               >
                 <div style={{ minWidth: 0 }}>
-                  <div className="font-display" style={{ fontSize: 16, fontWeight: 800, color: '#0f172a', lineHeight: 1.25 }}>
+                  <div className="font-display" style={{ fontSize: 17, fontWeight: 800, color: '#0f172a', lineHeight: 1.25 }}>
                     {sub.name}
                   </div>
-                  <div className="tabular" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 5, fontSize: 12.5 }}>
+                  <div className="tabular" style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 7, fontSize: 13 }}>
                     <span style={{ fontWeight: 700, color: '#0b63e5' }}>{sub.code}</span>
                     <span style={{ color: '#cbd5e1' }}>•</span>
                     <span style={{ fontWeight: 500, color: '#64748b' }}>
@@ -325,8 +325,8 @@ export function AttendanceScreen({ onBack }) {
 
                 <div
                   style={{
-                    width: 32,
-                    height: 32,
+                    width: 36,
+                    height: 36,
                     borderRadius: '50%',
                     background: isOpen ? '#0b63e5' : '#eef4ff',
                     color: isOpen ? '#ffffff' : '#0b63e5',
@@ -337,7 +337,7 @@ export function AttendanceScreen({ onBack }) {
                     transition: 'all 0.2s ease',
                   }}
                 >
-                  {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                  {isOpen ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                 </div>
               </div>
 
