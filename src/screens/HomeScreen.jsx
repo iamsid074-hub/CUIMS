@@ -44,12 +44,10 @@ export default function HomeScreen({ onNavigate }) {
         Good Morning, <span style={{ color: '#0b63e5' }}>{STUDENT.name}</span>
       </h2>
 
-      {/* LIVE TIMETABLE HERO CARD — Silky White & Blue Wave */}
+      {/* LIVE TIMETABLE HERO CARD — Clean Off-White & Blue Gradient */}
       <div
         style={{
-          backgroundImage: 'url(/assets/hero-wave-bg.jpg)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'right center',
+          background: 'linear-gradient(145deg, #ffffff 0%, #f4f8ff 52%, #dceafe 100%)',
           borderRadius: 24,
           padding: 18,
           color: '#0f172a',
