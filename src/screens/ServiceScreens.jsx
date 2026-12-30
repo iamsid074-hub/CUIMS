@@ -4,7 +4,6 @@ import {
   ChevronDown,
   ChevronUp,
   ChevronRight,
-  Calculator,
   Clock,
   MapPin,
   User,
@@ -39,8 +38,6 @@ function BackBtn() {
 export function AttendanceScreen({ onBack }) {
   const [filter, setFilter] = useState('All');
   const [expanded, setExpanded] = useState('25CSH-276');
-  const [attendNext, setAttendNext] = useState(3);
-  const [missNext, setMissNext] = useState(0);
   const [detailSub, setDetailSub] = useState(null);
 
   const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.attended, 0);
@@ -296,10 +293,6 @@ export function AttendanceScreen({ onBack }) {
           const isOpen = expanded === sub.code;
           const color =
             pct === null ? '#94a3b8' : pct > 75 ? '#16a34a' : pct === 75 ? '#ca8a04' : '#dc2626';
-          const pred =
-            sub.total + attendNext + missNext > 0
-              ? Math.round(((sub.attended + attendNext) / (sub.total + attendNext + missNext)) * 100)
-              : 0;
 
           return (
             <div
@@ -388,64 +381,6 @@ export function AttendanceScreen({ onBack }) {
                       </div>
                     ))}
                   </div>
-
-                  {sub.total > 0 && (
-                    <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid #eff4fb' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                        <span style={{ fontSize: 12, fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: 5 }}>
-                          <Calculator size={14} color="#0b63e5" /> Predictor
-                        </span>
-                        <span
-                          className="tabular"
-                          style={{
-                            fontSize: 11.5,
-                            fontWeight: 700,
-                            padding: '3px 9px',
-                            borderRadius: 999,
-                            background: pred >= 75 ? '#ecfdf5' : '#fef2f2',
-                            color: pred >= 75 ? '#16a34a' : '#dc2626',
-                          }}
-                        >
-                          Projected: {pred}%
-                        </span>
-                      </div>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-                        {[
-                          { label: 'Attend', val: attendNext, set: setAttendNext },
-                          { label: 'Miss', val: missNext, set: setMissNext },
-                        ].map((c) => (
-                          <div
-                            key={c.label}
-                            style={{
-                              padding: '8px 10px',
-                              borderRadius: 12,
-                              background: '#f4f7fb',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                            }}
-                          >
-                            <span style={{ fontSize: 12, color: '#475569', fontWeight: 600 }}>{c.label}</span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <button
-                                onClick={() => c.set((v) => Math.max(0, v - 1))}
-                                style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
-                              >
-                                -
-                              </button>
-                              <span className="tabular" style={{ fontSize: 13, fontWeight: 700 }}>{c.val}</span>
-                              <button
-                                onClick={() => c.set((v) => v + 1)}
-                                style={{ width: 22, height: 22, borderRadius: 6, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}
-                              >
-                                +
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
 
                   <button
                     type="button"
