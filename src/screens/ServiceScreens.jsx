@@ -330,25 +330,21 @@ export function AttendanceScreen({ onBack }) {
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-                  <span className="tabular font-display" style={{ fontSize: 20, fontWeight: 800, color }}>
-                    {pct !== null ? `${pct}%` : '—'}
-                  </span>
-                  <div
-                    style={{
-                      width: 30,
-                      height: 30,
-                      borderRadius: '50%',
-                      background: isOpen ? '#0b63e5' : '#eef4ff',
-                      color: isOpen ? '#ffffff' : '#0b63e5',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      transition: 'all 0.2s ease',
-                    }}
-                  >
-                    {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </div>
+                <div
+                  style={{
+                    width: 32,
+                    height: 32,
+                    borderRadius: '50%',
+                    background: isOpen ? '#0b63e5' : '#eef4ff',
+                    color: isOpen ? '#ffffff' : '#0b63e5',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                    transition: 'all 0.2s ease',
+                  }}
+                >
+                  {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </div>
               </div>
 
