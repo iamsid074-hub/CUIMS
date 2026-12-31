@@ -4,7 +4,7 @@
   "description": "Chandigarh University Information Management System",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4f7fb",
+  "background_color": "#ffffff",
   "theme_color": "#d9232e",
   "orientation": "portrait",
   "icons": [

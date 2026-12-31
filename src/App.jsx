@@ -29,6 +29,7 @@ import {
 } from './screens/StudentPackScreens';
 
 export default function App() {
+  const [startupSplash, setStartupSplash] = useState(true);
   const [screen, setScreen] = useState('signin');
   const [prevScreen, setPrevScreen] = useState('home');
   const [subBack, setSubBack] = useState(null);
@@ -36,6 +37,11 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
   const [launchingCU, setLaunchingCU] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setStartupSplash(false), 1450);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleLoginSuccess = () => {
     setLaunchingCU(true);
@@ -168,59 +174,104 @@ export default function App() {
     };
   }, [isClosingDrag]);
 
-  if (launchingCU) {
+  if (startupSplash || launchingCU) {
     return (
       <div
-        className="app-shell anim-tab"
+        className="app-shell"
         style={{
-          background: 'linear-gradient(160deg, #ffffff 0%, #fef2f2 60%, #fee2e2 100%)',
+          background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
           alignItems: 'center',
           justifyContent: 'center',
           padding: 24,
           textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <img
-          src="/assets/cu-logo.png"
-          alt="Chandigarh University"
-          style={{
-            height: 68,
-            width: 'auto',
-            borderRadius: 14,
-            boxShadow: '0 14px 36px rgba(217, 35, 46, 0.14)',
-          }}
-        />
+        {/* Faint oversized CUIMS watermark behind wordmark */}
         <div
+          aria-hidden="true"
+          className="font-display"
           style={{
-            marginTop: 18,
-            width: 140,
-            height: 4,
-            borderRadius: 999,
-            background: '#fee2e2',
-            overflow: 'hidden',
+            position: 'absolute',
+            fontSize: 132,
+            fontWeight: 900,
+            fontStyle: 'italic',
+            letterSpacing: '-0.05em',
+            color: 'rgba(15, 23, 42, 0.04)',
+            userSelect: 'none',
+            pointerEvents: 'none',
+            whiteSpace: 'nowrap',
+            animation: 'cuimsWatermarkDrift 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
           }}
         >
-          <div
-            style={{
-              width: '100%',
-              height: '100%',
-              borderRadius: 999,
-              background: 'linear-gradient(90deg, #d9232e 0%, #d9232e 100%)',
-              animation: 'iosPushEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
-            }}
-          />
+          CUIMS
         </div>
+
+        {/* Crisp CUIMS Wordmark */}
         <div
           className="font-display"
           style={{
-            marginTop: 12,
-            fontSize: 12,
-            fontWeight: 700,
-            letterSpacing: '0.06em',
-            color: '#475569',
+            position: 'relative',
+            zIndex: 1,
+            fontSize: 48,
+            fontWeight: 900,
+            fontStyle: 'italic',
+            letterSpacing: '-0.04em',
+            lineHeight: 1,
+            textShadow: '0 10px 26px rgba(220, 38, 38, 0.14)',
+            animation: 'cuimsWordmarkIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both',
           }}
         >
-          DISCOVER • <span style={{ color: '#d9232e' }}>LEARN</span> • EMPOWER
+          <span style={{ color: '#dc2626' }}>CU</span>
+          <span style={{ color: '#111827' }}>IMS</span>
+        </div>
+
+        {/* Crimson Divider Dash */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            width: 24,
+            height: 3,
+            borderRadius: 999,
+            background: '#dc2626',
+            marginTop: 14,
+            animation: 'cuimsDashExpand 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both',
+          }}
+        />
+
+        {/* Chandigarh University */}
+        <div
+          className="font-display"
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            marginTop: 14,
+            fontSize: 11.5,
+            fontWeight: 700,
+            letterSpacing: '0.24em',
+            color: '#1e293b',
+            animation: 'cuimsSubIn 0.5s ease 0.3s both',
+          }}
+        >
+          CHANDIGARH UNIVERSITY
+        </div>
+
+        {/* Unified Information Management System */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            marginTop: 8,
+            fontSize: 9.5,
+            fontWeight: 500,
+            letterSpacing: '0.02em',
+            color: '#64748b',
+            animation: 'cuimsSubIn 0.5s ease 0.42s both',
+          }}
+        >
+          Unified Information Management System
         </div>
       </div>
     );
