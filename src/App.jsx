@@ -3,6 +3,7 @@ import { HomeTopBar, BottomNav } from './components/Shell';
 import { DynamicIDCardContent } from './components/DynamicIDCard';
 import EntryAnimation from './components/EntryAnimation';
 import OnboardingTutorial from './components/OnboardingTutorial';
+import { useStudentData } from './context/StudentDataContext';
 import SignInScreen from './screens/SignInScreen';
 import HomeScreen from './screens/HomeScreen';
 import MenuScreen from './screens/MenuScreen';
@@ -49,9 +50,18 @@ export default function App() {
     }
     return 'crimson';
   });
+  const { loadLiveStudentData, resetToDemo } = useStudentData();
   const scrollRef = useRef(null);
 
-  const handleLoginSuccess = () => {
+  const handleLoginSuccess = async ({ live } = {}) => {
+    setLaunchingCU(true);
+    if (live) {
+      await loadLiveStudentData();
+    }
+  };
+
+  const handleDemoSignIn = () => {
+    resetToDemo();
     setLaunchingCU(true);
   };
 
@@ -253,7 +263,7 @@ export default function App() {
         }}
       >
         <main className="app-scroll no-nav" style={{ paddingBottom: 0 }}>
-          <SignInScreen onSignIn={handleLoginSuccess} />
+          <SignInScreen onSignIn={handleLoginSuccess} onDemoSignIn={handleDemoSignIn} />
         </main>
       </div>
     );

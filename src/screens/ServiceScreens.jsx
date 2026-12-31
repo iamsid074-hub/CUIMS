@@ -37,6 +37,7 @@ function BackBtn() {
 
 /* 1. ATTENDANCE */
 export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendanceMeta }) {
+  const { attendance: SUBJECTS_ATTENDANCE } = useStudentData();
   const [session, setSession] = useState('CurrentSession (26272)');
   const [filter, setFilter] = useState('All');
   const [expanded, setExpanded] = useState('25CSH-276');
@@ -1899,6 +1900,7 @@ export function SettingsScreen({ onBack, onReplayTour, theme = 'crimson', onChan
 
 /* 11. PROFILE / VIRTUAL ID */
 export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
+  const { student: STUDENT } = useStudentData();
   const [showLibraryCard, setShowLibraryCard] = useState(false);
   const [profileTab, setProfileTab] = useState('personal');
   const prevTriggerRef = React.useRef(libraryTrigger);

@@ -1,14 +1,85 @@
 import React, { useState } from 'react';
-import { ArrowRight, Eye, EyeOff, Lock, User } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Lock, RefreshCw, ShieldCheck, User } from 'lucide-react';
 
-export default function SignInScreen({ onSignIn }) {
+export default function SignInScreen({ onSignIn, onDemoSignIn }) {
+  const [step, setStep] = useState(1); // 1 = User ID, 2 = Password + Captcha
   const [uid, setUid] = useState('');
   const [password, setPassword] = useState('');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaImg, setCaptchaImg] = useState(null);
   const [showPass, setShowPass] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleStep1 = async (e) => {
+    e?.preventDefault();
+    const cleanUid = uid.trim();
+    if (!cleanUid) {
+      setError('Please enter your CUIMS User ID.');
+      return;
+    }
+    setError('');
+    setLoading(true);
+    try {
+      const res = await fetch('/api/auth/step1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ uid: cleanUid }),
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) {
+        throw new Error('LIVE_API_UNAVAILABLE');
+      }
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || 'Invalid User ID.');
+      } else {
+        setCaptchaImg(data.captchaDataUrl || null);
+        setCaptcha('');
+        setStep(2);
+      }
+    } catch (err) {
+      if (err.message === 'LIVE_API_UNAVAILABLE') {
+        setError('Live CUIMS API runs on Vercel deployment. Use Demo Mode below to preview locally.');
+      } else {
+        setError('Could not connect to CUIMS right now. You can use Demo Mode below.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    onSignIn?.();
+    if (!password) {
+      setError('Please enter your password.');
+      return;
+    }
+    if (captchaImg && !captcha.trim()) {
+      setError('Please enter the captcha shown above.');
+      return;
+    }
+    setError('');
+    setLoading(true);
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ uid: uid.trim(), password, captcha: captcha.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setError(data.error || 'Invalid Password or Captcha.');
+      } else {
+        onSignIn?.({ live: true, uid: data.uid });
+      }
+    } catch {
+      setError('Connection error while verifying with CUIMS.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -68,7 +139,7 @@ export default function SignInScreen({ onSignIn }) {
 
       {/* Main White Sign-In Card */}
       <form
-        onSubmit={handleSubmit}
+        onSubmit={step === 1 ? handleStep1 : handleLogin}
         style={{
           margin: '4px 20px 26px',
           background: '#ffffff',
@@ -118,6 +189,25 @@ export default function SignInScreen({ onSignIn }) {
           }}
         />
 
+        {/* Error Banner */}
+        {error && (
+          <div
+            style={{
+              marginBottom: 14,
+              padding: '10px 12px',
+              borderRadius: 12,
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              color: '#b91c1c',
+              fontSize: 12,
+              fontWeight: 600,
+              lineHeight: 1.35,
+            }}
+          >
+            {error}
+          </div>
+        )}
+
         {/* User ID */}
         <div style={{ marginBottom: 14 }}>
           <label
@@ -139,15 +229,16 @@ export default function SignInScreen({ onSignIn }) {
               height: 46,
               padding: '0 14px',
               borderRadius: 12,
-              background: '#f8fafc',
+              background: step === 2 ? '#f1f5f9' : '#f8fafc',
               border: '1px solid #cbd5e1',
             }}
           >
             <User size={18} color="#475569" strokeWidth={1.7} />
             <input
               value={uid}
+              readOnly={step === 2}
               onChange={(e) => setUid(e.target.value)}
-              placeholder="Enter User ID"
+              placeholder="Enter CUIMS User ID"
               className="tabular"
               style={{
                 flex: 1,
@@ -159,69 +250,170 @@ export default function SignInScreen({ onSignIn }) {
                 fontWeight: 500,
               }}
             />
+            {step === 2 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStep(1);
+                  setPassword('');
+                  setCaptcha('');
+                  setError('');
+                }}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#d9232e',
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Change
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Password */}
-        <div style={{ marginBottom: 18 }}>
-          <label
-            style={{
-              display: 'block',
-              fontSize: 13,
-              fontWeight: 600,
-              color: '#475569',
-              marginBottom: 6,
-            }}
-          >
-            Password
-          </label>
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              height: 46,
-              padding: '0 14px',
-              borderRadius: 12,
-              background: '#f8fafc',
-              border: '1px solid #cbd5e1',
-            }}
-          >
-            <Lock size={18} color="#475569" strokeWidth={1.7} />
-            <input
-              type={showPass ? 'text' : 'password'}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Enter Password"
-              style={{
-                flex: 1,
-                border: 'none',
-                outline: 'none',
-                background: 'transparent',
-                color: '#0f172a',
-                fontSize: 14.5,
-                fontWeight: 500,
-              }}
-            />
-            <button
-              type="button"
-              onClick={() => setShowPass((v) => !v)}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: '#475569',
-                cursor: 'pointer',
-                display: 'flex',
-              }}
-            >
-              {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-        </div>
+        {/* Step 2: Password + Live CUIMS Captcha */}
+        {step === 2 && (
+          <>
+            <div style={{ marginBottom: 14 }}>
+              <label
+                style={{
+                  display: 'block',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: '#475569',
+                  marginBottom: 6,
+                }}
+              >
+                Password
+              </label>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                  height: 46,
+                  padding: '0 14px',
+                  borderRadius: 12,
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                }}
+              >
+                <Lock size={18} color="#475569" strokeWidth={1.7} />
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter Password"
+                  style={{
+                    flex: 1,
+                    border: 'none',
+                    outline: 'none',
+                    background: 'transparent',
+                    color: '#0f172a',
+                    fontSize: 14.5,
+                    fontWeight: 500,
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass((v) => !v)}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    color: '#475569',
+                    cursor: 'pointer',
+                    display: 'flex',
+                  }}
+                >
+                  {showPass ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
+              </div>
+            </div>
 
-        {/* Login Pill Button */}
+            {captchaImg && (
+              <div style={{ marginBottom: 16 }}>
+                <label
+                  style={{
+                    display: 'block',
+                    fontSize: 13,
+                    fontWeight: 600,
+                    color: '#475569',
+                    marginBottom: 6,
+                  }}
+                >
+                  Security Captcha
+                </label>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                  <img
+                    src={captchaImg}
+                    alt="CUIMS Captcha"
+                    style={{
+                      height: 42,
+                      borderRadius: 10,
+                      border: '1px solid #cbd5e1',
+                      background: '#f8fafc',
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={handleStep1}
+                    title="Refresh Captcha"
+                    style={{
+                      width: 38,
+                      height: 38,
+                      borderRadius: 10,
+                      border: '1px solid #cbd5e1',
+                      background: '#f8fafc',
+                      color: '#475569',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <RefreshCw size={15} />
+                  </button>
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    height: 44,
+                    padding: '0 14px',
+                    borderRadius: 12,
+                    background: '#f8fafc',
+                    border: '1px solid #cbd5e1',
+                  }}
+                >
+                  <ShieldCheck size={17} color="#475569" strokeWidth={1.7} />
+                  <input
+                    value={captcha}
+                    onChange={(e) => setCaptcha(e.target.value)}
+                    placeholder="Type Captcha"
+                    style={{
+                      flex: 1,
+                      border: 'none',
+                      outline: 'none',
+                      background: 'transparent',
+                      color: '#0f172a',
+                      fontSize: 14,
+                      fontWeight: 600,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Primary Action Pill Button */}
         <button
           type="submit"
+          disabled={loading}
           style={{
             width: '100%',
             height: 48,
@@ -231,7 +423,8 @@ export default function SignInScreen({ onSignIn }) {
             color: '#ffffff',
             fontSize: 15.5,
             fontWeight: 700,
-            cursor: 'pointer',
+            cursor: loading ? 'wait' : 'pointer',
+            opacity: loading ? 0.78 : 1,
             position: 'relative',
             display: 'flex',
             alignItems: 'center',
@@ -239,7 +432,7 @@ export default function SignInScreen({ onSignIn }) {
             boxShadow: '0 8px 20px rgba(217, 20, 30, 0.3)',
           }}
         >
-          <span>Login</span>
+          <span>{loading ? 'Connecting to CUIMS...' : step === 1 ? 'Next' : 'Login to CUIMS'}</span>
           <ArrowRight
             size={18}
             style={{ position: 'absolute', right: 18 }}
@@ -280,9 +473,10 @@ export default function SignInScreen({ onSignIn }) {
           <div style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
         </div>
 
-        {/* Go Back */}
+        {/* Preview Demo Mode */}
         <button
           type="button"
+          onClick={() => onDemoSignIn?.()}
           style={{
             width: '100%',
             height: 44,
@@ -290,13 +484,13 @@ export default function SignInScreen({ onSignIn }) {
             border: 'none',
             background: '#e5e9f0',
             color: '#0f172a',
-            fontSize: 14.5,
+            fontSize: 14,
             fontWeight: 700,
             cursor: 'pointer',
             marginBottom: 12,
           }}
         >
-          Go Back
+          Continue in Demo Mode
         </button>
 
         {/* Click Here for Registration */}

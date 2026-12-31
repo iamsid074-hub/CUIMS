@@ -1,6 +1,8 @@
 import React from 'react';
+import { useStudentData } from '../context/StudentDataContext';
 
 export function DynamicIDCardContent() {
+  const { student: STUDENT } = useStudentData();
   return (
     <div
       style={{
@@ -42,7 +44,7 @@ export function DynamicIDCardContent() {
             marginTop: 6,
           }}
         >
-          UNIVERSITY ID <span style={{ color: '#d9232e' }}>25ADM00001</span>
+          UNIVERSITY ID <span style={{ color: '#d9232e' }}>{STUDENT.uid}</span>
         </div>
 
         {/* Student Photo / Avatar */}
@@ -63,18 +65,18 @@ export function DynamicIDCardContent() {
             boxShadow: '0 6px 16px rgba(217, 35, 46, 0.14)',
           }}
         >
-          AD
+          {STUDENT.initials || 'AD'}
         </div>
 
         {/* Details Grid */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11.5 }}>
           {[
-            { label: 'NAME', val: 'ADMIN' },
-            { label: 'COURSE', val: 'B.E. (Hons.) CSE (Cyber Security)' },
-            { label: "FATHER'S NAME", val: 'ADMIN GUARDIAN' },
-            { label: "MOTHER'S NAME", val: 'ADMIN GUARDIAN' },
+            { label: 'NAME', val: (STUDENT.fullName || 'ADMIN').toUpperCase() },
+            { label: 'COURSE', val: STUDENT.program },
+            { label: "FATHER'S NAME", val: (STUDENT.fatherName || 'ADMIN GUARDIAN').toUpperCase() },
+            { label: "MOTHER'S NAME", val: (STUDENT.motherName || 'ADMIN GUARDIAN').toUpperCase() },
             { label: 'TYPE', val: 'Day-Scholar' },
-            { label: 'STATUS', val: 'Active' },
+            { label: 'STATUS', val: STUDENT.status || 'Active' },
           ].map((row) => (
             <div
               key={row.label}
@@ -101,7 +103,7 @@ export function DynamicIDCardContent() {
             ADDRESS
           </div>
           <div style={{ fontSize: 10.5, fontWeight: 600, color: '#334155', marginTop: 2, lineHeight: 1.35 }}>
-            CU Campus, Gharuan, Mohali, Punjab 140413
+            {STUDENT.address || 'CU Campus, Gharuan, Mohali, Punjab 140413'}
           </div>
         </div>
 

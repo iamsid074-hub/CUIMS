@@ -15,7 +15,8 @@ import {
   Shield,
   BookOpen,
 } from 'lucide-react';
-import { STUDENT, TODAY_CLASSES, SUBJECTS_ATTENDANCE } from '../data/mockData';
+import { TODAY_CLASSES } from '../data/mockData';
+import { useStudentData } from '../context/StudentDataContext';
 
 function getAttendanceColor(pct) {
   if (pct === null) return '#94a3b8';
@@ -33,6 +34,7 @@ function getAttendanceColor(pct) {
 }
 
 export default function HomeScreen({ onNavigate }) {
+  const { student: STUDENT, attendance: SUBJECTS_ATTENDANCE } = useStudentData();
   const currentClass = TODAY_CLASSES[0];
 
   return (

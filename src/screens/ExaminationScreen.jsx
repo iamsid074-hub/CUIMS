@@ -8,9 +8,10 @@ import {
   HelpCircle,
   Award,
 } from 'lucide-react';
-import { DATESHEET_EXAMS, STUDENT } from '../data/mockData';
+import { useStudentData } from '../context/StudentDataContext';
 
 export default function ExaminationScreen({ onRegisterSubBack }) {
+  const { datesheet: DATESHEET_EXAMS, student: STUDENT } = useStudentData();
   const [subView, setSubView] = useState('hub'); // hub | datesheet | result | marks | practical | query | amcat
   const [expandedCode, setExpandedCode] = useState('25CSH-232');
   const [marksSession, setMarksSession] = useState('CurrentSession-26272');
