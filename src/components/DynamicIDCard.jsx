@@ -42,7 +42,7 @@ export function DynamicIDCardContent() {
             marginTop: 6,
           }}
         >
-          UNIVERSITY ID <span style={{ color: '#d9232e' }}>25BCY70199</span>
+          UNIVERSITY ID <span style={{ color: '#d9232e' }}>25ADM00001</span>
         </div>
 
         {/* Student Photo / Avatar */}
@@ -63,18 +63,18 @@ export function DynamicIDCardContent() {
             boxShadow: '0 6px 16px rgba(11, 99, 229, 0.14)',
           }}
         >
-          AK
+          AD
         </div>
 
         {/* Details Grid */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 5, fontSize: 11.5 }}>
           {[
-            { label: 'NAME', val: 'ANSHU' },
+            { label: 'NAME', val: 'ADMIN' },
             { label: 'COURSE', val: 'B.E. (Hons.) CSE (Cyber Security)' },
-            { label: "FATHER'S NAME", val: 'SUDHIR' },
-            { label: "MOTHER'S NAME", val: 'SUMAN' },
+            { label: "FATHER'S NAME", val: 'ADMIN GUARDIAN' },
+            { label: "MOTHER'S NAME", val: 'ADMIN GUARDIAN' },
             { label: 'TYPE', val: 'Day-Scholar' },
-            { label: 'STATUS', val: 'Pending Dues' },
+            { label: 'STATUS', val: 'Active' },
           ].map((row) => (
             <div
               key={row.label}
@@ -101,7 +101,7 @@ export function DynamicIDCardContent() {
             ADDRESS
           </div>
           <div style={{ fontSize: 10.5, fontWeight: 600, color: '#334155', marginTop: 2, lineHeight: 1.35 }}>
-            Rewari, Haryana, Malupura Mohalla, Rewari 123302
+            CU Campus, Gharuan, Mohali, Punjab 140413
           </div>
         </div>
 

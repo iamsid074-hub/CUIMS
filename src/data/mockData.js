@@ -1,14 +1,14 @@
 export const STUDENT = {
-  name: 'Anshu',
-  fullName: 'Anshu Kumar',
-  uid: '25BCY70199',
+  name: 'Admin',
+  fullName: 'CUIMS Admin',
+  uid: '25ADM00001',
   program: 'B.E. (Hons.) Computer Science & Engineering',
   semester: 'Semester 4',
   batch: '26272',
   mentor: {
-    name: 'Ankit Kumar Dubey',
-    empId: 'E19315',
-    email: 'ankit.e19315@cumail.in',
+    name: 'Dr. R. Sharma',
+    empId: 'E10001',
+    email: 'mentor@cumail.in',
   },
 };
 
@@ -30,7 +30,7 @@ export const TODAY_CLASSES = [
     time: '11:20 – 12:10 PM',
     type: 'Lecture',
     room: 'Block-D3-405',
-    faculty: 'Ankit Kumar Dubey (E19315)',
+    faculty: 'Dr. R. Sharma (E10001)',
     status: 'Scheduled',
   },
   {

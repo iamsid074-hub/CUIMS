@@ -110,7 +110,7 @@ export function AttendanceScreen({ onBack }) {
                 textTransform: 'uppercase',
               }}
             >
-              ANSHU
+              ADMIN
             </div>
             <div
               className="font-display"
@@ -124,7 +124,7 @@ export function AttendanceScreen({ onBack }) {
                 marginTop: 2,
               }}
             >
-              YADAV
+              PORTAL
             </div>
             <div
               className="tabular"
@@ -551,7 +551,7 @@ const DAYS = [
 
 const TIMETABLE_SLOTS = [
   { id: 1, subject: 'Operating System', type: 'Lecture', start: 620, end: 670, room: 'D3, 507', faculty: 'Mandeep Singh' },
-  { id: 2, subject: 'Computer Networks', type: 'Lecture', start: 680, end: 730, room: 'D3, 405', faculty: 'Ankit Kumar Dubey' },
+  { id: 2, subject: 'Computer Networks', type: 'Lecture', start: 680, end: 730, room: 'D3, 405', faculty: 'Dr. R. Sharma' },
   { id: 3, subject: 'Fundamental of Cybersecurity', type: 'Lecture', start: 730, end: 780, room: 'D3, 401', faculty: 'Shweta' },
   { id: 4, subject: 'Soft Skills – II', type: 'Practical', start: 835, end: 885, room: 'D2, 317', faculty: 'Jaspreet Kaur' },
   { id: 5, subject: 'Soft Skills – II', type: 'Practical', start: 885, end: 935, room: 'D2, 317', faculty: 'Jaspreet Kaur' },
@@ -1592,7 +1592,7 @@ export function ProfileScreen({ onBack }) {
       <div style={{ background: 'linear-gradient(135deg, #094ec0, #0b63e5)', borderRadius: 24, padding: 22, color: '#fff', textAlign: 'center', boxShadow: '0 14px 32px rgba(11,99,229,0.26)' }}>
         <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.85 }}>CHANDIGARH UNIVERSITY</div>
         <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#fff', color: '#0b63e5', margin: '14px auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
-          AK
+          AD
         </div>
         <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>{STUDENT.fullName}</div>
         <div className="tabular" style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{STUDENT.uid} • {STUDENT.semester}</div>
