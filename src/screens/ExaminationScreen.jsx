@@ -5,12 +5,19 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  HelpCircle,
+  Award,
 } from 'lucide-react';
 import { DATESHEET_EXAMS, STUDENT } from '../data/mockData';
 
 export default function ExaminationScreen({ onRegisterSubBack }) {
-  const [subView, setSubView] = useState('hub'); // hub | datesheet | result | marks | practical
+  const [subView, setSubView] = useState('hub'); // hub | datesheet | result | marks | practical | query | amcat
   const [expandedCode, setExpandedCode] = useState('25CSH-232');
+  const [marksSession, setMarksSession] = useState('CurrentSession-26272');
+  const [queryMode, setQueryMode] = useState('New Query');
+  const [queryType, setQueryType] = useState('Result');
+  const [querySem, setQuerySem] = useState('Semester 4');
+  const [querySubmitted, setQuerySubmitted] = useState(false);
 
   React.useEffect(() => {
     if (!onRegisterSubBack) return;
@@ -200,9 +207,132 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
     );
   }
 
+  if (subView === 'query') {
+    return (
+      <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, background: '#fff', padding: 4, borderRadius: 14, border: '1px solid #f2e2e5' }}>
+          {['New Query', 'Query Status', 'Query History'].map((m) => (
+            <button
+              key={m}
+              type="button"
+              onClick={() => setQueryMode(m)}
+              style={{
+                padding: '8px 6px',
+                borderRadius: 10,
+                border: 'none',
+                background: queryMode === m ? '#d9232e' : 'transparent',
+                color: queryMode === m ? '#fff' : '#64748b',
+                fontSize: 11.5,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+
+        {queryMode === 'New Query' ? (
+          <div style={{ background: '#ffffff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#475569', marginBottom: 6 }}>Query Type</div>
+              <select
+                value={queryType}
+                onChange={(e) => setQueryType(e.target.value)}
+                style={{ width: '100%', padding: '10px 12px', borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13, fontWeight: 600, color: '#0f172a', background: '#f8fafc' }}
+              >
+                {['Result', 'DateSheet', 'DMC', 'Degree', 'Final/MST Exams', 'Other'].map((t) => (
+                  <option key={t} value={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <div style={{ fontSize: 11.5, fontWeight: 700, color: '#475569', marginBottom: 6 }}>Semester</div>
+              <select
+                value={querySem}
+                onChange={(e) => setQuerySem(e.target.value)}
+                style={{ width: '100%', padding: '10px 12px', borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13, fontWeight: 600, color: '#0f172a', background: '#f8fafc' }}
+              >
+                {['Semester 1', 'Semester 2', 'Semester 3', 'Semester 4'].map((s) => (
+                  <option key={s} value={s}>{s}</option>
+                ))}
+              </select>
+            </div>
+            <textarea
+              rows={3}
+              placeholder="Describe your exam query..."
+              style={{ width: '100%', padding: 12, borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 13, outline: 'none', resize: 'none' }}
+            />
+            <button
+              type="button"
+              onClick={() => setQuerySubmitted(true)}
+              style={{
+                width: '100%',
+                padding: '11px 14px',
+                borderRadius: 12,
+                border: 'none',
+                background: querySubmitted ? '#dcfce7' : '#d9232e',
+                color: querySubmitted ? '#15803d' : '#fff',
+                fontSize: 13,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              {querySubmitted ? 'Exam Query Submitted ✓' : 'Submit Query'}
+            </button>
+          </div>
+        ) : (
+          <div style={{ background: '#ffffff', borderRadius: 20, padding: 24, textAlign: 'center', border: '1px solid #f2e2e5' }}>
+            <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
+              No {queryMode} Records
+            </div>
+            <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+              Your examination queries will appear here once submitted.
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  if (subView === 'amcat') {
+    return (
+      <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <div style={{ background: 'linear-gradient(135deg, #b91c1c, #d9232e)', borderRadius: 22, padding: 18, color: '#fff' }}>
+          <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>EMPLOYABILITY ASSESSMENT</div>
+          <div className="font-display" style={{ fontSize: 19, fontWeight: 800, marginTop: 4 }}>AMCAT & Technical Result</div>
+        </div>
+        {[
+          { label: 'Logical Ability', score: '78%ile' },
+          { label: 'Quantitative Aptitude', score: '74%ile' },
+          { label: 'Automata / Coding', score: '82%ile' },
+        ].map((r) => (
+          <div key={r.label} style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{r.label}</span>
+            <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800, color: '#d9232e' }}>{r.score}</span>
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   if (subView === 'result' || subView === 'marks') {
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {subView === 'marks' && (
+          <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid #f2e2e5', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+            <span style={{ fontSize: 12, fontWeight: 700, color: '#64748b' }}>Academic Session</span>
+            <select
+              value={marksSession}
+              onChange={(e) => setMarksSession(e.target.value)}
+              style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
+            >
+              <option value="CurrentSession-26272">CurrentSession (26272)</option>
+              <option value="PreviousSession-26271">PreviousSession (26271)</option>
+              <option value="WinterSession-26274">WinterSession (26274)</option>
+            </select>
+          </div>
+        )}
         <div
           style={{
             background: '#ffffff',
@@ -213,7 +343,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
           }}
         >
           <div className="font-display" style={{ fontSize: 17, fontWeight: 800, color: '#0f172a' }}>
-            {subView === 'result' ? 'Result (Regular) — Sem 3' : 'Session Marks — Sem 4'}
+            {subView === 'result' ? 'Result (Regular) — Sem 3' : `Session Marks (${marksSession})`}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
             <div style={{ padding: 14, borderRadius: 14, background: '#ecfdf5' }}>
@@ -323,6 +453,53 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             </div>
           </button>
         ))}
+      </div>
+
+      {/* Real CUIMS Exam Extras: Raise Exam Query & AMCAT Result */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <button
+          type="button"
+          onClick={() => setSubView('query')}
+          style={{
+            background: '#ffffff',
+            borderRadius: 20,
+            padding: '13px 14px',
+            border: '1px solid #eed8dc',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            cursor: 'pointer',
+            textAlign: 'left',
+          }}
+        >
+          <HelpCircle size={18} color="#d9232e" />
+          <div>
+            <div className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>Raise Query</div>
+            <div style={{ fontSize: 10.5, color: '#64748b' }}>Result / DMC / DateSheet</div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setSubView('amcat')}
+          style={{
+            background: '#ffffff',
+            borderRadius: 20,
+            padding: '13px 14px',
+            border: '1px solid #eed8dc',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            cursor: 'pointer',
+            textAlign: 'left',
+          }}
+        >
+          <Award size={18} color="#d9232e" />
+          <div>
+            <div className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>AMCAT Result</div>
+            <div style={{ fontSize: 10.5, color: '#64748b' }}>Technical & Aptitude</div>
+          </div>
+        </button>
       </div>
     </div>
   );

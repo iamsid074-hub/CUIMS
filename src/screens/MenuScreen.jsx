@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   GraduationCap,
   Building2,
@@ -14,6 +14,16 @@ import {
   Settings,
   LogOut,
   ChevronRight,
+  BookOpen,
+  FileText,
+  Bus,
+  Library,
+  Briefcase,
+  Sparkles,
+  Mail,
+  FileCheck2,
+  ShieldCheck,
+  Search,
 } from 'lucide-react';
 
 const MENU_GROUPS = [
@@ -23,16 +33,30 @@ const MENU_GROUPS = [
       { id: 'examination', label: 'Examination', sub: 'Datesheet, Result Regular, Marks View & Practical', icon: GraduationCap },
       { id: 'attendance', label: 'Attendance', sub: 'Current Semester, Date-wise & Today', icon: Clock },
       { id: 'timetable', label: 'Time Table', sub: 'Day-wise Time Table, Schedule & Classes', icon: CalendarDays },
+      { id: 'courses', label: 'My Courses & Lecture Plan', sub: 'Syllabus progress, units & faculty', icon: BookOpen },
+      { id: 'resources', label: 'Resource Library', sub: 'Notes, Lab Manuals & Question Banks', icon: FileText },
       { id: 'leave', label: 'Student Leave Application', sub: 'Duty Leave & Medical Leave', icon: CalendarCheck },
     ],
   },
   {
-    title: 'Campus & Finance',
+    title: 'Campus & Career',
     items: [
       { id: 'hostel', label: 'Hostel', sub: 'Hostel Status, Seater, Hostel Name & Room No', icon: Building2 },
-      { id: 'accounts', label: 'Accounts', sub: 'Fee Status, Pending & Other Dues', icon: CreditCard },
+      { id: 'transport', label: 'Transport & E-Mobility', sub: 'Bus Pass & Student Buggie Consent', icon: Bus },
+      { id: 'accounts', label: 'Accounts', sub: 'Fee Status, Receipts & Pending Dues', icon: CreditCard },
+      { id: 'library', label: 'Library & E-Library', sub: 'Discussion Room Booking, IEEE & EBSCO', icon: Library },
+      { id: 'dcpd', label: 'DCPD & Placements', sub: 'CUCAT Mock Tests, Career & Job Alerts', icon: Briefcase },
       { id: 'events', label: 'Events', sub: 'Event Name, Date, Coordinator & Venue', icon: Calendar },
       { id: 'announcements', label: 'Announcements', sub: 'Academics, Accounts, Admission & Events', icon: Megaphone },
+    ],
+  },
+  {
+    title: 'Quick Links & Docs',
+    items: [
+      { id: 'lms', label: 'CU LMS (SSO)', sub: 'Assignments, Quizzes & Recorded Lectures', icon: Sparkles },
+      { id: 'uni-email', label: 'My University Email', sub: 'Microsoft 365 Student Mailbox (@cuchd.in)', icon: Mail },
+      { id: 'noc-docs', label: 'Apply NOC / Loan Docs', sub: 'General NOC, Internship NOC & Bonafide', icon: FileCheck2 },
+      { id: 'facilitation', label: 'Anti-Ragging & Facilitation', sub: '24×7 Helpline & Student Care Center', icon: ShieldCheck },
     ],
   },
   {
@@ -47,6 +71,19 @@ const MENU_GROUPS = [
 ];
 
 export default function MenuScreen({ onNavigate, onLogout }) {
+  const [query, setQuery] = useState('');
+  const q = query.trim().toLowerCase();
+  const filteredGroups = q
+    ? MENU_GROUPS.map((g) => ({
+        ...g,
+        items: g.items.filter(
+          (item) =>
+            item.label.toLowerCase().includes(q) ||
+            item.sub.toLowerCase().includes(q)
+        ),
+      })).filter((g) => g.items.length > 0)
+    : MENU_GROUPS;
+
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 18 }}>
       {/* Clean Chandigarh University Logo Header */}
@@ -70,8 +107,39 @@ export default function MenuScreen({ onNavigate, onLogout }) {
         />
       </div>
 
+      {/* Search Page Bar */}
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
+          background: '#ffffff',
+          borderRadius: 14,
+          padding: '10px 13px',
+          border: '1px solid #f2e2e5',
+          boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
+        }}
+      >
+        <Search size={16} color="#94a3b8" />
+        <input
+          type="text"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search CUIMS pages (e.g. courses, library, NOC)..."
+          style={{
+            border: 'none',
+            outline: 'none',
+            background: 'transparent',
+            fontSize: 13,
+            color: '#0f172a',
+            width: '100%',
+            fontWeight: 500,
+          }}
+        />
+      </div>
+
       {/* Grouped Options */}
-      {MENU_GROUPS.map((group) => (
+      {filteredGroups.map((group) => (
         <section key={group.title}>
           <div
             style={{

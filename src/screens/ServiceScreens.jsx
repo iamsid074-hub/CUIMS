@@ -36,6 +36,7 @@ function BackBtn() {
 
 /* 1. ATTENDANCE */
 export function AttendanceScreen({ onBack }) {
+  const [session, setSession] = useState('CurrentSession (26272)');
   const [filter, setFilter] = useState('All');
   const [expanded, setExpanded] = useState('25CSH-276');
   const [detailSub, setDetailSub] = useState(null);
@@ -49,6 +50,19 @@ export function AttendanceScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
+
+      <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid #f2e2e5', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+        <span style={{ fontSize: 12, fontWeight: 700, color: '#64748b' }}>Academic Session</span>
+        <select
+          value={session}
+          onChange={(e) => setSession(e.target.value)}
+          style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
+        >
+          <option value="CurrentSession (26272)">CurrentSession (26272)</option>
+          <option value="PreviousSession (26271)">PreviousSession (26271)</option>
+          <option value="WinterSession (26274)">WinterSession (26274)</option>
+        </select>
+      </div>
 
       <div
         style={{
@@ -906,6 +920,8 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
     return () => onRegisterSubBack(null);
   }, [selected, showForm, onRegisterSubBack]);
   const [leaveType, setLeaveType] = useState('day'); // 'day' | 'lecture'
+  const [dutyScope, setDutyScope] = useState('Internal'); // 'Internal' | 'External'
+  const [activityFilter, setActivityFilter] = useState('All Events');
   const [category, setCategory] = useState('');
   const [date, setDate] = useState('');
   const [purpose, setPurpose] = useState('');
@@ -932,6 +948,45 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
     return (
       <div style={{ padding: '6px 18px 28px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <BackBtn onBack={() => setShowForm(false)} label={selected} />
+
+        {/* Real CUIMS Duty Leave: Internal / External + Explore Activities */}
+        {selected === 'Duty Leave' && (
+          <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              {['Internal', 'External'].map((scope) => (
+                <button
+                  key={scope}
+                  type="button"
+                  onClick={() => setDutyScope(scope)}
+                  style={{
+                    padding: '9px 10px',
+                    borderRadius: 12,
+                    border: dutyScope === scope ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
+                    background: dutyScope === scope ? '#fef2f2' : '#f8fafc',
+                    color: dutyScope === scope ? '#b91c1c' : '#475569',
+                    fontSize: 12.5,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {scope}
+                </button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+              <span style={{ fontSize: 11.5, fontWeight: 700, color: '#64748b' }}>Explore Activities</span>
+              <select
+                value={activityFilter}
+                onChange={(e) => setActivityFilter(e.target.value)}
+                style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 11.5, padding: '5px 10px', borderRadius: 999, outline: 'none' }}
+              >
+                <option value="All Events">All Events</option>
+                <option value="Hackathons">Hackathons</option>
+                <option value="Cultural / Sports">Cultural / Sports</option>
+              </select>
+            </div>
+          </div>
+        )}
 
         {/* Type * */}
         <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
@@ -1495,10 +1550,78 @@ export function EventsScreen({ onBack }) {
 export function QueriesScreen({ onBack }) {
   const [rating, setRating] = useState(0);
   const [saved, setSaved] = useState(false);
+  const [issueRegarding, setIssueRegarding] = useState('Academics / Attendance');
+  const [otpTarget, setOtpTarget] = useState('Mobile');
+  const [fileName, setFileName] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
 
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <BackBtn onBack={onBack} />
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
+          Raise SRMS Request
+        </div>
+        <select
+          value={issueRegarding}
+          onChange={(e) => setIssueRegarding(e.target.value)}
+          style={{ width: '100%', padding: '10px 12px', borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12.5, fontWeight: 600, background: '#f8fafc', color: '#0f172a' }}
+        >
+          <option value="Academics / Attendance">Issue Regarding: Academics / Attendance</option>
+          <option value="Accounts / Fee Receipt">Issue Regarding: Accounts / Fee Receipt</option>
+          <option value="Examination / DMC">Issue Regarding: Examination / DMC</option>
+          <option value="Hostel / Transport">Issue Regarding: Hostel / Transport</option>
+        </select>
+        <textarea
+          rows={2}
+          placeholder="Enter issue description..."
+          style={{ width: '100%', padding: 10, borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12.5, outline: 'none', resize: 'none' }}
+        />
+        <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 12, border: '1px dashed #cbd5e1', background: '#f8fafc', fontSize: 12, color: '#475569', cursor: 'pointer' }}>
+          <span>{fileName || 'Attach File (PDF / JPEG, Max 1 MB)'}</span>
+          <span style={{ color: '#d9232e', fontWeight: 700 }}>Browse</span>
+          <input type="file" accept=".pdf,.jpg,.jpeg" style={{ display: 'none' }} onChange={(e) => setFileName(e.target.files?.[0]?.name || '')} />
+        </label>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 6 }}>
+            {['Mobile', 'Email'].map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setOtpTarget(m)}
+                style={{
+                  padding: '6px 10px',
+                  borderRadius: 999,
+                  border: otpTarget === m ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
+                  background: otpTarget === m ? '#fef2f2' : '#fff',
+                  color: otpTarget === m ? '#b91c1c' : '#64748b',
+                  fontSize: 11.5,
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                OTP: {m}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setOtpSent(true)}
+            style={{
+              padding: '7px 12px',
+              borderRadius: 999,
+              border: 'none',
+              background: otpSent ? '#dcfce7' : '#d9232e',
+              color: otpSent ? '#15803d' : '#fff',
+              fontSize: 11.5,
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            {otpSent ? `OTP Sent (${otpTarget}) ✓` : 'Get OTP'}
+          </button>
+        </div>
+      </div>
       {!saved && (
         <div style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid #fcd34d' }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: '#d97706' }}>SRMS • RATE CLOSED REQUEST (SW-489814)</div>
@@ -1601,6 +1724,36 @@ export function ProfileScreen({ onBack }) {
           <QrCode size={98} strokeWidth={1.6} />
         </div>
         <div style={{ fontSize: 11, opacity: 0.8 }}>Virtual Student ID • Gate & Library Pass</div>
+      </div>
+
+      {/* Real CUIMS Contact Details & Facilities Availed */}
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
+        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
+          Contact Details
+        </div>
+        {[
+          { role: 'Student', phone: '+91 98XXX-XXX01', email: '25adm00001@cuchd.in' },
+          { role: 'Father', phone: '+91 98XXX-XXX02', email: 'guardian@cuims.demo' },
+          { role: 'Mother', phone: '+91 98XXX-XXX03', email: 'guardian2@cuims.demo' },
+        ].map((c, idx) => (
+          <div key={c.role} style={{ padding: '8px 0', borderTop: idx > 0 ? '1px solid #f8ecef' : 'none', display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+            <span style={{ fontWeight: 700, color: '#0f172a' }}>{c.role}</span>
+            <span style={{ color: '#64748b', textAlign: 'right' }}>{c.phone} • {c.email}</span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
+        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>
+          Facilities Availed
+        </div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {['Central Library', 'CU Wi-Fi Access', 'CU LMS SSO', 'E-Buggie Shuttle'].map((f) => (
+            <span key={f} style={{ padding: '6px 10px', borderRadius: 999, background: '#fef2f2', color: '#b91c1c', fontSize: 11.5, fontWeight: 700 }}>
+              {f}
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
