@@ -26,6 +26,15 @@ export default function App() {
   const [navAnim, setNavAnim] = useState('anim-tab');
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
+  const [launchingCU, setLaunchingCU] = useState(false);
+
+  const handleLoginSuccess = () => {
+    setLaunchingCU(true);
+    setTimeout(() => {
+      setLaunchingCU(false);
+      navigateTo('home');
+    }, 850);
+  };
 
   const closeMenuWithAnim = (afterClose) => {
     if (!menuOpen) {
@@ -146,6 +155,64 @@ export default function App() {
     };
   }, [isClosingDrag]);
 
+  if (launchingCU) {
+    return (
+      <div
+        className="app-shell anim-tab"
+        style={{
+          background: 'linear-gradient(160deg, #ffffff 0%, #eef4ff 60%, #dbeafe 100%)',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 24,
+          textAlign: 'center',
+        }}
+      >
+        <img
+          src="/assets/cu-logo.png"
+          alt="Chandigarh University"
+          style={{
+            height: 68,
+            width: 'auto',
+            borderRadius: 14,
+            boxShadow: '0 14px 36px rgba(11, 99, 229, 0.14)',
+          }}
+        />
+        <div
+          style={{
+            marginTop: 18,
+            width: 140,
+            height: 4,
+            borderRadius: 999,
+            background: '#dbeafe',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              height: '100%',
+              borderRadius: 999,
+              background: 'linear-gradient(90deg, #d9232e 0%, #0b63e5 100%)',
+              animation: 'iosPushEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
+            }}
+          />
+        </div>
+        <div
+          className="font-display"
+          style={{
+            marginTop: 12,
+            fontSize: 12,
+            fontWeight: 700,
+            letterSpacing: '0.06em',
+            color: '#475569',
+          }}
+        >
+          DISCOVER • <span style={{ color: '#d9232e' }}>LEARN</span> • EMPOWER
+        </div>
+      </div>
+    );
+  }
+
   if (screen === 'signin') {
     return (
       <div
@@ -158,7 +225,7 @@ export default function App() {
         }}
       >
         <main className="app-scroll no-nav" style={{ paddingBottom: 0 }}>
-          <SignInScreen onSignIn={() => navigateTo('home')} />
+          <SignInScreen onSignIn={handleLoginSuccess} />
         </main>
       </div>
     );

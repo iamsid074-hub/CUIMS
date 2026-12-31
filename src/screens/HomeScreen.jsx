@@ -55,35 +55,54 @@ export default function HomeScreen({ onNavigate }) {
           boxShadow: '0 16px 34px rgba(11, 99, 229, 0.28)',
         }}
       >
-        {/* Subtle decorative glow */}
-        <div
+        {/* Subtle CU Gear-Crest Watermark */}
+        <svg
+          width="132"
+          height="132"
+          viewBox="0 0 100 100"
+          fill="none"
           style={{
             position: 'absolute',
-            right: -32,
-            top: -32,
-            width: 150,
-            height: 150,
-            borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%)',
+            right: -24,
+            top: -24,
+            opacity: 0.08,
             pointerEvents: 'none',
           }}
-        />
+        >
+          <circle cx="50" cy="50" r="24" stroke="#ffffff" strokeWidth="7" strokeDasharray="10 6" />
+          <circle cx="50" cy="50" r="12" stroke="#ffffff" strokeWidth="2.5" />
+        </svg>
 
-        {/* Top Row */}
+        {/* Top Row with CU Crimson Micro-Accent */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
+            gap: 8,
             position: 'relative',
             zIndex: 1,
           }}
         >
           <span
+            className="font-display"
+            style={{
+              fontSize: 9.5,
+              fontWeight: 800,
+              letterSpacing: '0.05em',
+              color: '#ffffff',
+              background: '#d9232e',
+              padding: '2.5px 7px',
+              borderRadius: 999,
+            }}
+          >
+            CU
+          </span>
+          <span
             className="tabular"
             style={{
               fontSize: 12,
               fontWeight: 700,
-              color: 'rgba(255, 255, 255, 0.85)',
+              color: 'rgba(255, 255, 255, 0.88)',
               letterSpacing: '0.03em',
             }}
           >
