@@ -1,11 +1,7 @@
 import React, { useState } from 'react';
 import {
   CalendarDays,
-  Award,
-  FileSpreadsheet,
-  FlaskConical,
   ChevronRight,
-  ChevronLeft,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -30,34 +26,26 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
     {
       id: 'datesheet',
       title: 'My Datesheet',
-      sub: 'Your theory exam schedule • 5 exams',
-      icon: CalendarDays,
-      color: '#0b63e5',
-      bg: '#eef4ff',
+      sub: 'Your theory exam schedule',
+      img: '/assets/exam-datesheet.jpg',
     },
     {
       id: 'result',
       title: 'Result (Regular)',
       sub: 'Your regular exam results & CGPA',
-      icon: Award,
-      color: '#16a34a',
-      bg: '#ecfdf5',
+      img: '/assets/exam-result.jpg',
     },
     {
       id: 'marks',
       title: 'Marks View',
       sub: 'Your marks, session by session',
-      icon: FileSpreadsheet,
-      color: '#0284c7',
-      bg: '#e0f2fe',
+      img: '/assets/exam-marks.jpg',
     },
     {
       id: 'practical',
       title: 'Practical Datesheet',
       sub: 'Your practical & viva exam schedule',
-      icon: FlaskConical,
-      color: '#7c3aed',
-      bg: '#f3e8ff',
+      img: '/assets/exam-practical.jpg',
     },
   ];
 
@@ -267,112 +255,74 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
         </p>
       </div>
 
-      {/* 2x2 Bento Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-        {sections.map((sec) => {
-          const Icon = sec.icon;
-          const isFeatured = sec.id === 'datesheet';
-          return (
-            <button
-              key={sec.id}
-              type="button"
-              onClick={() => setSubView(sec.id)}
+      {/* Vertical Stack of Large Rounded Cards with 3D Icons */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        {sections.map((sec) => (
+          <button
+            key={sec.id}
+            type="button"
+            onClick={() => setSubView(sec.id)}
+            style={{
+              width: '100%',
+              background: '#ffffff',
+              borderRadius: 28,
+              padding: '16px 18px',
+              minHeight: 92,
+              border: '1px solid #d2dff2',
+              boxShadow: '0 8px 22px rgba(15, 23, 42, 0.05)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 16,
+              textAlign: 'left',
+              cursor: 'pointer',
+            }}
+          >
+            <img
+              src={sec.img}
+              alt={sec.title}
               style={{
-                background: isFeatured
-                  ? 'linear-gradient(145deg, #0b63e5 0%, #1d75f5 100%)'
-                  : '#ffffff',
-                borderRadius: 22,
-                padding: 15,
-                minHeight: 154,
-                border: isFeatured ? 'none' : '1px solid #e4ecf7',
-                boxShadow: isFeatured
-                  ? '0 12px 26px rgba(11, 99, 229, 0.28)'
-                  : '0 6px 18px rgba(15, 23, 42, 0.04)',
+                width: 60,
+                height: 60,
+                borderRadius: 18,
+                objectFit: 'cover',
+                flexShrink: 0,
+              }}
+            />
+
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div
+                className="font-display"
+                style={{
+                  fontSize: 16.5,
+                  fontWeight: 800,
+                  color: '#0f172a',
+                  lineHeight: 1.2,
+                }}
+              >
+                {sec.title}
+              </div>
+              <div style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+                {sec.sub}
+              </div>
+            </div>
+
+            <div
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: '50%',
+                background: '#eef4ff',
+                color: '#0b63e5',
                 display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                textAlign: 'left',
-                cursor: 'pointer',
-                position: 'relative',
-                overflow: 'hidden',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
-              {/* Subtle Watermark Icon */}
-              <Icon
-                size={68}
-                strokeWidth={1.3}
-                style={{
-                  position: 'absolute',
-                  right: -10,
-                  top: 10,
-                  color: isFeatured ? 'rgba(255, 255, 255, 0.14)' : 'rgba(11, 99, 229, 0.07)',
-                  transform: 'rotate(-10deg)',
-                  pointerEvents: 'none',
-                }}
-              />
-
-              {/* Top Icon Badge */}
-              <div
-                style={{
-                  width: 38,
-                  height: 38,
-                  borderRadius: 12,
-                  background: isFeatured ? 'rgba(255, 255, 255, 0.2)' : sec.bg,
-                  color: isFeatured ? '#ffffff' : sec.color,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
-                <Icon size={19} strokeWidth={2} />
-              </div>
-
-              {/* Bottom Title + Arrow */}
-              <div
-                style={{
-                  marginTop: 'auto',
-                  paddingTop: 28,
-                  paddingRight: 32,
-                  position: 'relative',
-                  zIndex: 1,
-                }}
-              >
-                <div
-                  className="font-display"
-                  style={{
-                    fontSize: 15.5,
-                    fontWeight: 800,
-                    color: isFeatured ? '#ffffff' : '#0f172a',
-                    lineHeight: 1.2,
-                  }}
-                >
-                  {sec.title}
-                </div>
-              </div>
-
-              <div
-                style={{
-                  position: 'absolute',
-                  right: 12,
-                  bottom: 12,
-                  width: 28,
-                  height: 28,
-                  borderRadius: '50%',
-                  background: isFeatured ? '#ffffff' : '#f1f5f9',
-                  color: '#0f172a',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: isFeatured ? '0 4px 10px rgba(0,0,0,0.12)' : 'none',
-                }}
-              >
-                <ChevronRight size={15} strokeWidth={2.4} />
-              </div>
-            </button>
-          );
-        })}
+              <ChevronRight size={17} strokeWidth={2.4} />
+            </div>
+          </button>
+        ))}
       </div>
     </div>
   );
