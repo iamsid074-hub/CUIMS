@@ -7,6 +7,7 @@ export default function SignInScreen({ onSignIn, onDemoSignIn }) {
   const [password, setPassword] = useState('');
   const [captcha, setCaptcha] = useState('');
   const [captchaImg, setCaptchaImg] = useState(null);
+  const [preauthToken, setPreauthToken] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -36,6 +37,7 @@ export default function SignInScreen({ onSignIn, onDemoSignIn }) {
         setError(data.error || 'Invalid User ID.');
       } else {
         setCaptchaImg(data.captchaDataUrl || null);
+        setPreauthToken(data.preauthToken || '');
         setCaptcha('');
         setStep(2);
       }
@@ -67,7 +69,7 @@ export default function SignInScreen({ onSignIn, onDemoSignIn }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ uid: uid.trim(), password, captcha: captcha.trim() }),
+        body: JSON.stringify({ uid: uid.trim(), password, captcha: captcha.trim(), preauthToken }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {

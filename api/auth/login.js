@@ -13,13 +13,13 @@ export default async function handler(req, res) {
   }
 
   try {
+    const { password, captcha, preauthToken } =
+      typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const reqCookies = parseCookiesFromReq(req);
-    const preauth = decryptSession(reqCookies.cuims_preauth);
+    const preauth = decryptSession(preauthToken || reqCookies.cuims_preauth);
     if (!preauth) {
       return res.status(400).json({ error: 'Login session expired. Please re-enter User ID.' });
     }
-
-    const { password, captcha } = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     if (!password) {
       return res.status(400).json({ error: 'Password is required.' });
     }

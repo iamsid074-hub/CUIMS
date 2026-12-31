@@ -88,23 +88,26 @@ export default async function handler(req, res) {
       });
     }
 
+    const rawAction = $2('form').attr('action');
+    const loginUrl = rawAction ? new URL(rawAction, step1Post.finalUrl).toString() : step1Post.finalUrl;
+
     const preauthToken = encryptSession({
       uid: cleanUid,
       cookies,
-      loginUrl: step1Post.finalUrl,
+      loginUrl,
       hiddenFields,
       passField,
       captchaField,
       submitField,
       submitValue,
     });
-    setCookieHeader(res, 'cuims_preauth', preauthToken, 600);
 
     return res.status(200).json({
       ok: true,
       uid: cleanUid,
       hasCaptcha: Boolean(captchaDataUrl),
       captchaDataUrl,
+      preauthToken,
     });
   } catch (err) {
     return res.status(502).json({

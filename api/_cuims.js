@@ -49,7 +49,7 @@ export function parseCookiesFromReq(req) {
 export function setCookieHeader(res, name, value, maxAgeSec = 3600) {
   const isProd = process.env.NODE_ENV === 'production' || Boolean(process.env.VERCEL);
   const parts = [
-    `${name}=${encodeURIComponent(value)}`,
+    `${name}=${value}`,
     'Path=/',
     'HttpOnly',
     'SameSite=Lax',

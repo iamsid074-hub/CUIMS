@@ -37,7 +37,7 @@ function BackBtn() {
 
 /* 1. ATTENDANCE */
 export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendanceMeta }) {
-  const { attendance: SUBJECTS_ATTENDANCE } = useStudentData();
+  const { attendance: SUBJECTS_ATTENDANCE, student: STUDENT } = useStudentData();
   const [session, setSession] = useState('CurrentSession (26272)');
   const [filter, setFilter] = useState('All');
   const [expanded, setExpanded] = useState('25CSH-276');

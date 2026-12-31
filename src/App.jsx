@@ -1,5 +1,57 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HomeTopBar, BottomNav } from './components/Shell';
+
+class ScreenErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidUpdate(prevProps) {
+    if (prevProps.resetKey !== this.props.resetKey && this.state.error) {
+      this.setState({ error: null });
+    }
+  }
+  render() {
+    if (this.state.error) {
+      return (
+        <div style={{ padding: 24, textAlign: 'center' }}>
+          <div style={{ background: '#ffffff', borderRadius: 22, padding: 20, border: '1px solid #fecaca', color: '#0f172a' }}>
+            <div className="font-display" style={{ fontSize: 16, fontWeight: 800, color: '#d9232e' }}>
+              Something went wrong on this page
+            </div>
+            <p style={{ fontSize: 12, color: '#64748b', marginTop: 6 }}>
+              {this.state.error?.message || 'Unexpected render error'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                this.setState({ error: null });
+                this.props.onGoHome?.();
+              }}
+              style={{
+                marginTop: 14,
+                padding: '10px 20px',
+                borderRadius: 999,
+                border: 'none',
+                background: '#d9232e',
+                color: '#ffffff',
+                fontSize: 12.5,
+                fontWeight: 700,
+                cursor: 'pointer',
+              }}
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 import { DynamicIDCardContent } from './components/DynamicIDCard';
 import EntryAnimation from './components/EntryAnimation';
 import OnboardingTutorial from './components/OnboardingTutorial';
@@ -592,7 +644,8 @@ export default function App() {
       )}
 
       <main className="app-scroll" ref={scrollRef}>
-        <div key={screen} className={navAnim}>
+        <ScreenErrorBoundary resetKey={screen} onGoHome={() => navigateTo('home')}>
+          <div key={screen} className={navAnim}>
           {screen === 'home' && <HomeScreen onNavigate={navigateTo} />}
           {screen === 'examination' && (
             <ExaminationScreen onRegisterSubBack={setSubBack} />
@@ -632,7 +685,8 @@ export default function App() {
           {(screen === 'lms' || screen === 'uni-email' || screen === 'facilitation') && (
             <QuickPortalScreen mode={screen} />
           )}
-        </div>
+          </div>
+        </ScreenErrorBoundary>
       </main>
 
       {/* Right-Half Floating Menu Drawer + Blurred Dimmed Backdrop */}
