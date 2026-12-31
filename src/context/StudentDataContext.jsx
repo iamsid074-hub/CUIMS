@@ -35,7 +35,16 @@ export function StudentDataProvider({ children }) {
       }
       const data = await res.json();
       if (data?.ok) {
-        if (data.student) setStudent(data.student);
+        if (data.student) {
+          setStudent({
+            ...MOCK_STUDENT,
+            ...data.student,
+            mentor: {
+              ...MOCK_STUDENT.mentor,
+              ...(data.student.mentor || {}),
+            },
+          });
+        }
         if (Array.isArray(data.attendance) && data.attendance.length > 0) {
           setAttendance(data.attendance);
         }

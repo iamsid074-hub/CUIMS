@@ -713,9 +713,9 @@ export default function HomeScreen({ onNavigate }) {
                   textOverflow: 'ellipsis',
                 }}
               >
-                {STUDENT.mentor.name}{' '}
+                {STUDENT.mentor?.name || 'Faculty Mentor'}{' '}
                 <span className="tabular" style={{ fontSize: 12, fontWeight: 500, color: '#94a3b8' }}>
-                  ({STUDENT.mentor.empId})
+                  ({STUDENT.mentor?.empId || 'CU'})
                 </span>
               </div>
               <div
@@ -728,13 +728,13 @@ export default function HomeScreen({ onNavigate }) {
                   textOverflow: 'ellipsis',
                 }}
               >
-                {STUDENT.mentor.email}
+                {STUDENT.mentor?.email || 'mentor@cumail.in'}
               </div>
             </div>
           </div>
 
           <a
-            href={`mailto:${STUDENT.mentor.email}`}
+            href={`mailto:${STUDENT.mentor?.email || 'mentor@cumail.in'}`}
             aria-label="Email Mentor"
             style={{
               width: 36,
