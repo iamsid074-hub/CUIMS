@@ -39,20 +39,20 @@ export default function HomeScreen({ onNavigate }) {
     <div style={{ padding: '8px 18px 34px', display: 'flex', flexDirection: 'column', gap: 24 }}>
       {/* Clean Greeting */}
       <h2 className="font-display" style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
-        Good Morning, <span style={{ color: '#0b63e5' }}>{STUDENT.name}</span>
+        Good Morning, <span style={{ color: '#d9232e' }}>{STUDENT.name}</span>
       </h2>
 
       {/* LIVE TIMETABLE HERO CARD — Distinct Royal Blue Anchor */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #0842a8 0%, #0b63e5 55%, #2575fc 100%)',
+          background: 'linear-gradient(135deg, #991b1b 0%, #d9232e 55%, #ef4444 100%)',
           borderRadius: 24,
           padding: 18,
           color: '#ffffff',
           border: '1px solid rgba(255, 255, 255, 0.18)',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 16px 34px rgba(11, 99, 229, 0.28)',
+          boxShadow: '0 16px 34px rgba(217, 35, 46, 0.28)',
         }}
       >
         {/* Subtle CU Gear-Crest Watermark */}
@@ -136,7 +136,7 @@ export default function HomeScreen({ onNavigate }) {
               padding: '4px 10px',
               borderRadius: 999,
               background: '#ffffff',
-              color: '#0b63e5',
+              color: '#d9232e',
               fontSize: 11,
               fontWeight: 800,
             }}
@@ -207,7 +207,7 @@ export default function HomeScreen({ onNavigate }) {
             background: '#ffffff',
             borderRadius: 999,
             padding: '8px 12px',
-            border: '1px solid #e4ecf7',
+            border: '1px solid #f2e2e5',
             boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
             display: 'flex',
             alignItems: 'center',
@@ -221,8 +221,8 @@ export default function HomeScreen({ onNavigate }) {
               width: 28,
               height: 28,
               borderRadius: '50%',
-              background: '#eef4ff',
-              color: '#0b63e5',
+              background: '#fef2f2',
+              color: '#d9232e',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -246,7 +246,7 @@ export default function HomeScreen({ onNavigate }) {
             background: '#ffffff',
             borderRadius: 999,
             padding: '8px 12px',
-            border: '1px solid #e4ecf7',
+            border: '1px solid #f2e2e5',
             boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
             display: 'flex',
             alignItems: 'center',
@@ -293,7 +293,7 @@ export default function HomeScreen({ onNavigate }) {
               border: 'none',
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#0b63e5',
+              color: '#d9232e',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 2,
@@ -349,7 +349,7 @@ export default function HomeScreen({ onNavigate }) {
                   background: '#ffffff',
                   borderRadius: 24,
                   padding: 14,
-                  border: `1.5px solid ${pct !== null && pct < 75 ? '#fecaca' : '#d2dff2'}`,
+                  border: `1.5px solid ${pct !== null && pct < 75 ? '#fecaca' : '#eed8dc'}`,
                   boxShadow: '0 8px 20px rgba(15, 23, 42, 0.06)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -364,8 +364,8 @@ export default function HomeScreen({ onNavigate }) {
                       width: 34,
                       height: 34,
                       borderRadius: 11,
-                      background: '#eef4ff',
-                      color: '#0b63e5',
+                      background: '#fef2f2',
+                      color: '#d9232e',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -427,7 +427,7 @@ export default function HomeScreen({ onNavigate }) {
                     style={{
                       height: 5,
                       borderRadius: 999,
-                      background: '#dbeafe',
+                      background: '#fee2e2',
                       marginTop: 6,
                       overflow: 'hidden',
                     }}
@@ -437,7 +437,7 @@ export default function HomeScreen({ onNavigate }) {
                         width: `${pct ?? 0}%`,
                         height: '100%',
                         borderRadius: 999,
-                        background: '#0b63e5',
+                        background: '#d9232e',
                       }}
                     />
                   </div>
@@ -469,8 +469,8 @@ export default function HomeScreen({ onNavigate }) {
               <stop offset="100%" stopColor="#64748b" />
             </linearGradient>
             <radialGradient id="pinGrad" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#60a5fa" />
-              <stop offset="65%" stopColor="#0b63e5" />
+              <stop offset="0%" stopColor="#f87171" />
+              <stop offset="65%" stopColor="#d9232e" />
               <stop offset="100%" stopColor="#1e3a8a" />
             </radialGradient>
           </defs>
@@ -576,9 +576,9 @@ export default function HomeScreen({ onNavigate }) {
                     width: 14,
                     height: 8,
                     borderRadius: 4,
-                    background: 'linear-gradient(180deg, #2563eb 0%, #0b63e5 100%)',
+                    background: 'linear-gradient(180deg, #dc2626 0%, #d9232e 100%)',
                     border: '1.5px solid #ffffff',
-                    boxShadow: '0 2px 5px rgba(11, 99, 229, 0.3)',
+                    boxShadow: '0 2px 5px rgba(217, 35, 46, 0.3)',
                     marginBottom: -4,
                     zIndex: 2,
                   }}
@@ -589,12 +589,12 @@ export default function HomeScreen({ onNavigate }) {
                   style={{
                     width: '100%',
                     height: 98,
-                    background: 'linear-gradient(155deg, #f0f6ff 0%, #dbeafe 100%)',
+                    background: 'linear-gradient(155deg, #fff1f2 0%, #fee2e2 100%)',
                     borderRadius: 22,
                     padding: '14px 6px 12px',
-                    border: '1.5px solid #bfdbfe',
+                    border: '1.5px solid #fecaca',
                     boxShadow:
-                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(11, 99, 229, 0.08)',
+                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(217, 35, 46, 0.08)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -620,7 +620,7 @@ export default function HomeScreen({ onNavigate }) {
                   >
                     <path
                       d="M0 32 Q 36 30 56 16 Q 68 8 80 8 L 80 32 Z"
-                      fill="rgba(147, 197, 253, 0.5)"
+                      fill="rgba(252, 165, 165, 0.5)"
                     />
                   </svg>
 
@@ -630,11 +630,11 @@ export default function HomeScreen({ onNavigate }) {
                       height: 36,
                       borderRadius: 12,
                       background: 'linear-gradient(145deg, #f3f8ff 0%, #dceaff 100%)',
-                      color: '#0b63e5',
+                      color: '#d9232e',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      boxShadow: '0 3px 8px rgba(11, 99, 229, 0.08)',
+                      boxShadow: '0 3px 8px rgba(217, 35, 46, 0.08)',
                       position: 'relative',
                       zIndex: 1,
                     }}
@@ -688,7 +688,7 @@ export default function HomeScreen({ onNavigate }) {
                 height: 44,
                 borderRadius: 13,
                 background: 'rgba(59, 130, 246, 0.2)',
-                color: '#60a5fa',
+                color: '#f87171',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -736,7 +736,7 @@ export default function HomeScreen({ onNavigate }) {
               width: 36,
               height: 36,
               borderRadius: 11,
-              background: '#0b63e5',
+              background: '#d9232e',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',

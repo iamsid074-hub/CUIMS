@@ -91,7 +91,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
             style={{
               background: '#ffffff',
               borderRadius: 18,
-              border: '1px solid #e4ecf7',
+              border: '1px solid #f2e2e5',
               boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
               overflow: 'hidden',
             }}
@@ -108,7 +108,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
                     padding: '13px 14px',
                     background: 'transparent',
                     border: 'none',
-                    borderBottom: idx < group.items.length - 1 ? '1px solid #eff4fb' : 'none',
+                    borderBottom: idx < group.items.length - 1 ? '1px solid #f8ecef' : 'none',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 12,
@@ -121,8 +121,8 @@ export default function MenuScreen({ onNavigate, onLogout }) {
                       width: 38,
                       height: 38,
                       borderRadius: 11,
-                      background: '#eef4ff',
-                      color: '#0b63e5',
+                      background: '#fef2f2',
+                      color: '#d9232e',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',

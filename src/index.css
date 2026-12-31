@@ -2,21 +2,21 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
 
-  --brand: #155eef;
-  --brand-hover: #124bd1;
-  --brand-soft: rgba(21, 94, 239, 0.1);
+  --brand: #d9232e;
+  --brand-hover: #be1b25;
+  --brand-soft: rgba(217, 35, 46, 0.1);
 
   --emerald: #16a34a;
   --emerald-soft: rgba(22, 163, 74, 0.12);
   --amber: #d97706;
   --amber-soft: rgba(217, 119, 6, 0.12);
-  --indigo: #155eef;
-  --indigo-soft: rgba(21, 94, 239, 0.1);
+  --indigo: #d9232e;
+  --indigo-soft: rgba(217, 35, 46, 0.1);
   --sky: #0284c7;
   --sky-soft: rgba(2, 132, 199, 0.12);
 
   /* High-Contrast White & Blue Theme */
-  --bg: #e8eff8;
+  --bg: #f8f4f5;
   --surface: #ffffff;
   --surface-elevated: #dde7f5;
   --surface-glass: rgba(255, 255, 255, 0.92);
@@ -26,7 +26,7 @@
   --text-secondary: #475569;
   --text-muted: #64748b;
   --shadow-card: 0 6px 18px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --hero-bg: linear-gradient(135deg, #0b3bb8 0%, #155eef 55%, #2b72ff 100%);
+  --hero-bg: linear-gradient(135deg, #0b3bb8 0%, #d9232e 55%, #ef4444 100%);
   --hero-text: #ffffff;
   --hero-muted: rgba(255, 255, 255, 0.8);
 }

@@ -250,10 +250,10 @@ export function BottomNav({ activeTab = 'home', onChange }) {
             width: '25%',
             borderRadius: 26,
             background:
-              'linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(219, 234, 254, 0.36) 100%)',
+              'linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(254, 226, 226, 0.36) 100%)',
             border: '1px solid rgba(255, 255, 255, 0.85)',
             boxShadow:
-              '0 4px 14px rgba(11, 99, 229, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95)',
+              '0 4px 14px rgba(217, 35, 46, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95)',
             transform: `translateX(${currentTranslatePct}%) scale(${dragPct !== null ? 1.04 : 1})`,
             transition:
               dragPct !== null
@@ -285,7 +285,7 @@ export function BottomNav({ activeTab = 'home', onChange }) {
                 borderRadius: 26,
                 border: 'none',
                 background: 'transparent',
-                color: isActive ? '#0b63e5' : '#1e293b',
+                color: isActive ? '#d9232e' : '#1e293b',
                 fontSize: 10.5,
                 fontWeight: isActive ? 700 : 600,
                 cursor: dragging ? 'grabbing' : 'pointer',
@@ -296,7 +296,7 @@ export function BottomNav({ activeTab = 'home', onChange }) {
               <Icon
                 size={19}
                 strokeWidth={isActive ? 2.2 : 1.8}
-                fill={isActive && tab.id === 'home' ? '#0b63e5' : 'none'}
+                fill={isActive && tab.id === 'home' ? '#d9232e' : 'none'}
               />
               <span>{tab.label}</span>
             </button>

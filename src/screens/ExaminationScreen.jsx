@@ -56,14 +56,14 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
         {/* Summary Card */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #094ec0 0%, #0b63e5 100%)',
+            background: 'linear-gradient(135deg, #b91c1c 0%, #d9232e 100%)',
             borderRadius: 20,
             padding: 16,
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: '0 10px 24px rgba(11, 99, 229, 0.22)',
+            boxShadow: '0 10px 24px rgba(217, 35, 46, 0.22)',
           }}
         >
           <div>
@@ -100,7 +100,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                   background: '#ffffff',
                   borderRadius: 26,
                   padding: '16px 18px',
-                  border: '1px solid #e4ecf7',
+                  border: '1px solid #f2e2e5',
                   boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
                 }}
               >
@@ -112,7 +112,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 >
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
                     <div>
-                      <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: '#0b63e5' }}>
+                      <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: '#d9232e' }}>
                         {exam.code}
                       </div>
                       <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>
@@ -132,8 +132,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                         gap: 5,
                         padding: '5px 11px',
                         borderRadius: 999,
-                        background: '#eef4ff',
-                        color: '#0b63e5',
+                        background: '#fef2f2',
+                        color: '#d9232e',
                         fontSize: 11.5,
                         fontWeight: 700,
                       }}
@@ -148,8 +148,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                         gap: 5,
                         padding: '5px 11px',
                         borderRadius: 999,
-                        background: '#eef4ff',
-                        color: '#0b63e5',
+                        background: '#fef2f2',
+                        color: '#d9232e',
                         fontSize: 11.5,
                         fontWeight: 700,
                       }}
@@ -167,7 +167,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                       gap: 8,
                       marginTop: 12,
                       paddingTop: 12,
-                      borderTop: '1px solid #eff4fb',
+                      borderTop: '1px solid #f8ecef',
                     }}
                   >
                     {[
@@ -208,7 +208,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             background: '#ffffff',
             borderRadius: 20,
             padding: 18,
-            border: '1px solid #e4ecf7',
+            border: '1px solid #f2e2e5',
             boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
           }}
         >
@@ -222,9 +222,9 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 8.42
               </div>
             </div>
-            <div style={{ padding: 14, borderRadius: 14, background: '#eef4ff' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#0b63e5' }}>CREDITS</div>
-              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: '#0b63e5' }}>
+            <div style={{ padding: 14, borderRadius: 14, background: '#fef2f2' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: '#d9232e' }}>CREDITS</div>
+              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: '#d9232e' }}>
                 64
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             lineHeight: 1.05,
           }}
         >
-          <span style={{ color: '#0b63e5' }}>Exam</span>
+          <span style={{ color: '#d9232e' }}>Exam</span>
           <span style={{ color: '#0f172a' }}>ination</span>
         </h2>
         <p style={{ fontSize: 12.5, color: '#475569', marginTop: 6, lineHeight: 1.4 }}>
@@ -268,7 +268,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
               borderRadius: 28,
               padding: '16px 18px',
               minHeight: 92,
-              border: '1px solid #d2dff2',
+              border: '1px solid #eed8dc',
               boxShadow: '0 8px 22px rgba(15, 23, 42, 0.05)',
               display: 'flex',
               alignItems: 'center',
@@ -311,8 +311,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 width: 34,
                 height: 34,
                 borderRadius: '50%',
-                background: '#eef4ff',
-                color: '#0b63e5',
+                background: '#fef2f2',
+                color: '#d9232e',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

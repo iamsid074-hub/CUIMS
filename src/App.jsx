@@ -160,7 +160,7 @@ export default function App() {
       <div
         className="app-shell anim-tab"
         style={{
-          background: 'linear-gradient(160deg, #ffffff 0%, #eef4ff 60%, #dbeafe 100%)',
+          background: 'linear-gradient(160deg, #ffffff 0%, #fef2f2 60%, #fee2e2 100%)',
           alignItems: 'center',
           justifyContent: 'center',
           padding: 24,
@@ -174,7 +174,7 @@ export default function App() {
             height: 68,
             width: 'auto',
             borderRadius: 14,
-            boxShadow: '0 14px 36px rgba(11, 99, 229, 0.14)',
+            boxShadow: '0 14px 36px rgba(217, 35, 46, 0.14)',
           }}
         />
         <div
@@ -183,7 +183,7 @@ export default function App() {
             width: 140,
             height: 4,
             borderRadius: 999,
-            background: '#dbeafe',
+            background: '#fee2e2',
             overflow: 'hidden',
           }}
         >
@@ -192,7 +192,7 @@ export default function App() {
               width: '100%',
               height: '100%',
               borderRadius: 999,
-              background: 'linear-gradient(90deg, #d9232e 0%, #0b63e5 100%)',
+              background: 'linear-gradient(90deg, #d9232e 0%, #d9232e 100%)',
               animation: 'iosPushEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
             }}
           />
@@ -297,7 +297,7 @@ export default function App() {
           height: 68,
           zIndex: 20,
           background:
-            'linear-gradient(180deg, rgba(232, 239, 248, 0.92) 0%, rgba(232, 239, 248, 0.68) 54%, rgba(232, 239, 248, 0) 100%)',
+            'linear-gradient(180deg, rgba(248, 244, 245, 0.92) 0%, rgba(248, 244, 245, 0.68) 54%, rgba(248, 244, 245, 0) 100%)',
           backdropFilter: 'blur(26px) saturate(180%)',
           WebkitBackdropFilter: 'blur(26px) saturate(180%)',
           WebkitMaskImage:

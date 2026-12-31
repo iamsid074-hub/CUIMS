@@ -52,15 +52,15 @@ export function DynamicIDCardContent() {
             height: 86,
             margin: '10px auto 12px',
             borderRadius: 14,
-            border: '2px solid #0b63e5',
-            background: 'linear-gradient(135deg, #eef4ff, #dbeafe)',
+            border: '2px solid #d9232e',
+            background: 'linear-gradient(135deg, #fef2f2, #fee2e2)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: 24,
             fontWeight: 800,
-            color: '#0b63e5',
-            boxShadow: '0 6px 16px rgba(11, 99, 229, 0.14)',
+            color: '#d9232e',
+            boxShadow: '0 6px 16px rgba(217, 35, 46, 0.14)',
           }}
         >
           AD
