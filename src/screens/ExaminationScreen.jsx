@@ -63,14 +63,14 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
         {/* Summary Card */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #b91c1c 0%, #d9232e 100%)',
+            background: 'var(--hero-bg)',
             borderRadius: 20,
             padding: 16,
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            boxShadow: '0 10px 24px rgba(217, 35, 46, 0.22)',
+            boxShadow: 'var(--btn-shadow)',
           }}
         >
           <div>
@@ -107,7 +107,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                   background: '#ffffff',
                   borderRadius: 26,
                   padding: '16px 18px',
-                  border: '1px solid #f2e2e5',
+                  border: '1px solid var(--border-subtle)',
                   boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
                 }}
               >
@@ -119,7 +119,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 >
                   <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
                     <div>
-                      <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: '#d9232e' }}>
+                      <div className="tabular" style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)' }}>
                         {exam.code}
                       </div>
                       <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>
@@ -139,8 +139,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                         gap: 5,
                         padding: '5px 11px',
                         borderRadius: 999,
-                        background: '#fef2f2',
-                        color: '#d9232e',
+                        background: 'var(--accent-soft)',
+                        color: 'var(--accent-text)',
                         fontSize: 11.5,
                         fontWeight: 700,
                       }}
@@ -155,8 +155,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                         gap: 5,
                         padding: '5px 11px',
                         borderRadius: 999,
-                        background: '#fef2f2',
-                        color: '#d9232e',
+                        background: 'var(--accent-soft)',
+                        color: 'var(--accent-text)',
                         fontSize: 11.5,
                         fontWeight: 700,
                       }}
@@ -174,7 +174,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                       gap: 8,
                       marginTop: 12,
                       paddingTop: 12,
-                      borderTop: '1px solid #f8ecef',
+                      borderTop: '1px solid var(--border-subtle)',
                     }}
                   >
                     {[
@@ -210,7 +210,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
   if (subView === 'query') {
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, background: '#fff', padding: 4, borderRadius: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 6, background: '#fff', padding: 4, borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
           {['New Query', 'Query Status', 'Query History'].map((m) => (
             <button
               key={m}
@@ -220,7 +220,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 padding: '8px 6px',
                 borderRadius: 10,
                 border: 'none',
-                background: queryMode === m ? '#d9232e' : 'transparent',
+                background: queryMode === m ? 'var(--accent-text)' : 'transparent',
                 color: queryMode === m ? '#fff' : '#64748b',
                 fontSize: 11.5,
                 fontWeight: 700,
@@ -233,7 +233,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
         </div>
 
         {queryMode === 'New Query' ? (
-          <div style={{ background: '#ffffff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ background: '#ffffff', borderRadius: 20, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <div>
               <div style={{ fontSize: 11.5, fontWeight: 700, color: '#475569', marginBottom: 6 }}>Query Type</div>
               <select
@@ -271,7 +271,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 padding: '11px 14px',
                 borderRadius: 12,
                 border: 'none',
-                background: querySubmitted ? '#dcfce7' : '#d9232e',
+                background: querySubmitted ? '#dcfce7' : 'var(--accent-text)',
                 color: querySubmitted ? '#15803d' : '#fff',
                 fontSize: 13,
                 fontWeight: 700,
@@ -282,7 +282,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             </button>
           </div>
         ) : (
-          <div style={{ background: '#ffffff', borderRadius: 20, padding: 24, textAlign: 'center', border: '1px solid #f2e2e5' }}>
+          <div style={{ background: '#ffffff', borderRadius: 20, padding: 24, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
             <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
               No {queryMode} Records
             </div>
@@ -298,7 +298,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
   if (subView === 'amcat') {
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <div style={{ background: 'linear-gradient(135deg, #b91c1c, #d9232e)', borderRadius: 22, padding: 18, color: '#fff' }}>
+        <div style={{ background: 'var(--hero-bg)', borderRadius: 22, padding: 18, color: '#fff' }}>
           <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>EMPLOYABILITY ASSESSMENT</div>
           <div className="font-display" style={{ fontSize: 19, fontWeight: 800, marginTop: 4 }}>AMCAT & Technical Result</div>
         </div>
@@ -307,9 +307,9 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
           { label: 'Quantitative Aptitude', score: '74%ile' },
           { label: 'Automata / Coding', score: '82%ile' },
         ].map((r) => (
-          <div key={r.label} style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div key={r.label} style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{r.label}</span>
-            <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800, color: '#d9232e' }}>{r.score}</span>
+            <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800, color: 'var(--accent-text)' }}>{r.score}</span>
           </div>
         ))}
       </div>
@@ -320,12 +320,12 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {subView === 'marks' && (
-          <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid #f2e2e5', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
             <span style={{ fontSize: 12, fontWeight: 700, color: '#64748b' }}>Academic Session</span>
             <select
               value={marksSession}
               onChange={(e) => setMarksSession(e.target.value)}
-              style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
+              style={{ border: 'none', background: 'var(--accent-soft)', color: 'var(--accent-dark)', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
             >
               <option value="CurrentSession-26272">CurrentSession (26272)</option>
               <option value="PreviousSession-26271">PreviousSession (26271)</option>
@@ -338,7 +338,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             background: '#ffffff',
             borderRadius: 20,
             padding: 18,
-            border: '1px solid #f2e2e5',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
           }}
         >
@@ -352,9 +352,9 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 8.42
               </div>
             </div>
-            <div style={{ padding: 14, borderRadius: 14, background: '#fef2f2' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#d9232e' }}>CREDITS</div>
-              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: '#d9232e' }}>
+            <div style={{ padding: 14, borderRadius: 14, background: 'var(--accent-soft)' }}>
+              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)' }}>CREDITS</div>
+              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: 'var(--accent-text)' }}>
                 64
               </div>
             </div>
@@ -377,10 +377,10 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             lineHeight: 1.05,
           }}
         >
-          <span style={{ color: '#d9232e' }}>Exam</span>
-          <span style={{ color: '#0f172a' }}>ination</span>
+          <span style={{ color: 'var(--accent-text)' }}>Exam</span>
+          <span style={{ color: 'var(--canvas-text)' }}>ination</span>
         </h2>
-        <p style={{ fontSize: 12.5, color: '#475569', marginTop: 6, lineHeight: 1.4 }}>
+        <p style={{ fontSize: 12.5, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.4 }}>
           Your exam schedules, results and academic performance — all in one place.
         </p>
       </div>
@@ -398,7 +398,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
               borderRadius: 28,
               padding: '16px 18px',
               minHeight: 92,
-              border: '1px solid #eed8dc',
+              border: '1px solid var(--border-subtle)',
               boxShadow: '0 8px 22px rgba(15, 23, 42, 0.05)',
               display: 'flex',
               alignItems: 'center',
@@ -441,8 +441,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 width: 34,
                 height: 34,
                 borderRadius: '50%',
-                background: '#fef2f2',
-                color: '#d9232e',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent-text)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -464,7 +464,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             background: '#ffffff',
             borderRadius: 20,
             padding: '13px 14px',
-            border: '1px solid #eed8dc',
+            border: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -472,7 +472,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             textAlign: 'left',
           }}
         >
-          <HelpCircle size={18} color="#d9232e" />
+          <HelpCircle size={18} color="var(--accent-text)" />
           <div>
             <div className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>Raise Query</div>
             <div style={{ fontSize: 10.5, color: '#64748b' }}>Result / DMC / DateSheet</div>
@@ -486,7 +486,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             background: '#ffffff',
             borderRadius: 20,
             padding: '13px 14px',
-            border: '1px solid #eed8dc',
+            border: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -494,7 +494,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             textAlign: 'left',
           }}
         >
-          <Award size={18} color="#d9232e" />
+          <Award size={18} color="var(--accent-text)" />
           <div>
             <div className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>AMCAT Result</div>
             <div style={{ fontSize: 10.5, color: '#64748b' }}>Technical & Aptitude</div>

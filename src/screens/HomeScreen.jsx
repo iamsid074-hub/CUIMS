@@ -39,20 +39,20 @@ export default function HomeScreen({ onNavigate }) {
     <div style={{ padding: '8px 18px 34px', display: 'flex', flexDirection: 'column', gap: 24 }}>
       {/* Clean Greeting */}
       <h2 className="font-display" style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
-        Good Morning, <span style={{ color: '#d9232e' }}>{STUDENT.name}</span>
+        Good Morning, <span style={{ color: 'var(--accent-text)' }}>{STUDENT.name}</span>
       </h2>
 
-      {/* LIVE TIMETABLE HERO CARD — Distinct Royal Blue Anchor */}
+      {/* LIVE TIMETABLE HERO CARD */}
       <div
         style={{
-          background: 'linear-gradient(135deg, #991b1b 0%, #d9232e 55%, #ef4444 100%)',
+          background: 'var(--hero-bg)',
           borderRadius: 24,
           padding: 18,
           color: '#ffffff',
           border: '1px solid rgba(255, 255, 255, 0.18)',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 16px 34px rgba(217, 35, 46, 0.28)',
+          boxShadow: 'var(--hero-shadow)',
         }}
       >
         {/* Subtle CU Gear-Crest Watermark */}
@@ -90,7 +90,7 @@ export default function HomeScreen({ onNavigate }) {
               fontWeight: 800,
               letterSpacing: '0.05em',
               color: '#ffffff',
-              background: '#d9232e',
+              background: 'var(--accent-text)',
               padding: '2.5px 7px',
               borderRadius: 999,
             }}
@@ -136,7 +136,7 @@ export default function HomeScreen({ onNavigate }) {
               padding: '4px 10px',
               borderRadius: 999,
               background: '#ffffff',
-              color: '#d9232e',
+              color: 'var(--accent-text)',
               fontSize: 11,
               fontWeight: 800,
             }}
@@ -221,8 +221,8 @@ export default function HomeScreen({ onNavigate }) {
               width: 28,
               height: 28,
               borderRadius: '50%',
-              background: '#fef2f2',
-              color: '#d9232e',
+              background: 'var(--accent-soft)',
+              color: 'var(--accent-text)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -282,7 +282,7 @@ export default function HomeScreen({ onNavigate }) {
       {/* Attendance Section — Horizontal Scrollable Rounded Squares */}
       <section>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
-          <h3 className="font-display" style={{ fontSize: 16.5, fontWeight: 800, color: '#0f172a' }}>
+          <h3 className="font-display" style={{ fontSize: 16.5, fontWeight: 800, color: 'var(--canvas-text)' }}>
             Attendance
           </h3>
           <button
@@ -293,7 +293,7 @@ export default function HomeScreen({ onNavigate }) {
               border: 'none',
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#d9232e',
+              color: 'var(--accent-text)',
               display: 'inline-flex',
               alignItems: 'center',
               gap: 2,
@@ -364,8 +364,8 @@ export default function HomeScreen({ onNavigate }) {
                       width: 34,
                       height: 34,
                       borderRadius: 11,
-                      background: '#fef2f2',
-                      color: '#d9232e',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent-text)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -427,7 +427,7 @@ export default function HomeScreen({ onNavigate }) {
                     style={{
                       height: 5,
                       borderRadius: 999,
-                      background: '#fee2e2',
+                      background: 'var(--accent-track)',
                       marginTop: 6,
                       overflow: 'hidden',
                     }}
@@ -437,7 +437,7 @@ export default function HomeScreen({ onNavigate }) {
                         width: `${pct ?? 0}%`,
                         height: '100%',
                         borderRadius: 999,
-                        background: '#d9232e',
+                        background: 'var(--accent-text)',
                       }}
                     />
                   </div>
@@ -469,8 +469,8 @@ export default function HomeScreen({ onNavigate }) {
               <stop offset="100%" stopColor="#64748b" />
             </linearGradient>
             <radialGradient id="pinGrad" cx="35%" cy="35%" r="65%">
-              <stop offset="0%" stopColor="#f87171" />
-              <stop offset="65%" stopColor="#d9232e" />
+              <stop offset="0%" stopColor="#93c5fd" />
+              <stop offset="65%" stopColor="var(--accent-text)" />
               <stop offset="100%" stopColor="#1e3a8a" />
             </radialGradient>
           </defs>
@@ -546,6 +546,7 @@ export default function HomeScreen({ onNavigate }) {
 
         {/* 4 Identical Glossy Squircle Cards Tied to the Rope */}
         <div
+          data-tour="quick-access"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(4, 1fr)',
@@ -563,6 +564,7 @@ export default function HomeScreen({ onNavigate }) {
             return (
               <div
                 key={item.label}
+                data-tour={item.id === 'profile' ? 'profile-card' : undefined}
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
@@ -576,9 +578,9 @@ export default function HomeScreen({ onNavigate }) {
                     width: 14,
                     height: 8,
                     borderRadius: 4,
-                    background: 'linear-gradient(180deg, #dc2626 0%, #d9232e 100%)',
+                    background: 'var(--rope-clasp-bg)',
                     border: '1.5px solid #ffffff',
-                    boxShadow: '0 2px 5px rgba(217, 35, 46, 0.3)',
+                    boxShadow: '0 2px 5px rgba(15, 23, 42, 0.22)',
                     marginBottom: -4,
                     zIndex: 2,
                   }}
@@ -589,12 +591,12 @@ export default function HomeScreen({ onNavigate }) {
                   style={{
                     width: '100%',
                     height: 98,
-                    background: 'linear-gradient(155deg, #fff1f2 0%, #fee2e2 100%)',
+                    background: 'var(--rope-card-bg)',
                     borderRadius: 22,
                     padding: '14px 6px 12px',
-                    border: '1.5px solid #fecaca',
+                    border: '1.5px solid var(--rope-card-border)',
                     boxShadow:
-                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(217, 35, 46, 0.08)',
+                      'inset 0 0 0 1.5px rgba(255, 255, 255, 0.7), 0 8px 20px rgba(15, 23, 42, 0.08)',
                     display: 'flex',
                     flexDirection: 'column',
                     alignItems: 'center',
@@ -630,7 +632,7 @@ export default function HomeScreen({ onNavigate }) {
                       height: 36,
                       borderRadius: 12,
                       background: 'linear-gradient(145deg, #f3f8ff 0%, #dceaff 100%)',
-                      color: '#d9232e',
+                      color: 'var(--accent-text)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -663,7 +665,7 @@ export default function HomeScreen({ onNavigate }) {
       {/* My Mentor Section */}
       <section>
         <div style={{ marginBottom: 10 }}>
-          <h3 className="font-display" style={{ fontSize: 16.5, fontWeight: 800, color: '#0f172a' }}>
+          <h3 className="font-display" style={{ fontSize: 16.5, fontWeight: 800, color: 'var(--canvas-text)' }}>
             My Mentor
           </h3>
         </div>
@@ -736,7 +738,7 @@ export default function HomeScreen({ onNavigate }) {
               width: 36,
               height: 36,
               borderRadius: 11,
-              background: '#d9232e',
+              background: 'var(--accent-text)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',

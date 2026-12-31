@@ -79,7 +79,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
     const radius = 84;
     const arcLen = Math.PI * radius;
     const dashOffset = arcLen * (1 - Math.min(100, Math.max(0, ringPct)) / 100);
-    const ringColor = pct === null ? '#94a3b8' : pct >= 76 ? '#16a34a' : pct >= 75 ? '#d97706' : '#d9232e';
+    const ringColor = pct === null ? '#94a3b8' : pct >= 76 ? '#16a34a' : pct >= 75 ? '#d97706' : 'var(--accent-text)';
     const logs = [
       { date: '30 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
       { date: '29 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
@@ -112,11 +112,11 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
         {/* Subject Header Card */}
         <div
           style={{
-            background: 'linear-gradient(135deg, #b91c1c 0%, #d9232e 100%)',
+            background: 'var(--hero-bg)',
             borderRadius: 24,
             padding: '18px 20px',
             color: '#ffffff',
-            boxShadow: '0 12px 28px rgba(217, 35, 46, 0.24)',
+            boxShadow: 'var(--hero-shadow)',
           }}
         >
           <div className="tabular" style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>
@@ -136,7 +136,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
             background: '#ffffff',
             borderRadius: 24,
             padding: '16px 18px 18px',
-            border: '1px solid #f2e2e5',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
           }}
         >
@@ -219,7 +219,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
             background: '#ffffff',
             borderRadius: 24,
             padding: 16,
-            border: '1px solid #f2e2e5',
+            border: '1px solid var(--border-subtle)',
             boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
           }}
         >
@@ -253,8 +253,8 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
                     fontWeight: 700,
                     padding: '4px 11px',
                     borderRadius: 999,
-                    background: log.status === 'Present' ? '#ecfdf5' : '#fef2f2',
-                    color: log.status === 'Present' ? '#16a34a' : '#dc2626',
+                    background: log.status === 'Present' ? '#ecfdf5' : 'var(--accent-soft)',
+                    color: log.status === 'Present' ? '#16a34a' : 'var(--accent-text)',
                   }}
                 >
                   {log.status}
@@ -273,12 +273,12 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
 
-      <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid #f2e2e5', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+      <div style={{ background: '#ffffff', borderRadius: 16, padding: '10px 14px', border: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
         <span style={{ fontSize: 12, fontWeight: 700, color: '#64748b' }}>Academic Session</span>
         <select
           value={session}
           onChange={(e) => setSession(e.target.value)}
-          style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
+          style={{ border: 'none', background: 'var(--accent-soft)', color: 'var(--accent-dark)', fontWeight: 700, fontSize: 12, padding: '6px 10px', borderRadius: 999, outline: 'none' }}
         >
           <option value="CurrentSession (26272)">CurrentSession (26272)</option>
           <option value="PreviousSession (26271)">PreviousSession (26271)</option>
@@ -288,13 +288,13 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
 
       <div
         style={{
-          background: 'linear-gradient(135deg, #07399e 0%, #d9232e 52%, #ef4444 100%)',
+          background: 'var(--hero-bg)',
           borderRadius: 26,
           padding: '24px 20px',
           color: '#fff',
           position: 'relative',
           overflow: 'hidden',
-          boxShadow: '0 16px 36px rgba(217, 35, 46, 0.28)',
+          boxShadow: 'var(--hero-shadow)',
         }}
       >
         {/* Layered Blue Ambient Shades */}
@@ -508,8 +508,8 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
               style={{
                 padding: '7px 14px',
                 borderRadius: 999,
-                border: active ? '1px solid #d9232e' : '1px solid #f2e2e5',
-                background: active ? '#d9232e' : '#ffffff',
+                border: active ? '1px solid var(--accent-text)' : '1px solid var(--border-subtle)',
+                background: active ? 'var(--accent-text)' : '#ffffff',
                 color: active ? '#ffffff' : '#475569',
                 fontSize: 12,
                 fontWeight: 600,
@@ -528,7 +528,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
           const pct = sub.total > 0 ? Math.round((sub.attended / sub.total) * 100) : null;
           const isOpen = expanded === sub.code;
           const color =
-            pct === null ? '#94a3b8' : pct > 75 ? '#16a34a' : pct === 75 ? '#ca8a04' : '#dc2626';
+            pct === null ? '#94a3b8' : pct > 75 ? '#16a34a' : pct === 75 ? '#ca8a04' : 'var(--accent-text)';
 
           return (
             <div
@@ -537,7 +537,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
                 background: '#ffffff',
                 borderRadius: 26,
                 padding: '24px 20px',
-                border: '1px solid #eed8dc',
+                border: '1px solid var(--border-subtle)',
                 boxShadow: '0 6px 20px rgba(15, 23, 42, 0.05)',
               }}
             >
@@ -551,7 +551,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
                     {sub.name}
                   </div>
                   <div className="tabular" style={{ display: 'flex', alignItems: 'center', gap: 7, marginTop: 7, fontSize: 13 }}>
-                    <span style={{ fontWeight: 700, color: '#d9232e' }}>{sub.code}</span>
+                    <span style={{ fontWeight: 700, color: 'var(--accent-text)' }}>{sub.code}</span>
                     <span style={{ color: '#cbd5e1' }}>•</span>
                     <span style={{ fontWeight: 500, color: '#64748b' }}>
                       {sub.total > 0 ? `${sub.attended}/${sub.total} attended` : '0/0 attended'}
@@ -564,8 +564,8 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
                     width: 36,
                     height: 36,
                     borderRadius: '50%',
-                    background: isOpen ? '#d9232e' : '#fef2f2',
-                    color: isOpen ? '#ffffff' : '#d9232e',
+                    background: isOpen ? 'var(--accent-text)' : 'var(--accent-soft)',
+                    color: isOpen ? '#ffffff' : 'var(--accent-text)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -627,7 +627,7 @@ export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendan
                       height: 46,
                       borderRadius: 999,
                       border: 'none',
-                      background: 'linear-gradient(135deg, #b91c1c 0%, #d9232e 100%)',
+                      background: 'var(--hero-bg)',
                       color: '#ffffff',
                       fontSize: 13,
                       fontWeight: 800,
@@ -695,7 +695,7 @@ export function TimetableScreen({ onBack }) {
 
       <div
         style={{
-          background: 'linear-gradient(135deg, #07399e 0%, #d9232e 55%, #ef4444 100%)',
+          background: 'var(--hero-bg)',
           borderRadius: 24,
           padding: 18,
           color: '#fff',
@@ -733,7 +733,7 @@ export function TimetableScreen({ onBack }) {
                   borderRadius: 14,
                   border: 'none',
                   background: active ? '#fff' : 'transparent',
-                  color: active ? '#d9232e' : 'rgba(255,255,255,0.85)',
+                  color: active ? 'var(--accent-text)' : 'rgba(255,255,255,0.85)',
                   cursor: 'pointer',
                   display: 'flex',
                   flexDirection: 'column',
@@ -750,7 +750,7 @@ export function TimetableScreen({ onBack }) {
       </div>
 
       {isWeekend ? (
-        <div style={{ background: '#fff', borderRadius: 22, padding: 32, textAlign: 'center', border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 32, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
           <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>No Classes Scheduled</div>
           <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>Weekend break.</p>
         </div>
@@ -791,7 +791,7 @@ export function TimetableScreen({ onBack }) {
                 top: 0,
                 bottom: 16,
                 width: 2,
-                background: '#fee2e2',
+                background: 'var(--accent-track)',
                 borderRadius: 999,
               }}
             />
@@ -870,7 +870,7 @@ export function TimetableScreen({ onBack }) {
                     borderRadius: 18,
                     padding: '10px 13px',
                     border: isLive
-                      ? '1.5px solid #d9232e'
+                      ? '1.5px solid var(--accent-text)'
                       : isWarm
                       ? '1px solid #fed7aa'
                       : '1px solid #cbd5e1',
@@ -906,7 +906,7 @@ export function TimetableScreen({ onBack }) {
                           color: isDone
                             ? '#94a3b8'
                             : isLive
-                            ? '#d9232e'
+                            ? 'var(--accent-text)'
                             : isWarm
                             ? '#c2410c'
                             : '#334155',
@@ -931,8 +931,8 @@ export function TimetableScreen({ onBack }) {
                         gap: 2,
                         padding: '1.5px 5px',
                         borderRadius: 999,
-                        background: isWarm ? '#fff7ed' : '#fef2f2',
-                        color: isWarm ? '#ea580c' : '#d9232e',
+                        background: isWarm ? '#fff7ed' : 'var(--accent-soft)',
+                        color: isWarm ? '#ea580c' : 'var(--accent-text)',
                         fontSize: 8,
                         fontWeight: 700,
                       }}
@@ -978,7 +978,7 @@ export function TimetableScreen({ onBack }) {
                   width: 12,
                   height: 12,
                   borderRadius: '50%',
-                  background: '#ef4444',
+                  background: 'var(--accent-text)',
                   border: '2.5px solid #ffffff',
                   boxShadow: '0 0 0 3px rgba(239, 68, 68, 0.28)',
                   flexShrink: 0,
@@ -1034,7 +1034,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
   ]);
 
   const items = [
-    { id: 'duty', title: 'Duty Leave', desc: 'Official work assignments & events', icon: CalendarCheck, color: '#d9232e', bg: '#fef2f2', ok: true },
+    { id: 'duty', title: 'Duty Leave', desc: 'Official work assignments & events', icon: CalendarCheck, color: 'var(--accent-text)', bg: 'var(--accent-soft)', ok: true },
     { id: 'medical', title: 'Medical Leave', desc: 'Health & wellness leave', icon: BriefcaseMedical, color: '#16a34a', bg: '#ecfdf5', ok: true },
     { id: 'general', title: 'General Leave', desc: 'Personal time off — Coming soon', icon: Clock, color: '#94a3b8', bg: '#f1f5f9', ok: false },
   ];
@@ -1047,7 +1047,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
 
         {/* Real CUIMS Duty Leave: Internal / External + Explore Activities */}
         {selected === 'Duty Leave' && (
-          <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 10 }}>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               {['Internal', 'External'].map((scope) => (
                 <button
@@ -1057,9 +1057,9 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
                   style={{
                     padding: '9px 10px',
                     borderRadius: 12,
-                    border: dutyScope === scope ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
-                    background: dutyScope === scope ? '#fef2f2' : '#f8fafc',
-                    color: dutyScope === scope ? '#b91c1c' : '#475569',
+                    border: dutyScope === scope ? '1.5px solid var(--accent-text)' : '1px solid #e2e8f0',
+                    background: dutyScope === scope ? 'var(--accent-soft)' : '#f8fafc',
+                    color: dutyScope === scope ? 'var(--accent-dark)' : '#475569',
                     fontSize: 12.5,
                     fontWeight: 700,
                     cursor: 'pointer',
@@ -1074,7 +1074,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               <select
                 value={activityFilter}
                 onChange={(e) => setActivityFilter(e.target.value)}
-                style={{ border: 'none', background: '#fef2f2', color: '#b91c1c', fontWeight: 700, fontSize: 11.5, padding: '5px 10px', borderRadius: 999, outline: 'none' }}
+                style={{ border: 'none', background: 'var(--accent-soft)', color: 'var(--accent-dark)', fontWeight: 700, fontSize: 11.5, padding: '5px 10px', borderRadius: 999, outline: 'none' }}
               >
                 <option value="All Events">All Events</option>
                 <option value="Hackathons">Hackathons</option>
@@ -1085,9 +1085,9 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         )}
 
         {/* Type * */}
-        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
-            Type <span style={{ color: '#dc2626' }}>*</span>
+            Type <span style={{ color: 'var(--accent-text)' }}>*</span>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             {[
@@ -1103,13 +1103,13 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
                   style={{
                     padding: '10px 10px',
                     borderRadius: 16,
-                    border: active ? '1.5px solid #d9232e' : '1px solid #cbd5e1',
-                    background: active ? '#fef2f2' : '#ffffff',
+                    border: active ? '1.5px solid var(--accent-text)' : '1px solid #cbd5e1',
+                    background: active ? 'var(--accent-soft)' : '#ffffff',
                     textAlign: 'left',
                     cursor: 'pointer',
                   }}
                 >
-                  <div className="font-display" style={{ fontSize: 13, fontWeight: 700, color: active ? '#d9232e' : '#0f172a' }}>
+                  <div className="font-display" style={{ fontSize: 13, fontWeight: 700, color: active ? 'var(--accent-text)' : '#0f172a' }}>
                     {t.title}
                   </div>
                   <div style={{ fontSize: 10.5, color: '#64748b', marginTop: 2 }}>{t.sub}</div>
@@ -1120,9 +1120,9 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         </div>
 
         {/* Category * */}
-        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
-            Category <span style={{ color: '#dc2626' }}>*</span>
+            Category <span style={{ color: 'var(--accent-text)' }}>*</span>
           </div>
           <select
             value={category}
@@ -1147,9 +1147,9 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         </div>
 
         {/* Select Date * */}
-        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
-            Select Date <span style={{ color: '#dc2626' }}>*</span>
+            Select Date <span style={{ color: 'var(--accent-text)' }}>*</span>
           </div>
           <input
             type="date"
@@ -1172,9 +1172,9 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         </div>
 
         {/* Purpose * */}
-        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
-            Purpose of {selected} <span style={{ color: '#dc2626' }}>*</span>
+            Purpose of {selected} <span style={{ color: 'var(--accent-text)' }}>*</span>
           </div>
           <textarea
             rows={3}
@@ -1194,7 +1194,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         </div>
 
         {/* Supporting document */}
-        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid #f2e2e5' }}>
+        <div style={{ background: '#fff', borderRadius: 22, padding: 14, border: '1px solid var(--border-subtle)' }}>
           <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginBottom: 8 }}>
             Supporting document
           </div>
@@ -1207,7 +1207,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               textAlign: 'center',
               fontSize: 12.5,
               fontWeight: 600,
-              color: '#d9232e',
+              color: 'var(--accent-text)',
               cursor: 'pointer',
             }}
           >
@@ -1221,7 +1221,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
             background: '#fff',
             borderRadius: 18,
             padding: '12px 14px',
-            border: '1px solid #f2e2e5',
+            border: '1px solid var(--border-subtle)',
             display: 'flex',
             alignItems: 'center',
             gap: 10,
@@ -1234,7 +1234,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
             type="checkbox"
             checked={declared}
             onChange={(e) => setDeclared(e.target.checked)}
-            style={{ width: 17, height: 17, accentColor: '#d9232e' }}
+            style={{ width: 17, height: 17, accentColor: 'var(--accent-text)' }}
           />
           <span>
             <strong>Declaration:</strong> I have gone through all the Policies related to this Leave.
@@ -1244,12 +1244,12 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
         {/* Note */}
         <div
           style={{
-            background: '#fef2f2',
+            background: 'var(--accent-soft)',
             borderRadius: 18,
             padding: '12px 14px',
-            border: '1px solid #fecaca',
+            border: '1px solid var(--accent-border)',
             fontSize: 11.5,
-            color: '#b91c1c',
+            color: 'var(--accent-dark)',
             lineHeight: 1.45,
           }}
         >
@@ -1306,7 +1306,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               height: 48,
               borderRadius: 999,
               border: 'none',
-              background: '#d9232e',
+              background: 'var(--accent-text)',
               color: '#ffffff',
               fontSize: 14,
               fontWeight: 700,
@@ -1335,8 +1335,8 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               fontWeight: 700,
               padding: '4px 10px',
               borderRadius: 999,
-              background: '#fef2f2',
-              color: '#d9232e',
+              background: 'var(--accent-soft)',
+              color: 'var(--accent-text)',
             }}
           >
             {filteredLeaves.length} Applied
@@ -1350,11 +1350,11 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               borderRadius: 26,
               padding: 32,
               textAlign: 'center',
-              border: '1px solid #f2e2e5',
+              border: '1px solid var(--border-subtle)',
               boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
             }}
           >
-            <CalendarCheck size={30} color="#d9232e" style={{ margin: '0 auto 10px' }} />
+            <CalendarCheck size={30} color="var(--accent-text)" style={{ margin: '0 auto 10px' }} />
             <div className="font-display" style={{ fontSize: 15.5, fontWeight: 700, color: '#0f172a' }}>
               No Earlier Leaves Applied
             </div>
@@ -1371,12 +1371,12 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
                   background: '#ffffff',
                   borderRadius: 24,
                   padding: '15px 16px',
-                  border: '1px solid #f2e2e5',
+                  border: '1px solid var(--border-subtle)',
                   boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <span className="tabular" style={{ fontSize: 11.5, fontWeight: 700, color: '#d9232e' }}>
+                  <span className="tabular" style={{ fontSize: 11.5, fontWeight: 700, color: 'var(--accent-text)' }}>
                     {lv.date} • {lv.mode}
                   </span>
                   <span
@@ -1414,7 +1414,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
             height: 54,
             borderRadius: '50%',
             border: 'none',
-            background: '#d9232e',
+            background: 'var(--accent-text)',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -1443,7 +1443,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
               background: '#fff',
               borderRadius: 28,
               padding: '16px 18px',
-              border: '1px solid #f2e2e5',
+              border: '1px solid var(--border-subtle)',
               boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
               display: 'flex',
               alignItems: 'center',
@@ -1482,7 +1482,7 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', padding: 4, borderRadius: 14, background: '#fff', border: '1px solid #f2e2e5' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', padding: 4, borderRadius: 14, background: '#fff', border: '1px solid var(--border-subtle)' }}>
         {[
           { id: 'messages', label: 'Messages (1)' },
           { id: 'announcements', label: 'Announcements (4)' },
@@ -1494,7 +1494,7 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
               height: 36,
               borderRadius: 10,
               border: 'none',
-              background: tab === t.id ? '#d9232e' : 'transparent',
+              background: tab === t.id ? 'var(--accent-text)' : 'transparent',
               color: tab === t.id ? '#fff' : '#64748b',
               fontSize: 12.5,
               fontWeight: 700,
@@ -1506,7 +1506,7 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
         ))}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 12px', borderRadius: 12, background: '#fff', border: '1px solid #f2e2e5' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, height: 42, padding: '0 12px', borderRadius: 12, background: '#fff', border: '1px solid var(--border-subtle)' }}>
         <Search size={15} color="#94a3b8" />
         <input
           value={q}
@@ -1518,16 +1518,16 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
 
       {tab === 'messages' ? (
         MESSAGES.map((m) => (
-          <div key={m.id} style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid #f2e2e5', borderLeft: '4px solid #d9232e' }}>
+          <div key={m.id} style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid var(--border-subtle)', borderLeft: '4px solid var(--accent-text)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: '#d9232e', background: '#fef2f2', padding: '3px 9px', borderRadius: 999 }}>{m.tag}</span>
+              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)', background: 'var(--accent-soft)', padding: '3px 9px', borderRadius: 999 }}>{m.tag}</span>
               <span style={{ fontSize: 11, color: '#94a3b8' }}>{m.time}</span>
             </div>
             <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{m.title}</div>
             <p style={{ fontSize: 12.5, color: '#475569', marginTop: 6, lineHeight: 1.5 }}>{m.body}</p>
             <button
               onClick={() => { navigator.clipboard?.writeText(m.body); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-              style={{ marginTop: 10, padding: '5px 10px', borderRadius: 999, border: '1px solid #f2e2e5', background: '#f8fafc', fontSize: 11.5, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
+              style={{ marginTop: 10, padding: '5px 10px', borderRadius: 999, border: '1px solid var(--border-subtle)', background: '#f8fafc', fontSize: 11.5, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4, cursor: 'pointer' }}
             >
               {copied ? <Check size={12} color="#16a34a" /> : <Copy size={12} />} {copied ? 'Copied' : 'Copy'}
             </button>
@@ -1543,8 +1543,8 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
                 style={{
                   padding: '6px 12px',
                   borderRadius: 999,
-                  border: cat === c ? '1px solid #d9232e' : '1px solid #f2e2e5',
-                  background: cat === c ? '#d9232e' : '#fff',
+                  border: cat === c ? '1px solid var(--accent-text)' : '1px solid var(--border-subtle)',
+                  background: cat === c ? 'var(--accent-text)' : '#fff',
                   color: cat === c ? '#fff' : '#475569',
                   fontSize: 11.5,
                   fontWeight: 600,
@@ -1556,10 +1556,10 @@ export function MessagesScreen({ initialTab = 'messages', onBack }) {
             ))}
           </div>
           {notices.map((a) => (
-            <div key={a.id} style={{ background: '#fff', borderRadius: 16, padding: 14, border: '1px solid #f2e2e5' }}>
+            <div key={a.id} style={{ background: '#fff', borderRadius: 16, padding: 14, border: '1px solid var(--border-subtle)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 5 }}>
-                <span style={{ fontSize: 10.5, fontWeight: 700, color: '#d9232e', background: '#fef2f2', padding: '2px 8px', borderRadius: 999 }}>{a.category}</span>
-                {a.isNew && <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', background: '#dc2626', padding: '2px 7px', borderRadius: 999 }}>NEW</span>}
+                <span style={{ fontSize: 10.5, fontWeight: 700, color: 'var(--accent-text)', background: 'var(--accent-soft)', padding: '2px 8px', borderRadius: 999 }}>{a.category}</span>
+                {a.isNew && <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', background: 'var(--accent-text)', padding: '2px 7px', borderRadius: 999 }}>NEW</span>}
               </div>
               <div className="font-display" style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{a.title}</div>
               <p style={{ fontSize: 12, color: '#64748b', marginTop: 4, lineHeight: 1.4 }}>{a.summary}</p>
@@ -1576,7 +1576,7 @@ export function HostelScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: 'linear-gradient(135deg, #b91c1c, #d9232e)', borderRadius: 22, padding: 18, color: '#fff' }}>
+      <div style={{ background: 'var(--hero-bg)', borderRadius: 22, padding: 18, color: '#fff' }}>
         <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.8 }}>HOSTEL DETAILS</div>
         <div className="font-display" style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>No Hostel Allocation Found</div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
@@ -1590,8 +1590,8 @@ export function HostelScreen({ onBack }) {
           </div>
         </div>
       </div>
-      <div style={{ background: '#fff', borderRadius: 18, padding: 20, textAlign: 'center', border: '1px solid #f2e2e5' }}>
-        <Building2 size={28} color="#d9232e" style={{ margin: '0 auto 8px' }} />
+      <div style={{ background: '#fff', borderRadius: 18, padding: 20, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+        <Building2 size={28} color="var(--accent-text)" style={{ margin: '0 auto 8px' }} />
         <div className="font-display" style={{ fontSize: 14.5, fontWeight: 700 }}>Day Scholar / Unallocated</div>
         <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>Hostel allocation updates appear here automatically.</p>
       </div>
@@ -1604,7 +1604,7 @@ export function AccountsScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: 'linear-gradient(135deg, #b91c1c, #d9232e)', borderRadius: 22, padding: 18, color: '#fff' }}>
+      <div style={{ background: 'var(--hero-bg)', borderRadius: 22, padding: 18, color: '#fff' }}>
         <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.8 }}>ACCOUNT DETAILS</div>
         <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6 }}>
           <div>
@@ -1616,11 +1616,11 @@ export function AccountsScreen({ onBack }) {
           </span>
         </div>
       </div>
-      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between' }}>
         <span style={{ fontSize: 13.5, fontWeight: 600, color: '#475569' }}>Fees Extension Taken</span>
         <span className="font-display" style={{ fontWeight: 700, color: '#0f172a' }}>No</span>
       </div>
-      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ background: '#fff', borderRadius: 16, padding: 15, border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between' }}>
         <span style={{ fontSize: 13.5, fontWeight: 600, color: '#475569' }}>Other Pending Dues</span>
         <span className="tabular font-display" style={{ fontWeight: 700, color: '#16a34a' }}>₹0</span>
       </div>
@@ -1633,8 +1633,8 @@ export function EventsScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: '#fff', borderRadius: 20, padding: 34, textAlign: 'center', border: '1px solid #f2e2e5' }}>
-        <Calendar size={32} color="#d9232e" style={{ margin: '0 auto 10px' }} />
+      <div style={{ background: '#fff', borderRadius: 20, padding: 34, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+        <Calendar size={32} color="var(--accent-text)" style={{ margin: '0 auto 10px' }} />
         <div className="font-display" style={{ fontSize: 16, fontWeight: 800 }}>No Upcoming Events</div>
         <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>Campus fests and workshops will appear here.</p>
       </div>
@@ -1654,7 +1654,7 @@ export function QueriesScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
           Raise SRMS Request
         </div>
@@ -1675,7 +1675,7 @@ export function QueriesScreen({ onBack }) {
         />
         <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '9px 12px', borderRadius: 12, border: '1px dashed #cbd5e1', background: '#f8fafc', fontSize: 12, color: '#475569', cursor: 'pointer' }}>
           <span>{fileName || 'Attach File (PDF / JPEG, Max 1 MB)'}</span>
-          <span style={{ color: '#d9232e', fontWeight: 700 }}>Browse</span>
+          <span style={{ color: 'var(--accent-text)', fontWeight: 700 }}>Browse</span>
           <input type="file" accept=".pdf,.jpg,.jpeg" style={{ display: 'none' }} onChange={(e) => setFileName(e.target.files?.[0]?.name || '')} />
         </label>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
@@ -1688,9 +1688,9 @@ export function QueriesScreen({ onBack }) {
                 style={{
                   padding: '6px 10px',
                   borderRadius: 999,
-                  border: otpTarget === m ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
-                  background: otpTarget === m ? '#fef2f2' : '#fff',
-                  color: otpTarget === m ? '#b91c1c' : '#64748b',
+                  border: otpTarget === m ? '1.5px solid var(--accent-text)' : '1px solid #e2e8f0',
+                  background: otpTarget === m ? 'var(--accent-soft)' : '#fff',
+                  color: otpTarget === m ? 'var(--accent-dark)' : '#64748b',
                   fontSize: 11.5,
                   fontWeight: 700,
                   cursor: 'pointer',
@@ -1707,7 +1707,7 @@ export function QueriesScreen({ onBack }) {
               padding: '7px 12px',
               borderRadius: 999,
               border: 'none',
-              background: otpSent ? '#dcfce7' : '#d9232e',
+              background: otpSent ? '#dcfce7' : 'var(--accent-text)',
               color: otpSent ? '#15803d' : '#fff',
               fontSize: 11.5,
               fontWeight: 700,
@@ -1731,16 +1731,16 @@ export function QueriesScreen({ onBack }) {
           </div>
           <button
             onClick={() => rating > 0 && setSaved(true)}
-            style={{ width: '100%', height: 38, borderRadius: 999, border: 'none', background: rating > 0 ? '#d9232e' : '#e2e8f0', color: rating > 0 ? '#fff' : '#64748b', fontWeight: 700, cursor: 'pointer' }}
+            style={{ width: '100%', height: 38, borderRadius: 999, border: 'none', background: rating > 0 ? 'var(--accent-text)' : '#e2e8f0', color: rating > 0 ? '#fff' : '#64748b', fontWeight: 700, cursor: 'pointer' }}
           >
             Save Rating
           </button>
         </div>
       )}
       {QUERIES.map((q) => (
-        <div key={q.id} style={{ background: '#fff', borderRadius: 18, padding: 15, border: '1px solid #f2e2e5' }}>
+        <div key={q.id} style={{ background: '#fff', borderRadius: 18, padding: 15, border: '1px solid var(--border-subtle)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span className="tabular font-display" style={{ fontWeight: 700, color: '#d9232e' }}>{q.id}</span>
+            <span className="tabular font-display" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>{q.id}</span>
             <span style={{ fontSize: 11, fontWeight: 700, color: '#16a34a', background: '#ecfdf5', padding: '2px 8px', borderRadius: 999 }}>{q.status}</span>
           </div>
           <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 3 }}>{q.type} • {q.date}</div>
@@ -1760,7 +1760,7 @@ export function FeedbackScreen({ onBack }) {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: '#fff', borderRadius: 20, padding: 18, border: '1px solid #f2e2e5' }}>
+      <div style={{ background: '#fff', borderRadius: 20, padding: 18, border: '1px solid var(--border-subtle)' }}>
         <p style={{ fontSize: 12.5, color: '#64748b' }}>Report bugs or share suggestions for CUIMS.</p>
         <textarea
           rows={4}
@@ -1769,7 +1769,7 @@ export function FeedbackScreen({ onBack }) {
         />
         <button
           onClick={() => setSent(true)}
-          style={{ marginTop: 12, width: '100%', height: 44, borderRadius: 999, border: 'none', background: '#d9232e', color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer' }}
+          style={{ marginTop: 12, width: '100%', height: 44, borderRadius: 999, border: 'none', background: 'var(--accent-text)', color: '#fff', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, cursor: 'pointer' }}
         >
           <Send size={15} /> {sent ? 'Feedback Sent!' : 'Submit Feedback'}
         </button>
@@ -1779,25 +1779,119 @@ export function FeedbackScreen({ onBack }) {
 }
 
 /* 10. SETTINGS */
-export function SettingsScreen({ onBack }) {
+export function SettingsScreen({ onBack, onReplayTour, theme = 'crimson', onChangeTheme }) {
+  const themes = [
+    {
+      id: 'crimson',
+      name: 'CU Crimson',
+      desc: 'Red & White',
+      bg: '#f8f4f5',
+      accent: '#d9232e',
+    },
+    {
+      id: 'mono',
+      name: 'Obsidian Blue',
+      desc: 'Black, White & Blue',
+      bg: '#050507',
+      accent: '#2563eb',
+    },
+  ];
+
   return (
-    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid #f2e2e5', overflow: 'hidden' }}>
-        <div style={{ padding: 15, borderBottom: '1px solid #f8ecef', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <Lock size={18} color="#d9232e" />
+
+      {/* First Option: Theme Selector */}
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid var(--border-subtle)', boxShadow: 'var(--shadow-card)' }}>
+        <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
+          Appearance & Theme
+        </div>
+        <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2, marginBottom: 12 }}>
+          Choose your dominant portal color style
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          {themes.map((t) => {
+            const active = theme === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => onChangeTheme?.(t.id)}
+                style={{
+                  padding: '12px 12px',
+                  borderRadius: 16,
+                  border: active ? `2px solid ${t.accent}` : '1.5px solid #e2e8f0',
+                  background: active ? (t.id === 'mono' ? '#f4f4f5' : 'var(--accent-soft)') : '#f8fafc',
+                  textAlign: 'left',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 8,
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <span style={{ width: 16, height: 16, borderRadius: '50%', background: t.accent, display: 'inline-block' }} />
+                    <span style={{ width: 16, height: 16, borderRadius: '50%', background: '#ffffff', border: '1px solid #cbd5e1', display: 'inline-block', marginLeft: -8 }} />
+                  </div>
+                  {active && (
+                    <span
+                      style={{
+                        fontSize: 10,
+                        fontWeight: 800,
+                        color: '#ffffff',
+                        background: t.accent,
+                        padding: '2px 7px',
+                        borderRadius: 999,
+                      }}
+                    >
+                      Active
+                    </span>
+                  )}
+                </div>
+                <div>
+                  <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a' }}>
+                    {t.name}
+                  </div>
+                  <div style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>
+                    {t.desc}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div style={{ background: '#fff', borderRadius: 18, border: '1px solid var(--border-subtle)', overflow: 'hidden', boxShadow: 'var(--shadow-card)' }}>
+        <div style={{ padding: 15, borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: 12 }}>
+          <Lock size={18} color="var(--accent-text)" />
           <div>
             <div className="font-display" style={{ fontSize: 14, fontWeight: 700 }}>Change Password</div>
             <div style={{ fontSize: 11.5, color: '#64748b' }}>Update CUIMS & Internet password</div>
           </div>
         </div>
-        <div style={{ padding: 15, display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ padding: 15, borderBottom: onReplayTour ? '1px solid #f1f5f9' : 'none', display: 'flex', alignItems: 'center', gap: 12 }}>
           <Shield size={18} color="#16a34a" />
           <div>
             <div className="font-display" style={{ fontSize: 14, fontWeight: 700 }}>Privacy Policy</div>
             <div style={{ fontSize: 11.5, color: '#64748b' }}>How your student information is used</div>
           </div>
         </div>
+        {onReplayTour && (
+          <button
+            type="button"
+            onClick={onReplayTour}
+            style={{ width: '100%', padding: 15, background: 'transparent', border: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', textAlign: 'left', cursor: 'pointer' }}
+          >
+            <div>
+              <div className="font-display" style={{ fontSize: 14, fontWeight: 700, color: 'var(--accent-text)' }}>Replay App Tutorial</div>
+              <div style={{ fontSize: 11.5, color: '#64748b' }}>View the 4-step quick tour again</div>
+            </div>
+            <ChevronRight size={16} color="#94a3b8" />
+          </button>
+        )}
       </div>
     </div>
   );
@@ -1806,6 +1900,7 @@ export function SettingsScreen({ onBack }) {
 /* 11. PROFILE / VIRTUAL ID */
 export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
   const [showLibraryCard, setShowLibraryCard] = useState(false);
+  const [profileTab, setProfileTab] = useState('personal');
   const prevTriggerRef = React.useRef(libraryTrigger);
 
   React.useEffect(() => {
@@ -1825,7 +1920,11 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
           borderRadius: 30,
-          padding: '84px 20px 28px',
+          padding: '96px 22px 54px',
+          minHeight: 330,
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
           color: '#0f172a',
           textAlign: 'center',
           position: 'relative',
@@ -1834,55 +1933,63 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
           boxShadow: '0 14px 34px rgba(15, 23, 42, 0.08)',
         }}
       >
-        {/* Rounded-Square Avatar */}
+        {/* Horizontal Profile Layout: Avatar Left + Name & UID/Sem Right */}
         <div
           style={{
             position: 'relative',
             zIndex: 1,
-            width: 76,
-            height: 76,
-            borderRadius: 22,
-            background: 'linear-gradient(145deg, #ffe4e6, #fecdd3)',
-            border: '2.5px solid #ffffff',
-            color: '#b91c1c',
-            margin: '0 auto 12px',
             display: 'flex',
             alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 26,
-            fontWeight: 800,
-            boxShadow: '0 10px 24px rgba(217, 35, 46, 0.16)',
+            gap: 16,
+            textAlign: 'left',
           }}
         >
-          AD
-        </div>
-
-        {/* Name & Blush UID | Semester Pill */}
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div className="font-display" style={{ fontSize: 23, fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
-            {STUDENT.fullName}
-          </div>
           <div
-            className="tabular"
             style={{
-              display: 'inline-flex',
+              width: 74,
+              height: 74,
+              borderRadius: 22,
+              background: 'var(--accent-soft)',
+              border: '2.5px solid #ffffff',
+              color: 'var(--accent-dark)',
+              display: 'flex',
               alignItems: 'center',
-              gap: 8,
-              marginTop: 6,
-              padding: '5px 14px',
-              borderRadius: 999,
-              background: '#fee2e2',
-              color: '#1e293b',
-              fontSize: 12.5,
-              fontWeight: 700,
+              justifyContent: 'center',
+              fontSize: 25,
+              fontWeight: 800,
+              boxShadow: '0 10px 24px rgba(15, 23, 42, 0.12)',
+              flexShrink: 0,
             }}
           >
-            <span>{STUDENT.uid}</span>
-            <span style={{ opacity: 0.35 }}>|</span>
-            <span>{STUDENT.semester}</span>
+            AD
           </div>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#475569', marginTop: 8 }}>
-            {STUDENT.program}
+
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="font-display" style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', lineHeight: 1.15 }}>
+              {STUDENT.fullName}
+            </div>
+            <div
+              className="tabular"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 8,
+                marginTop: 6,
+                padding: '4px 12px',
+                borderRadius: 999,
+                background: 'var(--accent-track)',
+                color: '#1e293b',
+                fontSize: 12,
+                fontWeight: 700,
+              }}
+            >
+              <span>{STUDENT.uid}</span>
+              <span style={{ opacity: 0.35 }}>|</span>
+              <span>{STUDENT.semester}</span>
+            </div>
+            <div style={{ fontSize: 11.5, fontWeight: 600, color: '#475569', marginTop: 7, lineHeight: 1.3 }}>
+              {STUDENT.program}
+            </div>
           </div>
         </div>
       </div>
@@ -1933,7 +2040,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
                 background: '#ffffff',
                 borderRadius: 28,
                 overflow: 'hidden',
-                border: '1px solid #f2e2e5',
+                border: '1px solid var(--border-subtle)',
                 boxShadow: '0 30px 80px rgba(255, 255, 255, 0.12)',
                 display: 'flex',
                 flexDirection: 'column',
@@ -1951,7 +2058,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
                   alignItems: 'flex-start',
                   justifyContent: 'space-between',
                   gap: 16,
-                  borderBottom: '1px solid #f8ecef',
+                  borderBottom: '1px solid var(--border-subtle)',
                 }}
               >
                 <div>
@@ -1966,8 +2073,8 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
                       marginTop: 8,
                       padding: '4px 12px',
                       borderRadius: 999,
-                      background: '#fef2f2',
-                      color: '#d9232e',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent-text)',
                       fontSize: 11,
                       fontWeight: 800,
                       letterSpacing: '0.06em',
@@ -2020,14 +2127,14 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
                     width: 72,
                     height: 78,
                     borderRadius: 18,
-                    border: '2px solid #d9232e',
+                    border: '2px solid var(--accent-text)',
                     background: 'linear-gradient(135deg, #fef2f2, #fee2e2)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 24,
                     fontWeight: 800,
-                    color: '#d9232e',
+                    color: 'var(--accent-text)',
                     flexShrink: 0,
                   }}
                 >
@@ -2050,7 +2157,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
 
               {/* CU Red & Black Footer Strip */}
               <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', fontSize: 10.5, fontWeight: 700, color: '#ffffff' }}>
-                <div style={{ background: '#dc2626', padding: '9px 14px', textAlign: 'center' }}>
+                <div style={{ background: 'var(--accent-text)', padding: '9px 14px', textAlign: 'center' }}>
                   CENTRAL LIBRARY • CHANDIGARH UNIVERSITY
                 </div>
                 <div style={{ background: '#0f172a', padding: '9px 10px', textAlign: 'center' }}>
@@ -2096,89 +2203,190 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
           document.body
         )}
 
-      {/* Real CUIMS Section 1: Student Personal Information */}
-      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
-        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
-          Student Personal Information
+      {/* Clean 5-Section Pill Bar */}
+      <div
+        className="no-scrollbar"
+        style={{
+          display: 'flex',
+          gap: 8,
+          overflowX: 'auto',
+          padding: '2px 2px 4px',
+        }}
+      >
+        {[
+          { id: 'personal', label: 'Personal Info' },
+          { id: 'qualification', label: 'Qualification' },
+          { id: 'contact', label: 'Contact' },
+          { id: 'facility', label: 'Facility Availed' },
+          { id: 'accounts', label: 'Accounts' },
+        ].map((tab) => {
+          const active = profileTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setProfileTab(tab.id)}
+              className="font-display"
+              style={{
+                padding: '9px 15px',
+                borderRadius: 999,
+                border: active ? 'none' : '1px solid var(--border-subtle)',
+                background: active ? 'var(--btn-grad)' : '#ffffff',
+                color: active ? '#ffffff' : '#475569',
+                fontSize: 12,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                boxShadow: active ? 'var(--btn-shadow)' : '0 2px 8px rgba(15, 23, 42, 0.04)',
+                cursor: 'pointer',
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Section 1: Personal Info */}
+      {profileTab === 'personal' && (
+        <div className="anim-tab" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ background: '#fff', borderRadius: 22, padding: 16, border: '1px solid var(--border-subtle)' }}>
+            <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
+              Student Personal Information
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+              {[
+                { label: "Father's Name", val: 'Admin Guardian' },
+                { label: 'Mother Name', val: 'Admin Guardian' },
+                { label: 'D.O.B.', val: '01 Jan 2006' },
+                { label: 'Blood Group', val: 'O+' },
+                { label: 'Admission Year', val: '2025' },
+                { label: 'Current Section', val: '25BCY-101' },
+                { label: 'Program Code', val: 'CS230' },
+                { label: 'Student Status', val: 'Active' },
+              ].map((item) => (
+                <div key={item.label} style={{ padding: '9px 11px', borderRadius: 13, background: '#f8fafc' }}>
+                  <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{item.label}</div>
+                  <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>{item.val}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ marginTop: 10, padding: '9px 11px', borderRadius: 13, background: '#f8fafc' }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>University & Address</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: '#334155', marginTop: 2 }}>
+                Chandigarh University • CU Campus, Gharuan, Mohali, Punjab 140413
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+            <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid var(--border-subtle)' }}>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>STUDENT MENTOR</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', marginTop: 4 }}>Faculty Mentor</div>
+              <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>CSE Cyber Security</div>
+            </div>
+            <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid var(--border-subtle)' }}>
+              <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>SUSPENSION DETAILS</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#16a34a', marginTop: 4 }}>No Records</div>
+              <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>Good Standing</div>
+            </div>
+          </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+      )}
+
+      {/* Section 2: Qualification */}
+      {profileTab === 'qualification' && (
+        <div className="anim-tab" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {[
-            { label: "Father's Name", val: 'Admin Guardian' },
-            { label: 'Mother Name', val: 'Admin Guardian' },
-            { label: 'D.O.B.', val: '01 Jan 2006' },
-            { label: 'Blood Group', val: 'O+' },
-            { label: 'Admission Year', val: '2025' },
-            { label: 'Current Section', val: '25BCY-101' },
-            { label: 'Program Code', val: 'CS230' },
-            { label: 'Student Status', val: 'Active' },
-          ].map((item) => (
-            <div key={item.label} style={{ padding: '8px 10px', borderRadius: 12, background: '#f8fafc' }}>
-              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{item.label}</div>
-              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>{item.val}</div>
+            { level: 'Class XII (Senior Secondary)', board: 'CBSE Board • 2025', score: '88.4%' },
+            { level: 'Class X (Secondary)', board: 'CBSE Board • 2023', score: '91.2%' },
+          ].map((q) => (
+            <div key={q.level} style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+              <div>
+                <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>{q.level}</div>
+                <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>{q.board} • {q.score}</div>
+              </div>
+              <span style={{ padding: '4px 10px', borderRadius: 999, background: '#ecfdf5', color: '#16a34a', fontSize: 11, fontWeight: 700, flexShrink: 0 }}>
+                Verified
+              </span>
             </div>
           ))}
         </div>
-        <div style={{ marginTop: 10, padding: '8px 10px', borderRadius: 12, background: '#f8fafc' }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>University & Address</div>
-          <div style={{ fontSize: 12, fontWeight: 600, color: '#334155', marginTop: 2 }}>
-            Chandigarh University • CU Campus, Gharuan, Mohali, Punjab 140413
+      )}
+
+      {/* Section 3: Contact */}
+      {profileTab === 'contact' && (
+        <div className="anim-tab" style={{ background: '#fff', borderRadius: 22, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
+            Contact Details
           </div>
-        </div>
-      </div>
-
-      {/* Real CUIMS Section 2: Qualification Details */}
-      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <div>
-          <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>Qualification Details</div>
-          <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>10th & 12th Academic Records Verified</div>
-        </div>
-        <span style={{ padding: '4px 10px', borderRadius: 999, background: '#ecfdf5', color: '#16a34a', fontSize: 11, fontWeight: 700 }}>Verified</span>
-      </div>
-
-      {/* Real CUIMS Section 3: Contact Details */}
-      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
-        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
-          Contact Details
-        </div>
-        {[
-          { role: 'Student', phone: '+91 98XXX-XXX01', email: '25adm00001@cuchd.in' },
-          { role: 'Father', phone: '+91 98XXX-XXX02', email: 'guardian@cuims.demo' },
-          { role: 'Mother', phone: '+91 98XXX-XXX03', email: 'guardian2@cuims.demo' },
-        ].map((c, idx) => (
-          <div key={c.role} style={{ padding: '8px 0', borderTop: idx > 0 ? '1px solid #f8ecef' : 'none', display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-            <span style={{ fontWeight: 700, color: '#0f172a' }}>{c.role}</span>
-            <span style={{ color: '#64748b', textAlign: 'right' }}>{c.phone} • {c.email}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Real CUIMS Sections 4 & 5: Mentor & Suspension Details */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-        <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid #f2e2e5' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>STUDENT MENTOR</div>
-          <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', marginTop: 4 }}>Faculty Mentor</div>
-          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>CSE Cyber Security</div>
-        </div>
-        <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid #f2e2e5' }}>
-          <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>SUSPENSION DETAILS</div>
-          <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#16a34a', marginTop: 4 }}>No Records</div>
-          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>Good Standing</div>
-        </div>
-      </div>
-
-      {/* Real CUIMS Section 6: Facilities Availed */}
-      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
-        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>
-          Facilities Availed
-        </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {['Central Library', 'CU Wi-Fi Access', 'CU LMS SSO', 'E-Buggie Shuttle'].map((f) => (
-            <span key={f} style={{ padding: '6px 10px', borderRadius: 999, background: '#fef2f2', color: '#b91c1c', fontSize: 11.5, fontWeight: 700 }}>
-              {f}
-            </span>
+          {[
+            { role: 'Student', phone: '+91 98XXX-XXX01', email: '25adm00001@cuchd.in' },
+            { role: 'Father', phone: '+91 98XXX-XXX02', email: 'guardian@cuims.demo' },
+            { role: 'Mother', phone: '+91 98XXX-XXX03', email: 'guardian2@cuims.demo' },
+          ].map((c) => (
+            <div key={c.role} style={{ padding: '11px 12px', borderRadius: 14, background: '#f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+              <span className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>{c.role}</span>
+              <div style={{ textAlign: 'right', fontSize: 11.5, color: '#475569', fontWeight: 600 }}>
+                <div className="tabular">{c.phone}</div>
+                <div style={{ color: '#64748b' }}>{c.email}</div>
+              </div>
+            </div>
           ))}
         </div>
-      </div>
+      )}
+
+      {/* Section 4: Facility Availed */}
+      {profileTab === 'facility' && (
+        <div className="anim-tab" style={{ background: '#fff', borderRadius: 22, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
+            Facilities Availed
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
+            {[
+              { name: 'Central Library', status: 'Active' },
+              { name: 'CU Wi-Fi Access', status: 'Active' },
+              { name: 'CU LMS SSO', status: 'Active' },
+              { name: 'E-Buggie Shuttle', status: 'Consented' },
+              { name: 'Hostel', status: 'Day Scholar' },
+              { name: 'Bus Transport', status: 'Not Opted' },
+            ].map((f) => (
+              <div key={f.name} style={{ padding: '10px 12px', borderRadius: 14, background: '#f8fafc' }}>
+                <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>{f.name}</div>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)', marginTop: 2 }}>{f.status}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Section 5: Accounts */}
+      {profileTab === 'accounts' && (
+        <div className="anim-tab" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ background: 'var(--hero-bg)', borderRadius: 22, padding: 18, color: '#fff', boxShadow: 'var(--hero-shadow)' }}>
+            <div style={{ fontSize: 10.5, fontWeight: 700, opacity: 0.85 }}>ACCOUNT SUMMARY</div>
+            <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 6 }}>
+              <div>
+                <div style={{ fontSize: 12, opacity: 0.8 }}>Pending Dues</div>
+                <div className="tabular font-display" style={{ fontSize: 28, fontWeight: 800 }}>₹0</div>
+              </div>
+              <span style={{ padding: '4px 10px', borderRadius: 999, background: 'rgba(22,163,74,0.28)', color: '#bbf7d0', fontSize: 11.5, fontWeight: 700 }}>
+                ● Fee Status: Paid
+              </span>
+            </div>
+          </div>
+          {[
+            { label: 'Fees Extension Taken', val: 'No', color: '#0f172a' },
+            { label: 'Other Pending Dues', val: '₹0', color: '#16a34a' },
+            { label: 'Last Receipt Status', val: 'Verified', color: '#16a34a' },
+          ].map((row) => (
+            <div key={row.label} style={{ background: '#fff', borderRadius: 16, padding: 14, border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between' }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#475569' }}>{row.label}</span>
+              <span className="tabular font-display" style={{ fontWeight: 700, color: row.color }}>{row.val}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

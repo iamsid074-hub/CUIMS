@@ -20,16 +20,16 @@ const CARD_STYLE = {
   background: '#ffffff',
   borderRadius: 20,
   padding: 16,
-  border: '1px solid #f2e2e5',
+  border: '1px solid var(--border-subtle)',
   boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
 };
 
 const HERO_STYLE = {
-  background: 'linear-gradient(135deg, #b91c1c, #d9232e)',
+  background: 'var(--hero-bg)',
   borderRadius: 22,
   padding: 18,
   color: '#ffffff',
-  boxShadow: '0 10px 26px rgba(185, 28, 28, 0.22)',
+  boxShadow: 'var(--hero-shadow)',
 };
 
 /* 1. MY COURSES & LECTURE PLAN */
@@ -121,8 +121,8 @@ export function CoursesScreen() {
                     style={{
                       fontSize: 10.5,
                       fontWeight: 800,
-                      color: '#d9232e',
-                      background: '#fef2f2',
+                      color: 'var(--accent-text)',
+                      background: 'var(--accent-soft)',
                       padding: '3px 8px',
                       borderRadius: 999,
                     }}
@@ -155,7 +155,7 @@ export function CoursesScreen() {
             </button>
 
             {isOpen && (
-              <div style={{ padding: '0 16px 16px', borderTop: '1px solid #f8ecef' }}>
+              <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--border-subtle)' }}>
                 <div
                   style={{
                     height: 6,
@@ -169,7 +169,7 @@ export function CoursesScreen() {
                     style={{
                       width: `${course.progress}%`,
                       height: '100%',
-                      background: 'linear-gradient(90deg, #ef4444, #b91c1c)',
+                      background: 'var(--btn-grad)',
                       borderRadius: 999,
                     }}
                   />
@@ -206,8 +206,8 @@ export function CoursesScreen() {
                         gap: 5,
                         padding: '5px 10px',
                         borderRadius: 999,
-                        background: '#fef2f2',
-                        color: '#d9232e',
+                        background: 'var(--accent-soft)',
+                        color: 'var(--accent-text)',
                         fontSize: 11.5,
                         fontWeight: 700,
                       }}
@@ -246,7 +246,7 @@ export function ResourceLibraryScreen() {
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       {/* Real CUIMS Scope Tabs: My Resources / All Resources */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, background: '#ffffff', padding: 4, borderRadius: 14, border: '1px solid #f2e2e5' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, background: '#ffffff', padding: 4, borderRadius: 14, border: '1px solid var(--border-subtle)' }}>
         {['My Resources', 'All Resources'].map((s) => (
           <button
             key={s}
@@ -256,7 +256,7 @@ export function ResourceLibraryScreen() {
               padding: '8px 10px',
               borderRadius: 10,
               border: 'none',
-              background: scope === s ? '#d9232e' : 'transparent',
+              background: scope === s ? 'var(--accent-text)' : 'transparent',
               color: scope === s ? '#ffffff' : '#64748b',
               fontSize: 12,
               fontWeight: 700,
@@ -278,7 +278,7 @@ export function ResourceLibraryScreen() {
               padding: '7px 14px',
               borderRadius: 999,
               border: 'none',
-              background: filter === tab ? '#d9232e' : '#ffffff',
+              background: filter === tab ? 'var(--accent-text)' : '#ffffff',
               color: filter === tab ? '#ffffff' : '#475569',
               fontSize: 12,
               fontWeight: 700,
@@ -308,8 +308,8 @@ export function ResourceLibraryScreen() {
                 width: 40,
                 height: 40,
                 borderRadius: 12,
-                background: '#fef2f2',
-                color: '#d9232e',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent-text)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -334,8 +334,8 @@ export function ResourceLibraryScreen() {
               height: 36,
               borderRadius: 11,
               border: 'none',
-              background: '#fef2f2',
-              color: '#d9232e',
+              background: 'var(--accent-soft)',
+              color: 'var(--accent-text)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -389,7 +389,7 @@ export function TransportScreen() {
       <div style={CARD_STYLE}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Bus size={20} color="#d9232e" />
+            <Bus size={20} color="var(--accent-text)" />
             <div>
               <div className="font-display" style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
                 E-Mobility (Buggie) Consent
@@ -461,8 +461,8 @@ export function LibraryScreen() {
                 style={{
                   padding: '10px 12px',
                   borderRadius: 12,
-                  border: active ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
-                  background: active ? '#fef2f2' : '#f8fafc',
+                  border: active ? '1.5px solid var(--accent-text)' : '1px solid #e2e8f0',
+                  background: active ? 'var(--accent-soft)' : '#f8fafc',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -470,9 +470,9 @@ export function LibraryScreen() {
                 }}
               >
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
-                  <Clock size={14} color="#d9232e" /> {slot}
+                  <Clock size={14} color="var(--accent-text)" /> {slot}
                 </span>
-                <span style={{ fontSize: 11, fontWeight: 700, color: active ? '#d9232e' : '#16a34a' }}>
+                <span style={{ fontSize: 11, fontWeight: 700, color: active ? 'var(--accent-text)' : '#16a34a' }}>
                   {active ? 'Booked' : 'Available'}
                 </span>
               </button>
@@ -492,8 +492,8 @@ export function LibraryScreen() {
               style={{
                 padding: '7px 11px',
                 borderRadius: 999,
-                background: '#fef2f2',
-                color: '#b91c1c',
+                background: 'var(--accent-soft)',
+                color: 'var(--accent-dark)',
                 fontSize: 11.5,
                 fontWeight: 700,
                 display: 'inline-flex',
@@ -528,7 +528,7 @@ export function DCPDScreen() {
       ].map((item) => (
         <div key={item.title} style={CARD_STYLE}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ fontSize: 10.5, fontWeight: 800, color: '#d9232e', background: '#fef2f2', padding: '3px 9px', borderRadius: 999 }}>
+            <span style={{ fontSize: 10.5, fontWeight: 800, color: 'var(--accent-text)', background: 'var(--accent-soft)', padding: '3px 9px', borderRadius: 999 }}>
               {item.tag}
             </span>
             <Briefcase size={15} color="#94a3b8" />
@@ -561,7 +561,7 @@ export function NocDocsScreen() {
               Select an Option for Applying NOC
             </div>
           </div>
-          <FileCheck2 size={20} color="#d9232e" style={{ flexShrink: 0 }} />
+          <FileCheck2 size={20} color="var(--accent-text)" style={{ flexShrink: 0 }} />
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginTop: 12 }}>
@@ -573,9 +573,9 @@ export function NocDocsScreen() {
               style={{
                 padding: '9px 12px',
                 borderRadius: 11,
-                border: nocType === opt ? '1.5px solid #d9232e' : '1px solid #e2e8f0',
-                background: nocType === opt ? '#fef2f2' : '#f8fafc',
-                color: nocType === opt ? '#b91c1c' : '#334155',
+                border: nocType === opt ? '1.5px solid var(--accent-text)' : '1px solid #e2e8f0',
+                background: nocType === opt ? 'var(--accent-soft)' : '#f8fafc',
+                color: nocType === opt ? 'var(--accent-dark)' : '#334155',
                 fontSize: 12.5,
                 fontWeight: 700,
                 textAlign: 'left',
@@ -596,7 +596,7 @@ export function NocDocsScreen() {
             padding: '10px 14px',
             borderRadius: 12,
             border: 'none',
-            background: submitted === 'noc' ? '#dcfce7' : '#d9232e',
+            background: submitted === 'noc' ? '#dcfce7' : 'var(--accent-text)',
             color: submitted === 'noc' ? '#15803d' : '#ffffff',
             fontSize: 12.5,
             fontWeight: 700,
@@ -623,7 +623,7 @@ export function NocDocsScreen() {
             padding: '10px 14px',
             borderRadius: 12,
             border: 'none',
-            background: submitted === 'loan' ? '#dcfce7' : '#d9232e',
+            background: submitted === 'loan' ? '#dcfce7' : 'var(--accent-text)',
             color: submitted === 'loan' ? '#15803d' : '#ffffff',
             fontSize: 12.5,
             fontWeight: 700,
@@ -653,7 +653,7 @@ export function QuickPortalScreen({ mode }) {
         </div>
         <div style={CARD_STYLE}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Mail size={18} color="#d9232e" />
+            <Mail size={18} color="var(--accent-text)" />
             <div style={{ fontSize: 13, fontWeight: 600, color: '#334155' }}>
               Use your CUIMS password for Outlook / Teams SSO login.
             </div>
@@ -674,7 +674,7 @@ export function QuickPortalScreen({ mode }) {
         </div>
         <div style={CARD_STYLE}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-            <ShieldCheck size={18} color="#d9232e" />
+            <ShieldCheck size={18} color="var(--accent-text)" />
             <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
               Zero-Tolerance Anti-Ragging Helpline
             </div>
@@ -703,12 +703,12 @@ export function QuickPortalScreen({ mode }) {
       <div style={CARD_STYLE}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Sparkles size={18} color="#d9232e" />
+            <Sparkles size={18} color="var(--accent-text)" />
             <span className="font-display" style={{ fontSize: 14, fontWeight: 700, color: '#0f172a' }}>
               Open CU LMS Portal
             </span>
           </div>
-          <ExternalLink size={16} color="#d9232e" />
+          <ExternalLink size={16} color="var(--accent-text)" />
         </div>
       </div>
     </div>

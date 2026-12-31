@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HomeTopBar, BottomNav } from './components/Shell';
 import { DynamicIDCardContent } from './components/DynamicIDCard';
 import EntryAnimation from './components/EntryAnimation';
+import OnboardingTutorial from './components/OnboardingTutorial';
 import SignInScreen from './screens/SignInScreen';
 import HomeScreen from './screens/HomeScreen';
 import MenuScreen from './screens/MenuScreen';
@@ -41,6 +42,13 @@ export default function App() {
   const [attendanceMeta, setAttendanceMeta] = useState(null);
   const [attendanceScrolled, setAttendanceScrolled] = useState(false);
   const [libraryTrigger, setLibraryTrigger] = useState(0);
+  const [showTour, setShowTour] = useState(false);
+  const [appTheme, setAppTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return window.localStorage.getItem('cuims_theme') || 'crimson';
+    }
+    return 'crimson';
+  });
   const scrollRef = useRef(null);
 
   const handleLoginSuccess = () => {
@@ -91,8 +99,29 @@ export default function App() {
   };
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'light');
-  }, []);
+    const attr = appTheme === 'mono' ? 'mono' : 'light';
+    document.documentElement.setAttribute('data-theme', attr);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('cuims_theme', appTheme);
+    }
+  }, [appTheme]);
+
+  useEffect(() => {
+    if (screen === 'home' && !startupSplash && !launchingCU) {
+      const done = typeof window !== 'undefined' && window.localStorage.getItem('cuims_tour_done');
+      if (!done) {
+        const t = setTimeout(() => setShowTour(true), 450);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [screen, startupSplash, launchingCU]);
+
+  const closeTour = () => {
+    setShowTour(false);
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem('cuims_tour_done', '1');
+    }
+  };
 
   useEffect(() => {
     setAttendanceScrolled(false);
@@ -325,8 +354,7 @@ export default function App() {
           maxWidth: 460,
           height: 68,
           zIndex: 20,
-          background:
-            'linear-gradient(180deg, rgba(248, 244, 245, 0.92) 0%, rgba(248, 244, 245, 0.68) 54%, rgba(248, 244, 245, 0) 100%)',
+          background: 'var(--top-blur-bg)',
           backdropFilter: 'blur(26px) saturate(180%)',
           WebkitBackdropFilter: 'blur(26px) saturate(180%)',
           WebkitMaskImage:
@@ -574,7 +602,16 @@ export default function App() {
           {screen === 'events' && <EventsScreen />}
           {(screen === 'srms' || screen === 'queries') && <QueriesScreen />}
           {screen === 'feedback' && <FeedbackScreen />}
-          {screen === 'settings' && <SettingsScreen />}
+          {screen === 'settings' && (
+            <SettingsScreen
+              theme={appTheme}
+              onChangeTheme={setAppTheme}
+              onReplayTour={() => {
+                setScreen('home');
+                setTimeout(() => setShowTour(true), 220);
+              }}
+            />
+          )}
           {screen === 'profile' && <ProfileScreen libraryTrigger={libraryTrigger} />}
           {screen === 'courses' && <CoursesScreen />}
           {screen === 'resources' && <ResourceLibraryScreen />}
@@ -629,6 +666,8 @@ export default function App() {
       )}
 
       <BottomNav activeTab={activeNavTab} onChange={navigateTo} />
+
+      <OnboardingTutorial open={showTour} onClose={closeTour} />
     </div>
   );
 }

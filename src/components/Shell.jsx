@@ -74,6 +74,7 @@ export function HomeTopBar({
     >
       {/* Dynamic Island — expands smoothly in width for title & Back arrow; title always centered */}
       <div
+        data-tour="dynamic-island"
         role="button"
         tabIndex={0}
         onClick={() => {
@@ -108,13 +109,13 @@ export function HomeTopBar({
               ? '1px solid rgba(255, 255, 255, 0.14)'
               : 'none',
           background: showLibBtn
-            ? 'linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #dc2626 100%)'
+            ? 'var(--hero-bg)'
             : '#000000',
           color: '#ffffff',
           boxShadow: islandPressed
-            ? '0 4px 12px rgba(220, 38, 38, 0.25)'
+            ? '0 4px 12px rgba(15, 23, 42, 0.25)'
             : showLibBtn
-              ? '0 10px 26px rgba(220, 38, 38, 0.38)'
+              ? 'var(--hero-shadow)'
               : showAttBar
                 ? '0 10px 28px rgba(15, 23, 42, 0.34)'
                 : hasContent
@@ -350,11 +351,10 @@ export function BottomNav({ activeTab = 'home', onChange }) {
         height: 64,
         padding: 5,
         borderRadius: 32,
-        background:
-          'linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.12) 100%)',
+        background: 'var(--nav-shell-bg)',
         backdropFilter: 'blur(12px) saturate(185%)',
         WebkitBackdropFilter: 'blur(12px) saturate(185%)',
-        border: '1px solid rgba(255, 255, 255, 0.65)',
+        border: 'var(--nav-shell-border)',
         boxShadow:
           'inset 0 1.5px 1px rgba(255, 255, 255, 0.85), inset 0 -1px 1px rgba(15, 23, 42, 0.08), 0 12px 32px rgba(15, 23, 42, 0.14)',
         overflow: 'hidden',
@@ -389,11 +389,9 @@ export function BottomNav({ activeTab = 'home', onChange }) {
             left: 0,
             width: '25%',
             borderRadius: 26,
-            background:
-              'linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(254, 226, 226, 0.36) 100%)',
+            background: 'var(--nav-pill-bg)',
             border: '1px solid rgba(255, 255, 255, 0.85)',
-            boxShadow:
-              '0 4px 14px rgba(217, 35, 46, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.95)',
+            boxShadow: 'var(--nav-pill-shadow)',
             transform: `translateX(${currentTranslatePct}%) scale(${dragPct !== null ? 1.04 : 1})`,
             transition:
               dragPct !== null
@@ -410,6 +408,7 @@ export function BottomNav({ activeTab = 'home', onChange }) {
           return (
             <button
               key={tab.id}
+              data-tour={tab.id === 'menu' ? 'menu-nav' : undefined}
               onClick={() => {
                 if (!didDragRef.current) onChange?.(tab.id);
               }}
@@ -425,7 +424,7 @@ export function BottomNav({ activeTab = 'home', onChange }) {
                 borderRadius: 26,
                 border: 'none',
                 background: 'transparent',
-                color: isActive ? '#d9232e' : '#1e293b',
+                color: isActive ? 'var(--accent-text)' : 'var(--nav-inactive)',
                 fontSize: 10.5,
                 fontWeight: isActive ? 700 : 600,
                 cursor: dragging ? 'grabbing' : 'pointer',
@@ -436,7 +435,7 @@ export function BottomNav({ activeTab = 'home', onChange }) {
               <Icon
                 size={19}
                 strokeWidth={isActive ? 2.2 : 1.8}
-                fill={isActive && tab.id === 'home' ? '#d9232e' : 'none'}
+                fill={isActive && tab.id === 'home' ? 'var(--accent-text)' : 'none'}
               />
               <span>{tab.label}</span>
             </button>

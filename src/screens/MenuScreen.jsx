@@ -116,7 +116,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
           background: '#ffffff',
           borderRadius: 14,
           padding: '10px 13px',
-          border: '1px solid #f2e2e5',
+          border: '1px solid var(--border-subtle)',
           boxShadow: '0 2px 10px rgba(15, 23, 42, 0.03)',
         }}
       >
@@ -159,7 +159,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
             style={{
               background: '#ffffff',
               borderRadius: 18,
-              border: '1px solid #f2e2e5',
+              border: '1px solid var(--border-subtle)',
               boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
               overflow: 'hidden',
             }}
@@ -176,7 +176,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
                     padding: '13px 14px',
                     background: 'transparent',
                     border: 'none',
-                    borderBottom: idx < group.items.length - 1 ? '1px solid #f8ecef' : 'none',
+                    borderBottom: idx < group.items.length - 1 ? '1px solid var(--border-subtle)' : 'none',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 12,
@@ -189,8 +189,8 @@ export default function MenuScreen({ onNavigate, onLogout }) {
                       width: 38,
                       height: 38,
                       borderRadius: 11,
-                      background: '#fef2f2',
-                      color: '#d9232e',
+                      background: 'var(--accent-soft)',
+                      color: 'var(--accent-text)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -237,7 +237,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
             height: 50,
             borderRadius: 999,
             border: '1px solid rgba(255, 255, 255, 0.14)',
-            background: 'linear-gradient(180deg, #c81e1e 0%, #991b1b 100%)',
+            background: 'var(--btn-grad)',
             color: '#ffffff',
             fontSize: 15,
             fontWeight: 700,
@@ -246,8 +246,7 @@ export default function MenuScreen({ onNavigate, onLogout }) {
             justifyContent: 'center',
             gap: 8,
             cursor: 'pointer',
-            boxShadow:
-              '0 10px 28px rgba(185, 28, 28, 0.42), 0 4px 12px rgba(153, 27, 27, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22)',
+            boxShadow: 'var(--btn-shadow)',
           }}
         >
           <LogOut size={18} strokeWidth={2.2} />
