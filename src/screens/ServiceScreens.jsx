@@ -1726,7 +1726,46 @@ export function ProfileScreen({ onBack }) {
         <div style={{ fontSize: 11, opacity: 0.8 }}>Virtual Student ID • Gate & Library Pass</div>
       </div>
 
-      {/* Real CUIMS Contact Details & Facilities Availed */}
+      {/* Real CUIMS Section 1: Student Personal Information */}
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
+        <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
+          Student Personal Information
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+          {[
+            { label: "Father's Name", val: 'Admin Guardian' },
+            { label: 'Mother Name', val: 'Admin Guardian' },
+            { label: 'D.O.B.', val: '01 Jan 2006' },
+            { label: 'Blood Group', val: 'O+' },
+            { label: 'Admission Year', val: '2025' },
+            { label: 'Current Section', val: '25BCY-101' },
+            { label: 'Program Code', val: 'CS230' },
+            { label: 'Student Status', val: 'Active' },
+          ].map((item) => (
+            <div key={item.label} style={{ padding: '8px 10px', borderRadius: 12, background: '#f8fafc' }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{item.label}</div>
+              <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a', marginTop: 2 }}>{item.val}</div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 10, padding: '8px 10px', borderRadius: 12, background: '#f8fafc' }}>
+          <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>University & Address</div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#334155', marginTop: 2 }}>
+            Chandigarh University • CU Campus, Gharuan, Mohali, Punjab 140413
+          </div>
+        </div>
+      </div>
+
+      {/* Real CUIMS Section 2: Qualification Details */}
+      <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div>
+          <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>Qualification Details</div>
+          <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>10th & 12th Academic Records Verified</div>
+        </div>
+        <span style={{ padding: '4px 10px', borderRadius: 999, background: '#ecfdf5', color: '#16a34a', fontSize: 11, fontWeight: 700 }}>Verified</span>
+      </div>
+
+      {/* Real CUIMS Section 3: Contact Details */}
       <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
         <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 10 }}>
           Contact Details
@@ -1743,6 +1782,21 @@ export function ProfileScreen({ onBack }) {
         ))}
       </div>
 
+      {/* Real CUIMS Sections 4 & 5: Mentor & Suspension Details */}
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+        <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid #f2e2e5' }}>
+          <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>STUDENT MENTOR</div>
+          <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', marginTop: 4 }}>Faculty Mentor</div>
+          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>CSE Cyber Security</div>
+        </div>
+        <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid #f2e2e5' }}>
+          <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>SUSPENSION DETAILS</div>
+          <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#16a34a', marginTop: 4 }}>No Records</div>
+          <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>Good Standing</div>
+        </div>
+      </div>
+
+      {/* Real CUIMS Section 6: Facilities Availed */}
       <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>
         <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a', marginBottom: 8 }}>
           Facilities Availed
