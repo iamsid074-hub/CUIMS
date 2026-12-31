@@ -55,12 +55,17 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html,
 body {
   font-family: var(--font-sans);
   background: var(--bg);
   color: var(--text-primary);
+  width: 100%;
   min-height: 100dvh;
   overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -83,6 +88,8 @@ body {
   position: relative;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  touch-action: pan-y;
 }
 
 /* Scroll Area */
