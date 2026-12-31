@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChevronLeft,
   ChevronDown,
@@ -35,7 +36,7 @@ function BackBtn() {
 }
 
 /* 1. ATTENDANCE */
-export function AttendanceScreen({ onBack }) {
+export function AttendanceScreen({ onBack, onRegisterSubBack, onRegisterAttendanceMeta }) {
   const [session, setSession] = useState('CurrentSession (26272)');
   const [filter, setFilter] = useState('All');
   const [expanded, setExpanded] = useState('25CSH-276');
@@ -44,6 +45,227 @@ export function AttendanceScreen({ onBack }) {
   const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.attended, 0);
   const totalDelivered = SUBJECTS_ATTENDANCE.reduce((a, b) => a + b.total, 0);
   const overallPct = totalDelivered > 0 ? Math.round((totalAttended / totalDelivered) * 100) : 0;
+
+  React.useEffect(() => {
+    if (!onRegisterSubBack) return;
+    if (detailSub) {
+      onRegisterSubBack(() => () => setDetailSub(null));
+    } else {
+      onRegisterSubBack(null);
+    }
+    return () => onRegisterSubBack(null);
+  }, [detailSub, onRegisterSubBack]);
+
+  React.useEffect(() => {
+    if (!onRegisterAttendanceMeta) return;
+    const activePct = detailSub
+      ? detailSub.total > 0
+        ? Math.round((detailSub.attended / detailSub.total) * 100)
+        : null
+      : overallPct;
+    onRegisterAttendanceMeta(activePct !== null ? { pct: activePct } : null);
+    return () => onRegisterAttendanceMeta(null);
+  }, [detailSub, overallPct, onRegisterAttendanceMeta]);
+
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    const el = document.querySelector('.app-scroll');
+    if (el) el.scrollTo({ top: 0, behavior: 'auto' });
+  }, [detailSub]);
+
+  if (detailSub) {
+    const pct = detailSub.total > 0 ? Math.round((detailSub.attended / detailSub.total) * 100) : null;
+    const ringPct = pct ?? 0;
+    const radius = 84;
+    const arcLen = Math.PI * radius;
+    const dashOffset = arcLen * (1 - Math.min(100, Math.max(0, ringPct)) / 100);
+    const ringColor = pct === null ? '#94a3b8' : pct >= 76 ? '#16a34a' : pct >= 75 ? '#d97706' : '#d9232e';
+    const logs = [
+      { date: '30 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '29 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '27 Dec 2026', time: '11:20 AM', type: 'Lecture', status: 'Absent' },
+      { date: '26 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '24 Dec 2026', time: '01:55 PM', type: 'Practical / Lab', status: 'Present' },
+      { date: '23 Dec 2026', time: '09:30 AM', type: 'Lecture', status: 'Present' },
+      { date: '22 Dec 2026', time: '12:10 PM', type: 'Tutorial', status: 'Present' },
+      { date: '20 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Absent' },
+      { date: '19 Dec 2026', time: '02:45 PM', type: 'Practical / Lab', status: 'Present' },
+      { date: '18 Dec 2026', time: '09:30 AM', type: 'Lecture', status: 'Present' },
+      { date: '17 Dec 2026', time: '11:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '16 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '14 Dec 2026', time: '01:55 PM', type: 'Practical / Lab', status: 'Present' },
+      { date: '13 Dec 2026', time: '09:30 AM', type: 'Lecture', status: 'Absent' },
+      { date: '12 Dec 2026', time: '12:10 PM', type: 'Tutorial', status: 'Present' },
+      { date: '10 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '09 Dec 2026', time: '11:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '07 Dec 2026', time: '02:45 PM', type: 'Practical / Lab', status: 'Present' },
+      { date: '06 Dec 2026', time: '09:30 AM', type: 'Lecture', status: 'Absent' },
+      { date: '05 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
+      { date: '03 Dec 2026', time: '12:10 PM', type: 'Tutorial', status: 'Present' },
+      { date: '02 Dec 2026', time: '09:30 AM', type: 'Lecture', status: 'Present' },
+    ];
+
+    return (
+      <div className="anim-push" style={{ padding: '6px 18px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <BackBtn onBack={() => setDetailSub(null)} label="Attendance" />
+
+        {/* Subject Header Card */}
+        <div
+          style={{
+            background: 'linear-gradient(135deg, #b91c1c 0%, #d9232e 100%)',
+            borderRadius: 24,
+            padding: '18px 20px',
+            color: '#ffffff',
+            boxShadow: '0 12px 28px rgba(217, 35, 46, 0.24)',
+          }}
+        >
+          <div className="tabular" style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>
+            {detailSub.code} • {session}
+          </div>
+          <h3 className="font-display" style={{ fontSize: 20, fontWeight: 800, marginTop: 3, lineHeight: 1.2 }}>
+            {detailSub.name}
+          </h3>
+          <div className="tabular" style={{ fontSize: 12.5, opacity: 0.9, marginTop: 4 }}>
+            {detailSub.attended} / {detailSub.total} classes attended
+          </div>
+        </div>
+
+        {/* Dedicated Semi-Circular Attendance Ring Card */}
+        <div
+          style={{
+            background: '#ffffff',
+            borderRadius: 24,
+            padding: '16px 18px 18px',
+            border: '1px solid #f2e2e5',
+            boxShadow: '0 6px 18px rgba(15, 23, 42, 0.04)',
+          }}
+        >
+          <div style={{ marginBottom: 4 }}>
+            <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b', letterSpacing: '0.06em' }}>
+              ATTENDANCE OVERVIEW
+            </span>
+          </div>
+
+          <div style={{ position: 'relative', width: 220, height: 124, margin: '4px auto 0' }}>
+            <svg width="220" height="124" viewBox="0 0 220 124" style={{ display: 'block' }}>
+              {/* Background Semi-Circle Track */}
+              <path
+                d={`M ${110 - radius} 108 A ${radius} ${radius} 0 0 1 ${110 + radius} 108`}
+                fill="none"
+                stroke="#f1f5f9"
+                strokeWidth="15"
+                strokeLinecap="round"
+              />
+              {/* Active Semi-Circle Progress Ring */}
+              <path
+                d={`M ${110 - radius} 108 A ${radius} ${radius} 0 0 1 ${110 + radius} 108`}
+                fill="none"
+                stroke={ringColor}
+                strokeWidth="15"
+                strokeLinecap="round"
+                strokeDasharray={arcLen}
+                strokeDashoffset={dashOffset}
+                style={{ transition: 'stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1)' }}
+              />
+            </svg>
+
+            {/* Centered Percentage Readout */}
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                bottom: 10,
+                textAlign: 'center',
+              }}
+            >
+              <div className="tabular font-display" style={{ fontSize: 34, fontWeight: 800, color: '#0f172a', lineHeight: 1 }}>
+                {pct !== null ? `${pct}%` : '—'}
+              </div>
+              <div style={{ fontSize: 11, fontWeight: 600, color: '#64748b', marginTop: 4 }}>
+                {detailSub.attended} of {detailSub.total} lectures
+              </div>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8, marginTop: 12 }}>
+            {[
+              { label: 'Attended', val: detailSub.attended },
+              { label: 'Delivered', val: detailSub.total },
+              { label: 'Min Req', val: '75%' },
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                style={{
+                  background: '#f8fafc',
+                  borderRadius: 14,
+                  padding: '8px 10px',
+                  textAlign: 'center',
+                  border: '1px solid #f1f5f9',
+                }}
+              >
+                <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{stat.label}</div>
+                <div className="tabular font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
+                  {stat.val}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Recent Lecture Log Card */}
+        <div
+          style={{
+            background: '#ffffff',
+            borderRadius: 24,
+            padding: 16,
+            border: '1px solid #f2e2e5',
+            boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
+          }}
+        >
+          <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', letterSpacing: '0.06em', marginBottom: 10 }}>
+            RECENT LECTURE LOG
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {logs.map((log, i) => (
+              <div
+                key={i}
+                style={{
+                  padding: '11px 13px',
+                  borderRadius: 16,
+                  background: '#f8fafc',
+                  border: '1px solid #f1f5f9',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <div className="tabular" style={{ fontSize: 13, fontWeight: 700, color: '#0f172a' }}>
+                    {log.date} • {log.time}
+                  </div>
+                  <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 1 }}>{log.type}</div>
+                </div>
+                <span
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 700,
+                    padding: '4px 11px',
+                    borderRadius: 999,
+                    background: log.status === 'Present' ? '#ecfdf5' : '#fef2f2',
+                    color: log.status === 'Present' ? '#16a34a' : '#dc2626',
+                  }}
+                >
+                  {log.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const filtered = SUBJECTS_ATTENDANCE.filter((s) => (filter === 'All' ? true : s.status === filter));
 
@@ -422,132 +644,6 @@ export function AttendanceScreen({ onBack }) {
           );
         })}
       </div>
-
-      {/* Distinct Big Detail Card Modal on VIEW ATTENDANCE Click */}
-      {detailSub && (
-        <div
-          onClick={() => setDetailSub(null)}
-          className="anim-backdrop"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.45)',
-            backdropFilter: 'blur(8px)',
-            WebkitBackdropFilter: 'blur(8px)',
-            zIndex: 50,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 18,
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="anim-tab"
-            style={{
-              width: '100%',
-              maxWidth: 400,
-              background: '#ffffff',
-              borderRadius: 28,
-              padding: 20,
-              border: '1px solid #dbe7f7',
-              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.3)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
-              <div>
-                <div className="tabular" style={{ fontSize: 11.5, fontWeight: 700, color: '#d9232e' }}>
-                  {detailSub.code}
-                </div>
-                <h3 className="font-display" style={{ fontSize: 19, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
-                  {detailSub.name}
-                </h3>
-                <div className="tabular" style={{ fontSize: 12.5, color: '#64748b', marginTop: 3 }}>
-                  {detailSub.attended} / {detailSub.total} classes attended
-                </div>
-              </div>
-
-              <div
-                style={{
-                  padding: '8px 14px',
-                  borderRadius: 16,
-                  background: '#fef2f2',
-                  color: '#d9232e',
-                  textAlign: 'center',
-                }}
-              >
-                <div className="tabular font-display" style={{ fontSize: 20, fontWeight: 800 }}>
-                  {detailSub.total > 0 ? `${Math.round((detailSub.attended / detailSub.total) * 100)}%` : '—'}
-                </div>
-                <div style={{ fontSize: 9.5, fontWeight: 700 }}>OVERALL</div>
-              </div>
-            </div>
-
-            <div style={{ marginTop: 16, fontSize: 11.5, fontWeight: 700, color: '#64748b', letterSpacing: '0.05em' }}>
-              RECENT LECTURE LOG
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 8 }}>
-              {[
-                { date: '30 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
-                { date: '29 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
-                { date: '27 Dec 2026', time: '11:20 AM', type: 'Lecture', status: 'Absent' },
-                { date: '26 Dec 2026', time: '10:20 AM', type: 'Lecture', status: 'Present' },
-              ].map((log, i) => (
-                <div
-                  key={i}
-                  style={{
-                    padding: '10px 12px',
-                    borderRadius: 14,
-                    background: '#f4f7fb',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <div>
-                    <div className="tabular" style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>
-                      {log.date} • {log.time}
-                    </div>
-                    <div style={{ fontSize: 11, color: '#64748b' }}>{log.type}</div>
-                  </div>
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: '4px 10px',
-                      borderRadius: 999,
-                      background: log.status === 'Present' ? '#ecfdf5' : '#fef2f2',
-                      color: log.status === 'Present' ? '#16a34a' : '#dc2626',
-                    }}
-                  >
-                    {log.status}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setDetailSub(null)}
-              style={{
-                marginTop: 16,
-                width: '100%',
-                height: 44,
-                borderRadius: 999,
-                border: '1px solid #cbd5e1',
-                background: '#f8fafc',
-                color: '#0f172a',
-                fontSize: 13.5,
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              Close
-            </button>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
@@ -1708,23 +1804,297 @@ export function SettingsScreen({ onBack }) {
 }
 
 /* 11. PROFILE / VIRTUAL ID */
-export function ProfileScreen({ onBack }) {
+export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
+  const [showLibraryCard, setShowLibraryCard] = useState(false);
+  const prevTriggerRef = React.useRef(libraryTrigger);
+
+  React.useEffect(() => {
+    if (libraryTrigger > prevTriggerRef.current) {
+      prevTriggerRef.current = libraryTrigger;
+      setShowLibraryCard(true);
+    }
+  }, [libraryTrigger]);
+
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <BackBtn onBack={onBack} />
-      <div style={{ background: 'linear-gradient(135deg, #b91c1c, #d9232e)', borderRadius: 24, padding: 22, color: '#fff', textAlign: 'center', boxShadow: '0 14px 32px rgba(217,35,46,0.26)' }}>
-        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', opacity: 0.85 }}>CHANDIGARH UNIVERSITY</div>
-        <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#fff', color: '#d9232e', margin: '14px auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, fontWeight: 800 }}>
+      <div
+        style={{
+          backgroundImage: 'url(/assets/profile-bg.jpg)',
+          backgroundSize: '106% 106%',
+          backgroundPosition: 'center center',
+          backgroundRepeat: 'no-repeat',
+          borderRadius: 30,
+          padding: '84px 20px 28px',
+          color: '#0f172a',
+          textAlign: 'center',
+          position: 'relative',
+          overflow: 'hidden',
+          border: '1.5px solid rgba(217, 35, 46, 0.14)',
+          boxShadow: '0 14px 34px rgba(15, 23, 42, 0.08)',
+        }}
+      >
+        {/* Rounded-Square Avatar */}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            width: 76,
+            height: 76,
+            borderRadius: 22,
+            background: 'linear-gradient(145deg, #ffe4e6, #fecdd3)',
+            border: '2.5px solid #ffffff',
+            color: '#b91c1c',
+            margin: '0 auto 12px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 26,
+            fontWeight: 800,
+            boxShadow: '0 10px 24px rgba(217, 35, 46, 0.16)',
+          }}
+        >
           AD
         </div>
-        <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>{STUDENT.fullName}</div>
-        <div className="tabular" style={{ fontSize: 13, opacity: 0.85, marginTop: 2 }}>{STUDENT.uid} • {STUDENT.semester}</div>
-        <div style={{ fontSize: 12, opacity: 0.85, marginTop: 4 }}>{STUDENT.program}</div>
-        <div style={{ margin: '18px auto 8px', width: 132, height: 132, borderRadius: 16, background: '#fff', color: '#0f172a', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <QrCode size={98} strokeWidth={1.6} />
+
+        {/* Name & Blush UID | Semester Pill */}
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <div className="font-display" style={{ fontSize: 23, fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+            {STUDENT.fullName}
+          </div>
+          <div
+            className="tabular"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              marginTop: 6,
+              padding: '5px 14px',
+              borderRadius: 999,
+              background: '#fee2e2',
+              color: '#1e293b',
+              fontSize: 12.5,
+              fontWeight: 700,
+            }}
+          >
+            <span>{STUDENT.uid}</span>
+            <span style={{ opacity: 0.35 }}>|</span>
+            <span>{STUDENT.semester}</span>
+          </div>
+          <div style={{ fontSize: 12, fontWeight: 600, color: '#475569', marginTop: 8 }}>
+            {STUDENT.program}
+          </div>
         </div>
-        <div style={{ fontSize: 11, opacity: 0.8 }}>Virtual Student ID • Gate & Library Pass</div>
       </div>
+
+      {/* Rotated 90° Landscape Library Card Modal — Pure Black BG, Centered & Larger */}
+      {showLibraryCard &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            onClick={() => setShowLibraryCard(false)}
+            className="anim-backdrop"
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: '#000000',
+              zIndex: 999,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 16,
+              overflow: 'hidden',
+            }}
+          >
+            <style>{`
+              @keyframes libraryCardPopUp {
+                0% {
+                  opacity: 0;
+                  transform: translateY(100vh) scale(0.82) rotate(90deg);
+                }
+                68% {
+                  opacity: 1;
+                  transform: translateY(-10px) scale(1.02) rotate(90deg);
+                }
+                100% {
+                  opacity: 1;
+                  transform: translateY(0) scale(1) rotate(90deg);
+                }
+              }
+            `}</style>
+
+            {/* Rotated Landscape Card Wrapper — Larger & Dead-Center */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: 'min(82vh, 540px)',
+                height: 'min(88vw, 336px)',
+                background: '#ffffff',
+                borderRadius: 28,
+                overflow: 'hidden',
+                border: '1px solid #f2e2e5',
+                boxShadow: '0 30px 80px rgba(255, 255, 255, 0.12)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                animation: 'libraryCardPopUp 0.54s cubic-bezier(0.22, 1.24, 0.36, 1) both',
+                transformOrigin: 'center center',
+                flexShrink: 0,
+              }}
+            >
+              {/* Top Row: CU Logo Left + Large Prominent Barcode Scanner Top-Right */}
+              <div
+                style={{
+                  padding: '18px 22px 14px',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  justifyContent: 'space-between',
+                  gap: 16,
+                  borderBottom: '1px solid #f8ecef',
+                }}
+              >
+                <div>
+                  <img
+                    src="/assets/cu-logo.png"
+                    alt="Chandigarh University"
+                    style={{ height: 46, width: 'auto', display: 'block' }}
+                  />
+                  <span
+                    style={{
+                      display: 'inline-block',
+                      marginTop: 8,
+                      padding: '4px 12px',
+                      borderRadius: 999,
+                      background: '#fef2f2',
+                      color: '#d9232e',
+                      fontSize: 11,
+                      fontWeight: 800,
+                      letterSpacing: '0.06em',
+                    }}
+                  >
+                    LIBRARY CARD
+                  </span>
+                </div>
+
+                {/* Large Scan-Ready Barcode (Top-Right) */}
+                <div
+                  style={{
+                    background: '#ffffff',
+                    border: '1.5px solid #e2e8f0',
+                    borderRadius: 16,
+                    padding: '10px 14px 7px',
+                    textAlign: 'center',
+                    flexShrink: 0,
+                    boxShadow: '0 4px 12px rgba(15, 23, 42, 0.05)',
+                  }}
+                >
+                  <svg width="232" height="74" viewBox="0 0 232 74" style={{ display: 'block' }}>
+                    {[
+                      2, 6, 12, 16, 22, 28, 33, 39, 45, 51, 57, 63, 69, 75, 81, 87, 93, 99, 105, 111,
+                      117, 123, 129, 135, 141, 147, 153, 159, 165, 171, 177, 183, 189, 195, 201, 207, 213, 220, 226,
+                    ].map((x, idx) => (
+                      <rect
+                        key={x}
+                        x={x}
+                        y={0}
+                        width={idx % 3 === 0 ? 3.5 : idx % 2 === 0 ? 2.4 : 1.5}
+                        height={74}
+                        fill="#0f172a"
+                      />
+                    ))}
+                  </svg>
+                  <div
+                    className="tabular font-display"
+                    style={{ fontSize: 12, fontWeight: 800, color: '#0f172a', marginTop: 4, letterSpacing: '0.14em' }}
+                  >
+                    {STUDENT.uid}
+                  </div>
+                </div>
+              </div>
+
+              {/* Middle Landscape Details Row: Avatar + Student Info */}
+              <div style={{ padding: '12px 22px 14px', display: 'flex', alignItems: 'center', gap: 18 }}>
+                <div
+                  style={{
+                    width: 72,
+                    height: 78,
+                    borderRadius: 18,
+                    border: '2px solid #d9232e',
+                    background: 'linear-gradient(135deg, #fef2f2, #fee2e2)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: 24,
+                    fontWeight: 800,
+                    color: '#d9232e',
+                    flexShrink: 0,
+                  }}
+                >
+                  AD
+                </div>
+
+                <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5, fontSize: 12.5 }}>
+                  <div className="font-display" style={{ fontSize: 18, fontWeight: 800, color: '#0f172a' }}>
+                    {STUDENT.fullName}
+                  </div>
+                  <div style={{ color: '#475569', fontWeight: 600 }}>
+                    <strong style={{ color: '#0f172a' }}>Course:</strong> {STUDENT.program}
+                  </div>
+                  <div style={{ display: 'flex', gap: 16, color: '#475569', fontWeight: 600 }}>
+                    <span><strong style={{ color: '#0f172a' }}>Sem:</strong> 4</span>
+                    <span><strong style={{ color: '#0f172a' }}>Type:</strong> Day-Scholar</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* CU Red & Black Footer Strip */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr', fontSize: 10.5, fontWeight: 700, color: '#ffffff' }}>
+                <div style={{ background: '#dc2626', padding: '9px 14px', textAlign: 'center' }}>
+                  CENTRAL LIBRARY • CHANDIGARH UNIVERSITY
+                </div>
+                <div style={{ background: '#0f172a', padding: '9px 10px', textAlign: 'center' }}>
+                  www.cuchd.in
+                </div>
+              </div>
+            </div>
+
+            <div
+              style={{
+                position: 'fixed',
+                bottom: 24,
+                left: 0,
+                right: 0,
+                display: 'flex',
+                justifyContent: 'center',
+                pointerEvents: 'none',
+                zIndex: 1001,
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => setShowLibraryCard(false)}
+                className="font-display"
+                style={{
+                  pointerEvents: 'auto',
+                  padding: '11px 30px',
+                  borderRadius: 999,
+                  border: 'none',
+                  background: '#ffffff',
+                  color: '#0f172a',
+                  fontSize: 13.5,
+                  fontWeight: 700,
+                  letterSpacing: '-0.01em',
+                  boxShadow: '0 10px 28px rgba(255, 255, 255, 0.18)',
+                  cursor: 'pointer',
+                }}
+              >
+                Close
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
 
       {/* Real CUIMS Section 1: Student Personal Information */}
       <div style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid #f2e2e5' }}>

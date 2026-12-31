@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { HomeTopBar, BottomNav } from './components/Shell';
 import { DynamicIDCardContent } from './components/DynamicIDCard';
+import EntryAnimation from './components/EntryAnimation';
 import SignInScreen from './screens/SignInScreen';
 import HomeScreen from './screens/HomeScreen';
 import MenuScreen from './screens/MenuScreen';
@@ -37,19 +38,26 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
   const [launchingCU, setLaunchingCU] = useState(false);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setStartupSplash(false), 1450);
-    return () => clearTimeout(timer);
-  }, []);
+  const [attendanceMeta, setAttendanceMeta] = useState(null);
+  const [attendanceScrolled, setAttendanceScrolled] = useState(false);
+  const [libraryTrigger, setLibraryTrigger] = useState(0);
+  const scrollRef = useRef(null);
 
   const handleLoginSuccess = () => {
     setLaunchingCU(true);
-    setTimeout(() => {
-      setLaunchingCU(false);
-      navigateTo('home');
-    }, 850);
   };
+
+  const handleEntryDone = useCallback(() => {
+    if (startupSplash) {
+      setStartupSplash(false);
+    } else if (launchingCU) {
+      setLaunchingCU(false);
+      setSubBack(null);
+      setPrevScreen('home');
+      setNavAnim('anim-tab');
+      setScreen('home');
+    }
+  }, [startupSplash, launchingCU]);
 
   const closeMenuWithAnim = (afterClose) => {
     if (!menuOpen) {
@@ -85,6 +93,27 @@ export default function App() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'light');
   }, []);
+
+  useEffect(() => {
+    setAttendanceScrolled(false);
+    if (screen !== 'attendance') return;
+    const onScroll = () => {
+      const el = scrollRef.current;
+      const y = Math.max(
+        window.scrollY || 0,
+        document.documentElement.scrollTop || 0,
+        el?.scrollTop || 0
+      );
+      setAttendanceScrolled(y > 160);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    scrollRef.current?.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      scrollRef.current?.removeEventListener('scroll', onScroll);
+    };
+  }, [screen]);
 
   const rootTabs = ['home', 'leave', 'messages'];
 
@@ -176,104 +205,10 @@ export default function App() {
 
   if (startupSplash || launchingCU) {
     return (
-      <div
-        className="app-shell"
-        style={{
-          background: 'linear-gradient(180deg, #ffffff 0%, #f8fafc 100%)',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: 24,
-          textAlign: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        {/* Faint oversized CUIMS watermark behind wordmark */}
-        <div
-          aria-hidden="true"
-          className="font-display"
-          style={{
-            position: 'absolute',
-            fontSize: 132,
-            fontWeight: 900,
-            fontStyle: 'italic',
-            letterSpacing: '-0.05em',
-            color: 'rgba(15, 23, 42, 0.04)',
-            userSelect: 'none',
-            pointerEvents: 'none',
-            whiteSpace: 'nowrap',
-            animation: 'cuimsWatermarkDrift 0.9s cubic-bezier(0.22, 1, 0.36, 1) both',
-          }}
-        >
-          CUIMS
-        </div>
-
-        {/* Crisp CUIMS Wordmark */}
-        <div
-          className="font-display"
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            fontSize: 48,
-            fontWeight: 900,
-            fontStyle: 'italic',
-            letterSpacing: '-0.04em',
-            lineHeight: 1,
-            textShadow: '0 10px 26px rgba(220, 38, 38, 0.14)',
-            animation: 'cuimsWordmarkIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both',
-          }}
-        >
-          <span style={{ color: '#dc2626' }}>CU</span>
-          <span style={{ color: '#111827' }}>IMS</span>
-        </div>
-
-        {/* Crimson Divider Dash */}
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            width: 24,
-            height: 3,
-            borderRadius: 999,
-            background: '#dc2626',
-            marginTop: 14,
-            animation: 'cuimsDashExpand 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both',
-          }}
-        />
-
-        {/* Chandigarh University */}
-        <div
-          className="font-display"
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            marginTop: 14,
-            fontSize: 11.5,
-            fontWeight: 700,
-            letterSpacing: '0.24em',
-            color: '#1e293b',
-            animation: 'cuimsSubIn 0.5s ease 0.3s both',
-          }}
-        >
-          CHANDIGARH UNIVERSITY
-        </div>
-
-        {/* Unified Information Management System */}
-        <div
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            marginTop: 8,
-            fontSize: 9.5,
-            fontWeight: 500,
-            letterSpacing: '0.02em',
-            color: '#64748b',
-            animation: 'cuimsSubIn 0.5s ease 0.42s both',
-          }}
-        >
-          Unified Information Management System
-        </div>
-      </div>
+      <EntryAnimation
+        duration={startupSplash ? 1900 : 1400}
+        onDone={handleEntryDone}
+      />
     );
   }
 
@@ -422,6 +357,8 @@ export default function App() {
             onBack={handleBack}
             onIslandPointerDown={startIslandPull}
             hideIsland={isDragging || isClosing}
+            attendanceBar={screen === 'attendance' && attendanceScrolled && !menuOpen ? attendanceMeta : null}
+            libraryAction={screen === 'profile' && !menuOpen ? () => setLibraryTrigger((c) => c + 1) : null}
           />
         </div>
       </div>
@@ -616,13 +553,18 @@ export default function App() {
         </div>
       )}
 
-      <main className="app-scroll">
+      <main className="app-scroll" ref={scrollRef}>
         <div key={screen} className={navAnim}>
           {screen === 'home' && <HomeScreen onNavigate={navigateTo} />}
           {screen === 'examination' && (
             <ExaminationScreen onRegisterSubBack={setSubBack} />
           )}
-          {screen === 'attendance' && <AttendanceScreen />}
+          {screen === 'attendance' && (
+            <AttendanceScreen
+              onRegisterSubBack={setSubBack}
+              onRegisterAttendanceMeta={setAttendanceMeta}
+            />
+          )}
           {screen === 'timetable' && <TimetableScreen />}
           {screen === 'leave' && <LeaveScreen onRegisterSubBack={setSubBack} />}
           {screen === 'messages' && <MessagesScreen key="msg" initialTab="messages" />}
@@ -633,7 +575,7 @@ export default function App() {
           {(screen === 'srms' || screen === 'queries') && <QueriesScreen />}
           {screen === 'feedback' && <FeedbackScreen />}
           {screen === 'settings' && <SettingsScreen />}
-          {screen === 'profile' && <ProfileScreen />}
+          {screen === 'profile' && <ProfileScreen libraryTrigger={libraryTrigger} />}
           {screen === 'courses' && <CoursesScreen />}
           {screen === 'resources' && <ResourceLibraryScreen />}
           {screen === 'transport' && <TransportScreen />}
