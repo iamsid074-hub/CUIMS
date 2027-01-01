@@ -35,19 +35,25 @@ function getAttendanceColor(pct) {
 
 export default function HomeScreen({ onNavigate }) {
   const { student: STUDENT, attendance: SUBJECTS_ATTENDANCE, timetable, isLive } = useStudentData();
+  const now = new Date();
+  const hour = now.getHours();
+  const nowMin = hour * 60 + now.getMinutes();
+  const greeting = hour < 12 ? 'Good Morning' : hour < 17 ? 'Good Afternoon' : 'Good Evening';
   const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const todayName = days[new Date().getDay()];
-  const todayLiveClasses = isLive
+  const todayName = days[now.getDay()];
+  const activeClasses = isLive
     ? timetable.filter((c) => c.day === todayName)
     : TODAY_CLASSES;
-  const activeClasses = todayLiveClasses.length > 0 ? todayLiveClasses : isLive ? timetable.slice(0, 5) : TODAY_CLASSES;
-  const currentClass = activeClasses[0] || {
-    code: 'CUIMS',
-    name: 'No Classes Scheduled Today',
-    room: 'Campus',
-    faculty: STUDENT.name,
-    time: '09:30 AM - 04:25 PM',
-  };
+  const currentClass =
+    activeClasses.find((c) => c.startMin && c.endMin && nowMin >= c.startMin && nowMin < c.endMin) ||
+    activeClasses.find((c) => c.startMin && nowMin < c.startMin) ||
+    activeClasses[0] || {
+      code: 'CUIMS',
+      name: 'No Classes Scheduled Today',
+      room: 'Campus',
+      faculty: STUDENT.name,
+      time: '09:30 AM - 04:25 PM',
+    };
   const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + (b.attended || 0), 0);
   const totalDelivered = SUBJECTS_ATTENDANCE.reduce((a, b) => a + (b.total || 0), 0);
   const overallPct = totalDelivered > 0 ? Math.round((totalAttended / totalDelivered) * 100) : 0;
@@ -56,7 +62,7 @@ export default function HomeScreen({ onNavigate }) {
     <div style={{ padding: '8px 18px 34px', display: 'flex', flexDirection: 'column', gap: 24 }}>
       {/* Clean Greeting */}
       <h2 className="font-display" style={{ fontSize: 22, fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
-        Good Morning, <span style={{ color: 'var(--accent-text)' }}>{STUDENT.name}</span>
+        {greeting}, <span style={{ color: 'var(--accent-text)' }}>{STUDENT.name}</span>
       </h2>
 
       {/* LIVE TIMETABLE HERO CARD */}

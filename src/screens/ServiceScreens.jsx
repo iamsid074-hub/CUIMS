@@ -686,11 +686,66 @@ const TIMELINE_MARKS = [
 
 export function TimetableScreen({ onBack }) {
   const { timetable: liveTimetable, isLive } = useStudentData();
-  const [selectedDay, setSelectedDay] = useState('30');
-  const nowMin = 642; // 10:42 AM
-  const isWeekend = selectedDay === '2' || selectedDay === '3';
+
+  const buildWeekDays = () => {
+    const now = new Date();
+    const jsDay = now.getDay();
+    const mondayOffset = jsDay === 0 ? -6 : 1 - jsDay;
+    const monday = new Date(now);
+    monday.setDate(now.getDate() + mondayOffset);
+    const shortNames = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
+    const keyNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const fullNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    return shortNames.map((short, idx) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + idx);
+      return {
+        short,
+        key: keyNames[idx],
+        full: fullNames[idx],
+        date: String(d.getDate()),
+      };
+    });
+  };
+
+  const weekDays = buildWeekDays();
+  const todayKey = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date().getDay()];
+  const [selectedDayKey, setSelectedDayKey] = useState(todayKey);
+  const [nowMin, setNowMin] = useState(() => {
+    const n = new Date();
+    return n.getHours() * 60 + n.getMinutes();
+  });
+
+  React.useEffect(() => {
+    const id = setInterval(() => {
+      const n = new Date();
+      setNowMin(n.getHours() * 60 + n.getMinutes());
+    }, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  const selectedDayObj = weekDays.find((d) => d.key === selectedDayKey) || weekDays[0];
+  const isTodaySelected = selectedDayKey === todayKey;
+
+  const activeSlots = isLive
+    ? liveTimetable
+        .filter((c) => c.day === selectedDayKey)
+        .map((c, idx) => ({
+          id: (c.code || 'CLS') + '-' + (c.startMin || 0) + '-' + idx,
+          subject: c.name || c.code,
+          type: c.type || 'Lecture',
+          start: c.startMin || 570,
+          end: c.endMin || 620,
+          room: c.room || 'Campus',
+          faculty: c.faculty || 'CU Faculty',
+        }))
+    : selectedDayKey === 'Sat' || selectedDayKey === 'Sun'
+      ? []
+      : TIMETABLE_SLOTS;
+
   const totalHeight = (END_MIN - START_MIN) * PX_PER_MIN;
   const nowTop = Math.max(0, Math.min(totalHeight, (nowMin - START_MIN) * PX_PER_MIN));
+  const showNowLine = isTodaySelected && nowMin >= START_MIN && nowMin <= END_MIN;
 
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -702,13 +757,13 @@ export function TimetableScreen({ onBack }) {
           borderRadius: 24,
           padding: 18,
           color: '#fff',
-          boxShadow: '0 14px 30px rgba(217, 35, 46, 0.24)',
+          boxShadow: 'var(--hero-shadow)',
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <div>
             <div style={{ fontSize: 11, fontWeight: 600, opacity: 0.8 }}>9:30 AM – 4:25 PM</div>
-            <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>Wednesday</div>
+            <div className="font-display" style={{ fontSize: 20, fontWeight: 800 }}>{selectedDayObj.full}</div>
           </div>
           <span
             className="tabular"
@@ -720,17 +775,17 @@ export function TimetableScreen({ onBack }) {
               fontWeight: 700,
             }}
           >
-            {isWeekend ? '0 Classes' : `${TIMETABLE_SLOTS.length} Classes`}
+            {activeSlots.length} {activeSlots.length === 1 ? 'Class' : 'Classes'}
           </span>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
-          {DAYS.map((d) => {
-            const active = selectedDay === d.date;
+          {weekDays.map((d) => {
+            const active = selectedDayKey === d.key;
             return (
               <button
-                key={d.date}
-                onClick={() => setSelectedDay(d.date)}
+                key={d.key}
+                onClick={() => setSelectedDayKey(d.key)}
                 style={{
                   padding: '8px 0',
                   borderRadius: 14,
@@ -744,7 +799,7 @@ export function TimetableScreen({ onBack }) {
                   gap: 3,
                 }}
               >
-                <span style={{ fontSize: 10, fontWeight: 600 }}>{d.day}</span>
+                <span style={{ fontSize: 10, fontWeight: 600 }}>{d.short}</span>
                 <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800 }}>{d.date}</span>
               </button>
             );
@@ -752,14 +807,15 @@ export function TimetableScreen({ onBack }) {
         </div>
       </div>
 
-      {isWeekend ? (
+      {activeSlots.length === 0 ? (
         <div style={{ background: '#fff', borderRadius: 22, padding: 32, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
           <div className="font-display" style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>No Classes Scheduled</div>
-          <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>Weekend break.</p>
+          <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 4 }}>
+            {isLive ? 'No lectures scheduled for ' + selectedDayObj.full + '.' : 'Weekend break.'}
+          </p>
         </div>
       ) : (
         <>
-          {/* Centered TIMELINE Heading */}
           <div
             style={{
               display: 'flex',
@@ -784,9 +840,7 @@ export function TimetableScreen({ onBack }) {
             <div style={{ flex: 1, height: 1, background: '#e2e8f0' }} />
           </div>
 
-          {/* Smart Proportional Timeline (9:30 AM - 4:25 PM) */}
           <div style={{ position: 'relative', height: totalHeight + 16, marginTop: 4 }}>
-            {/* Continuous Vertical Spine */}
             <div
               style={{
                 position: 'absolute',
@@ -799,7 +853,6 @@ export function TimetableScreen({ onBack }) {
               }}
             />
 
-            {/* Exact Time Marks & Guidelines */}
             {TIMELINE_MARKS.map((h) => {
               const top = (h.min - START_MIN) * PX_PER_MIN;
               return (
@@ -833,7 +886,7 @@ export function TimetableScreen({ onBack }) {
                       width: 7,
                       height: 7,
                       borderRadius: '50%',
-                      background: '#fca5a5',
+                      background: 'var(--accent-border)',
                       marginLeft: 5.5,
                     }}
                   />
@@ -849,13 +902,12 @@ export function TimetableScreen({ onBack }) {
               );
             })}
 
-            {/* Smartly Placed Class Cards (Aligned Exactly to Start Time) */}
-            {TIMETABLE_SLOTS.map((cls) => {
+            {activeSlots.map((cls) => {
               const top = (cls.start - START_MIN) * PX_PER_MIN;
               const height = Math.max(64, (cls.end - cls.start) * PX_PER_MIN - 10);
-              const isLive = nowMin >= cls.start && nowMin < cls.end;
-              const isDone = nowMin >= cls.end;
-              const minsLeft = isLive ? cls.end - nowMin : cls.end - cls.start;
+              const isLiveClass = isTodaySelected && nowMin >= cls.start && nowMin < cls.end;
+              const isDone = isTodaySelected && nowMin >= cls.end;
+              const minsLeft = isLiveClass ? cls.end - nowMin : cls.end - cls.start;
               const isWarm = cls.type === 'Practical';
 
               return (
@@ -869,16 +921,16 @@ export function TimetableScreen({ onBack }) {
                     height,
                     background: isWarm
                       ? 'linear-gradient(135deg, #fffbeb 0%, #ffedd5 100%)'
-                      : 'linear-gradient(135deg, #f8fafc 0%, #f5e6e9 100%)',
+                      : 'linear-gradient(135deg, #f8fafc 0%, var(--accent-soft) 100%)',
                     borderRadius: 18,
                     padding: '10px 13px',
-                    border: isLive
+                    border: isLiveClass
                       ? '1.5px solid var(--accent-text)'
                       : isWarm
                       ? '1px solid #fed7aa'
                       : '1px solid #cbd5e1',
-                    boxShadow: isLive
-                      ? '0 8px 20px rgba(217, 35, 46, 0.14)'
+                    boxShadow: isLiveClass
+                      ? 'var(--hero-shadow)'
                       : '0 3px 10px rgba(15, 23, 42, 0.04)',
                     opacity: isDone ? 0.58 : 1,
                     display: 'flex',
@@ -899,102 +951,79 @@ export function TimetableScreen({ onBack }) {
                     >
                       {cls.subject}
                     </div>
-
                     <div style={{ textAlign: 'right', flexShrink: 0, lineHeight: 1 }}>
                       <div
                         className="tabular font-display"
                         style={{
                           fontSize: 14,
-                          fontWeight: 900,
-                          color: isDone
-                            ? '#94a3b8'
-                            : isLive
-                            ? 'var(--accent-text)'
-                            : isWarm
-                            ? '#c2410c'
-                            : '#334155',
+                          fontWeight: 800,
+                          color: isLiveClass ? 'var(--accent-text)' : isWarm ? '#c2410c' : '#0f172a',
                         }}
                       >
-                        {isDone ? 'DONE' : `${minsLeft}m`}
+                        {minsLeft}m
                       </div>
-                      {!isDone && (
-                        <div style={{ fontSize: 7, fontWeight: 700, letterSpacing: '0.05em', color: '#64748b', marginTop: 2 }}>
-                          REMAINING
-                        </div>
-                      )}
+                      <div style={{ fontSize: 8.5, fontWeight: 700, color: '#64748b', marginTop: 2 }}>
+                        {isLiveClass ? 'REMAINING' : 'DURATION'}
+                      </div>
                     </div>
                   </div>
 
-                  {/* Extreme Small Highlighted Location & Teacher at Bottom-Left */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <span
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
-                        gap: 2,
-                        padding: '1.5px 5px',
-                        borderRadius: 999,
-                        background: isWarm ? '#fff7ed' : 'var(--accent-soft)',
-                        color: isWarm ? '#ea580c' : 'var(--accent-text)',
-                        fontSize: 8,
+                        gap: 3,
+                        fontSize: 10.5,
                         fontWeight: 700,
+                        color: isLiveClass ? 'var(--accent-text)' : isWarm ? '#c2410c' : '#475569',
                       }}
                     >
-                      <MapPin size={8} /> {cls.room}
+                      <MapPin size={10.5} /> {cls.room}
                     </span>
-                    <span
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 2,
-                        padding: '1.5px 5px',
-                        borderRadius: 999,
-                        background: 'rgba(255, 255, 255, 0.75)',
-                        color: '#475569',
-                        fontSize: 8,
-                        fontWeight: 600,
-                      }}
-                    >
-                      <User size={8} /> {cls.faculty}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 10.5, color: '#64748b' }}>
+                      <User size={10.5} /> {cls.faculty}
                     </span>
                   </div>
                 </div>
               );
             })}
 
-            {/* Live Moving Dot + Cross-Timeline Line */}
-            <div
-              style={{
-                position: 'absolute',
-                top: nowTop,
-                left: 41,
-                right: 0,
-                transform: 'translateY(-50%)',
-                display: 'flex',
-                alignItems: 'center',
-                zIndex: 10,
-                pointerEvents: 'none',
-              }}
-            >
+            {showNowLine && (
               <div
                 style={{
-                  width: 12,
-                  height: 12,
-                  borderRadius: '50%',
-                  background: 'var(--accent-text)',
-                  border: '2.5px solid #ffffff',
-                  boxShadow: '0 0 0 3px rgba(239, 68, 68, 0.28)',
-                  flexShrink: 0,
+                  position: 'absolute',
+                  top: nowTop,
+                  left: 41,
+                  right: 0,
+                  transform: 'translateY(-50%)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  zIndex: 5,
+                  pointerEvents: 'none',
                 }}
-              />
-              <div
-                style={{
-                  flex: 1,
-                  height: 2,
-                  background: 'linear-gradient(90deg, #ef4444 0%, rgba(239, 68, 68, 0.35) 100%)',
-                }}
-              />
-            </div>
+              >
+                <div
+                  style={{
+                    width: 12,
+                    height: 12,
+                    borderRadius: '50%',
+                    background: 'var(--accent-text)',
+                    border: '2.5px solid #ffffff',
+                    boxShadow: '0 0 0 3px rgba(37, 99, 235, 0.22)',
+                    flexShrink: 0,
+                  }}
+                />
+                <div
+                  style={{
+                    flex: 1,
+                    height: 2,
+                    background: 'var(--accent-text)',
+                    opacity: 0.55,
+                  }}
+                />
+              </div>
+            )}
           </div>
         </>
       )}
