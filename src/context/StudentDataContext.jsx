@@ -40,34 +40,53 @@ export function StudentDataProvider({ children }) {
   const loadLiveStudentData = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/student/data', { credentials: 'include' });
-      if (!res.ok) {
+      // Phase 1: Fast Core (Home, Attendance, Timetable) so Home opens in ~1.5s
+      const coreRes = await fetch('/api/student/data?scope=core', { credentials: 'include' });
+      if (!coreRes.ok) {
         setLoading(false);
         return false;
       }
-      const data = await res.json();
-      if (data?.ok) {
-        if (data.student) {
-          setStudent({
+      const core = await coreRes.json();
+      if (core?.ok) {
+        if (core.student) {
+          setStudent((prev) => ({
             ...MOCK_STUDENT,
-            ...data.student,
-            mentor: data.student.mentor || {
+            ...core.student,
+            mentor: core.student.mentor || {
               name: 'Mentor Assigned on CUIMS',
               empId: 'CU',
               email: 'studentcare@cumail.in',
             },
-          });
+          }));
         }
-        setAttendance(Array.isArray(data.attendance) ? data.attendance : []);
-        setTimetable(Array.isArray(data.timetable) ? data.timetable : []);
-        setCourses(Array.isArray(data.courses) ? data.courses : []);
-        setDatesheet(Array.isArray(data.datesheet) ? data.datesheet : []);
-        setPracticalDatesheet(Array.isArray(data.practicalDatesheet) ? data.practicalDatesheet : []);
-        setResults(data.results || { cgpa: null, subjects: [] });
-        setAnnouncements(Array.isArray(data.announcements) ? data.announcements : []);
-        setMessages(Array.isArray(data.messages) ? data.messages : []);
+        setAttendance(Array.isArray(core.attendance) ? core.attendance : []);
+        setTimetable(Array.isArray(core.timetable) ? core.timetable : []);
         setIsLive(true);
         setLoading(false);
+
+        // Phase 2: Hydrate Profile, Courses, Exam, Messages & Accounts silently in background
+        fetch('/api/student/data?scope=all', { credentials: 'include' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data?.ok) return;
+            if (data.student) {
+              setStudent((prev) => ({
+                ...prev,
+                ...data.student,
+                mentor: data.student.mentor || prev.mentor,
+              }));
+            }
+            if (Array.isArray(data.attendance)) setAttendance(data.attendance);
+            if (Array.isArray(data.timetable)) setTimetable(data.timetable);
+            setCourses(Array.isArray(data.courses) ? data.courses : []);
+            setDatesheet(Array.isArray(data.datesheet) ? data.datesheet : []);
+            setPracticalDatesheet(Array.isArray(data.practicalDatesheet) ? data.practicalDatesheet : []);
+            setResults(data.results || { cgpa: null, subjects: [] });
+            setAnnouncements(Array.isArray(data.announcements) ? data.announcements : []);
+            setMessages(Array.isArray(data.messages) ? data.messages : []);
+          })
+          .catch(() => {});
+
         return true;
       }
     } catch {

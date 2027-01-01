@@ -446,7 +446,59 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'NOT_AUTHENTICATED' });
     }
 
+    const scope = String(req.query?.scope || 'all');
     const attUrl = `${CUIMS_BASE}/frmStudentCourseWiseAttendanceSummary.aspx?type=etgkYfqBdH1fSfc255iYGw==`;
+
+    if (scope === 'core') {
+      const [homePage, attPage, ttPage] = await Promise.all([
+        fetchWithJar(`${CUIMS_BASE}/StudentHome.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(attUrl, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmMyTimeTable.aspx`, { method: 'GET' }, session.cookies),
+      ]);
+
+      const homeHtml = await homePage.res.text();
+      if (isLoginRedirect(homePage.finalUrl, homeHtml)) {
+        return res.status(401).json({ error: 'SESSION_EXPIRED' });
+      }
+
+      const [attHtml, ttHtml] = await Promise.all([attPage.res.text(), ttPage.res.text()]);
+      const { encUid, session: sessCode } = extractAttendanceParams(attHtml);
+      let attendance = [];
+      let studentId = null;
+
+      const [reportData, homeSubjHtml] = await Promise.all([
+        encUid
+          ? callWebMethod(
+              `${CUIMS_BASE}/frmStudentCourseWiseAttendanceSummary.aspx/GetReport`,
+              { UID: encUid, Session: sessCode },
+              attPage.cookies,
+              attPage.finalUrl
+            )
+          : Promise.resolve(null),
+        callWebMethod(`${CUIMS_BASE}/StudentHome.aspx/DisplaySubjectDetails`, {}, homePage.cookies, homePage.finalUrl),
+      ]);
+
+      if (reportData) {
+        attendance = mapAttendanceRows(reportData);
+        studentId = attendance.find((a) => a.studentId)?.studentId || null;
+      }
+      if (attendance.length === 0 && typeof homeSubjHtml === 'string') {
+        attendance = parseAttendanceHtmlFallback(homeSubjHtml);
+      }
+
+      const student = parseProfile('', session.uid, homeHtml, typeof homeSubjHtml === 'string' ? homeSubjHtml : '');
+      const timetable = parseTimetable(ttHtml);
+
+      return res.status(200).json({
+        ok: true,
+        live: true,
+        scope: 'core',
+        student,
+        studentId,
+        attendance,
+        timetable,
+      });
+    }
 
     const [homePage, profPage, attPage, ttPage, coursePage, dsPage, resPage, pracPage, accPage] =
       await Promise.all([
