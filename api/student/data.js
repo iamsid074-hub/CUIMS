@@ -181,10 +181,19 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
   }
 
   const contacts = [];
-  $('table').each((_, tbl) => {
-    const headerText = $(tbl).find('th').text().toLowerCase();
-    if (headerText.includes('contact type') || headerText.includes('emailid')) {
-      $(tbl).find('tr').each((__, tr) => {
+  const qualifications = [];
+  const facilities = [];
+  const suspensions = [];
+
+  $('h4').each((_, h4) => {
+    const heading = $(h4).text().trim().toLowerCase();
+    const container = $(h4).parent();
+    const tbl = container.find('table').first().length
+      ? container.find('table').first()
+      : $(h4).nextAll('table').first();
+
+    if (heading.includes('contact')) {
+      tbl.find('tr').each((__, tr) => {
         const tds = $(tr).find('td');
         if (tds.length >= 5) {
           const role = $(tds[0]).text().trim();
@@ -193,6 +202,37 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
           if (role && !/contact type/i.test(role)) {
             contacts.push({ role, phone, email });
           }
+        }
+      });
+    } else if (heading.includes('qualification')) {
+      tbl.find('tr').each((__, tr) => {
+        const tds = $(tr).find('td');
+        if (tds.length >= 2) {
+          const level = $(tds[0]).text().trim();
+          const board = $(tds[1]).text().trim();
+          const score = tds[2] ? $(tds[2]).text().trim() : '';
+          if (level && !/qualification|exam/i.test(level)) {
+            qualifications.push({ level, board, score });
+          }
+        }
+      });
+    } else if (heading.includes('facilit')) {
+      tbl.find('tr').each((__, tr) => {
+        const tds = $(tr).find('td');
+        if (tds.length >= 1) {
+          const name = $(tds[0]).text().trim();
+          const status = tds[1] ? $(tds[1]).text().trim() : 'Active';
+          if (name && !/facility|sr\.?\s*no/i.test(name)) {
+            facilities.push({ name, status });
+          }
+        }
+      });
+    } else if (heading.includes('suspension')) {
+      tbl.find('tr').each((__, tr) => {
+        const tds = $(tr).find('td');
+        if (tds.length >= 1) {
+          const text = $(tr).text().replace(/\s+/g, ' ').trim();
+          if (text) suspensions.push(text);
         }
       });
     }
@@ -232,6 +272,9 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
     status: fields['student status'] || byId('lblStatus') || 'Active',
     address: fields['address'] || byId('lblAddress') || 'CU Campus, Gharuan, Mohali, Punjab',
     contacts,
+    qualifications,
+    facilities,
+    suspensions,
   };
 }
 
@@ -405,7 +448,7 @@ export default async function handler(req, res) {
 
     const attUrl = `${CUIMS_BASE}/frmStudentCourseWiseAttendanceSummary.aspx?type=etgkYfqBdH1fSfc255iYGw==`;
 
-    const [homePage, profPage, attPage, ttPage, coursePage, dsPage, resPage, pracPage] =
+    const [homePage, profPage, attPage, ttPage, coursePage, dsPage, resPage, pracPage, accPage] =
       await Promise.all([
         fetchWithJar(`${CUIMS_BASE}/StudentHome.aspx`, { method: 'GET' }, session.cookies),
         fetchWithJar(`${CUIMS_BASE}/frmStudentProfile.aspx`, { method: 'GET' }, session.cookies),
@@ -415,6 +458,7 @@ export default async function handler(req, res) {
         fetchWithJar(`${CUIMS_BASE}/frmStudentDatesheet.aspx`, { method: 'GET' }, session.cookies),
         fetchWithJar(`${CUIMS_BASE}/result.aspx`, { method: 'GET' }, session.cookies),
         fetchWithJar(`${CUIMS_BASE}/frmStudentPracticleDateSheet.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmAccountStudentDetails.aspx`, { method: 'GET' }, session.cookies),
       ]);
 
     const profHtml = await profPage.res.text();
@@ -422,7 +466,7 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'SESSION_EXPIRED' });
     }
 
-    const [homeHtml, attHtml, ttHtml, courseHtml, dsHtml, resHtml, pracHtml] = await Promise.all([
+    const [homeHtml, attHtml, ttHtml, courseHtml, dsHtml, resHtml, pracHtml, accHtml] = await Promise.all([
       homePage.res.text(),
       attPage.res.text(),
       ttPage.res.text(),
@@ -430,6 +474,7 @@ export default async function handler(req, res) {
       dsPage.res.text(),
       resPage.res.text(),
       pracPage.res.text(),
+      accPage.res.text(),
     ]);
 
     const { encUid, session: sessCode } = extractAttendanceParams(attHtml);
@@ -495,6 +540,13 @@ export default async function handler(req, res) {
     const announcements = parseAnnouncementsHtml(annRaw);
     const messages = parseAnnouncementsHtml(msgRaw);
 
+    const $acc = cheerio.load(accHtml);
+    const pendingText = $acc('[id*="Pending" i], [id*="Balance" i], [id*="Due" i]').first().text().trim();
+    const accounts = {
+      pendingDues: pendingText || '₹0',
+      feeStatus: /pending|due/i.test(pendingText) && !/0/.test(pendingText) ? 'Pending' : 'Paid / Verified',
+    };
+
     return res.status(200).json({
       ok: true,
       live: true,
@@ -507,6 +559,7 @@ export default async function handler(req, res) {
       results,
       announcements,
       messages,
+      accounts,
       meta: {
         hasEncUid: Boolean(encUid),
         attRows: attendance.length,

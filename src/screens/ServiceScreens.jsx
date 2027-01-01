@@ -2332,10 +2332,14 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
       {/* Section 2: Qualification */}
       {profileTab === 'qualification' && (
         <div className="anim-tab" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {isLive ? (<div style={{ background: '#fff', borderRadius: 20, padding: 22, textAlign: 'center', border: '1px solid var(--border-subtle)', fontSize: 12.5, color: '#64748b' }}>No Qualification Records Found on CUIMS</div>) : [
+          {(isLive && (!STUDENT.qualifications || STUDENT.qualifications.length === 0)) ? (
+            <div style={{ background: '#fff', borderRadius: 20, padding: 22, textAlign: 'center', border: '1px solid var(--border-subtle)', fontSize: 12.5, color: '#64748b' }}>
+              No Qualification Records Found on CUIMS
+            </div>
+          ) : (isLive ? STUDENT.qualifications : [
             { level: 'Class XII (Senior Secondary)', board: 'CBSE Board • 2025', score: '88.4%' },
             { level: 'Class X (Secondary)', board: 'CBSE Board • 2023', score: '91.2%' },
-          ].map((q) => (
+          ]).map((q) => (
             <div key={q.level} style={{ background: '#fff', borderRadius: 20, padding: 16, border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
               <div>
                 <div className="font-display" style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>{q.level}</div>
@@ -2378,14 +2382,18 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
             Facilities Availed
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
-            {isLive ? (<div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '10px 0', fontSize: 12.5, color: '#64748b' }}>No Facilities Record Found on CUIMS</div>) : [
+            {(isLive && (!STUDENT.facilities || STUDENT.facilities.length === 0)) ? (
+              <div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '10px 0', fontSize: 12.5, color: '#64748b' }}>
+                No Facilities Record Found on CUIMS
+              </div>
+            ) : (isLive ? STUDENT.facilities : [
               { name: 'Central Library', status: 'Active' },
               { name: 'CU Wi-Fi Access', status: 'Active' },
               { name: 'CU LMS SSO', status: 'Active' },
               { name: 'E-Buggie Shuttle', status: 'Consented' },
               { name: 'Hostel', status: 'Day Scholar' },
               { name: 'Bus Transport', status: 'Not Opted' },
-            ].map((f) => (
+            ]).map((f) => (
               <div key={f.name} style={{ padding: '10px 12px', borderRadius: 14, background: '#f8fafc' }}>
                 <div style={{ fontSize: 12.5, fontWeight: 700, color: '#0f172a' }}>{f.name}</div>
                 <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)', marginTop: 2 }}>{f.status}</div>
