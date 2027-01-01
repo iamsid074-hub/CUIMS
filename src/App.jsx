@@ -102,13 +102,18 @@ export default function App() {
     }
     return 'crimson';
   });
-  const { loadLiveStudentData, resetToDemo } = useStudentData();
+  const { loadLiveStudentData, resetToDemo, loading: liveDataLoading } = useStudentData();
   const scrollRef = useRef(null);
 
   const handleLoginSuccess = async ({ live } = {}) => {
     setLaunchingCU(true);
     if (live) {
       await loadLiveStudentData();
+      setLaunchingCU(false);
+      setSubBack(null);
+      setPrevScreen('home');
+      setNavAnim('anim-tab');
+      setScreen('home');
     }
   };
 
@@ -120,14 +125,14 @@ export default function App() {
   const handleEntryDone = useCallback(() => {
     if (startupSplash) {
       setStartupSplash(false);
-    } else if (launchingCU) {
+    } else if (launchingCU && !liveDataLoading) {
       setLaunchingCU(false);
       setSubBack(null);
       setPrevScreen('home');
       setNavAnim('anim-tab');
       setScreen('home');
     }
-  }, [startupSplash, launchingCU]);
+  }, [startupSplash, launchingCU, liveDataLoading]);
 
   const closeMenuWithAnim = (afterClose) => {
     if (!menuOpen) {
@@ -294,10 +299,11 @@ export default function App() {
     };
   }, [isClosingDrag]);
 
-  if (startupSplash || launchingCU) {
+  if (startupSplash || launchingCU || liveDataLoading) {
     return (
       <EntryAnimation
         duration={startupSplash ? 1900 : 1400}
+        loop={Boolean(liveDataLoading)}
         onDone={handleEntryDone}
       />
     );
