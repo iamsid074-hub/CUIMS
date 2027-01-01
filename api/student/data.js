@@ -16,39 +16,41 @@ function isLoginRedirect(finalUrl, html) {
 }
 
 async function callWebMethod(url, bodyObj, cookies, referer) {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json; charset=UTF-8',
-      'X-Requested-With': 'XMLHttpRequest',
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-      Cookie: formatCookieHeader(cookies),
-      Referer: referer || url,
-    },
-    body: JSON.stringify(bodyObj || {}),
-  });
-  if (!res.ok) return null;
-  const json = await res.json().catch(() => null);
-  if (!json || json.d === undefined) return null;
-  if (typeof json.d === 'string') {
-    try {
-      return JSON.parse(json.d);
-    } catch {
-      return json.d;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Requested-With': 'XMLHttpRequest',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        Cookie: formatCookieHeader(cookies),
+        Referer: referer || url,
+      },
+      body: JSON.stringify(bodyObj || {}),
+    });
+    if (!res.ok) return null;
+    const json = await res.json().catch(() => null);
+    if (!json || json.d === undefined) return null;
+    if (typeof json.d === 'string') {
+      try {
+        return JSON.parse(json.d);
+      } catch {
+        return json.d;
+      }
     }
+    return json.d;
+  } catch {
+    return null;
   }
-  return json.d;
 }
 
 function extractAttendanceParams(attHtml) {
   const $ = cheerio.load(attHtml);
-  // 1. Selected session from dropdown
   const session =
     $('select[id*="Session" i] option[selected], select option[selected]').first().attr('value') ||
     $('select[id*="Session" i] option').first().attr('value') ||
     '26272';
 
-  // 2. Encrypted UID inside <script> (e.g. UID: '...' or GetReport(..., '...'))
   let encUid = '';
   const patterns = [
     /UID\s*[:=]\s*['"]([^'"]{10,})['"]/i,
@@ -134,7 +136,6 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
   const $ = cheerio.load(profHtml);
   const fields = {};
 
-  // 1. Scan all table rows (td/th pairs)
   $('table tr').each((_, el) => {
     const cells = $(el).find('td, th');
     if (cells.length >= 2) {
@@ -146,7 +147,6 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
     }
   });
 
-  // 2. Scan Bootstrap label/div/span pairs
   $('label, strong, b, span, p, div').each((_, el) => {
     if ($(el).children().length > 2) return;
     const raw = $(el).text().replace(/\s+/g, ' ').trim();
@@ -164,10 +164,8 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
     if (val && val.toLowerCase() !== k && !fields[k]) fields[k] = val;
   });
 
-  // 3. Direct ASP.NET lbl* IDs
   const byId = (pat) => $(`[id*="${pat}" i]`).first().text().replace(/^:/, '').replace(/\s+/g, ' ').trim();
 
-  // 4. StudentHome header (.user-profile-link h6)
   let headerName = '';
   if (homeHtml) {
     const $h = cheerio.load(homeHtml);
@@ -182,7 +180,6 @@ function parseProfile(profHtml, fallbackUid, homeHtml = '', homeSubjectHtml = ''
     homeProgram = $s('.div-program').first().text().replace(/\s+/g, ' ').trim();
   }
 
-  // 5. Contact Details table
   const contacts = [];
   $('table').each((_, tbl) => {
     const headerText = $(tbl).find('th').text().toLowerCase();
@@ -252,7 +249,6 @@ function toMinutes(timeStr) {
 
 function parseTimetable(ttHtml) {
   const $ = cheerio.load(ttHtml);
-  // Build Course Code -> Full Title map from Legend table
   const titleMap = {};
   $('table').each((_, tbl) => {
     const ths = $(tbl).find('th').text().toLowerCase();
@@ -308,6 +304,33 @@ function parseTimetable(ttHtml) {
   return slots;
 }
 
+function parseCourses(courseHtml) {
+  const $ = cheerio.load(courseHtml);
+  const courses = [];
+  $('table tr').each((_, tr) => {
+    const tds = $(tr).find('td');
+    if (tds.length >= 4) {
+      const code = $(tds[0]).text().trim();
+      const name = $(tds[1]).text().trim();
+      const section = $(tds[2]).text().trim();
+      const type = $(tds[3]).text().trim();
+      const planCell = tds[4] ? $(tds[4]) : null;
+      const hasPdf = planCell ? /download|pdf/i.test(planCell.text()) : false;
+      const planHref = planCell ? planCell.find('a').attr('href') || null : null;
+      if (!code || !name || /course\s*code/i.test(code)) return;
+      courses.push({
+        code,
+        name,
+        section: section || '—',
+        type: type || 'Theory',
+        hasPdf,
+        planHref: planHref && !planHref.startsWith('javascript') ? new URL(planHref, CUIMS_BASE).toString() : null,
+      });
+    }
+  });
+  return courses;
+}
+
 function parseDatesheet(html) {
   const $ = cheerio.load(html);
   const exams = [];
@@ -329,6 +352,45 @@ function parseDatesheet(html) {
   return exams;
 }
 
+function parseResult(resultHtml) {
+  const $ = cheerio.load(resultHtml);
+  const cgpaText = $('[id*="cgpa" i], span:contains("CGPA")').first().text();
+  const cgpaMatch = cgpaText.match(/(\d+(?:\.\d+)?)/);
+  const cgpa = cgpaMatch ? cgpaMatch[1] : null;
+  const subjects = [];
+  $('table tr').each((_, tr) => {
+    const tds = $(tr).find('td');
+    if (tds.length >= 4) {
+      const code = $(tds[0]).text().trim();
+      const name = $(tds[1]).text().trim();
+      const credits = $(tds[2]).text().trim();
+      const grade = $(tds[3]).text().trim();
+      if (!code || /subject\s*code|course\s*code/i.test(code)) return;
+      subjects.push({ code, name, credits, grade });
+    }
+  });
+  return { cgpa, subjects };
+}
+
+function parseAnnouncementsHtml(rawHtml) {
+  if (!rawHtml || typeof rawHtml !== 'string') return [];
+  const $ = cheerio.load(rawHtml);
+  const items = [];
+  $('li, .announcement-item, .card, tr, p').each((idx, el) => {
+    const text = $(el).text().replace(/\s+/g, ' ').trim();
+    if (text && text.length > 15 && text.length < 400 && items.length < 15) {
+      items.push({
+        id: `ann-${idx}`,
+        category: 'Academics',
+        title: text.slice(0, 90) + (text.length > 90 ? '...' : ''),
+        date: 'CUIMS Notice',
+        body: text,
+      });
+    }
+  });
+  return items;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
     return res.status(405).json({ error: 'Method not allowed' });
@@ -343,27 +405,33 @@ export default async function handler(req, res) {
 
     const attUrl = `${CUIMS_BASE}/frmStudentCourseWiseAttendanceSummary.aspx?type=etgkYfqBdH1fSfc255iYGw==`;
 
-    const [homePage, profPage, attPage, ttPage, dsPage] = await Promise.all([
-      fetchWithJar(`${CUIMS_BASE}/StudentHome.aspx`, { method: 'GET' }, session.cookies),
-      fetchWithJar(`${CUIMS_BASE}/frmStudentProfile.aspx`, { method: 'GET' }, session.cookies),
-      fetchWithJar(attUrl, { method: 'GET' }, session.cookies),
-      fetchWithJar(`${CUIMS_BASE}/frmMyTimeTable.aspx`, { method: 'GET' }, session.cookies),
-      fetchWithJar(`${CUIMS_BASE}/frmStudentDatesheet.aspx`, { method: 'GET' }, session.cookies),
-    ]);
+    const [homePage, profPage, attPage, ttPage, coursePage, dsPage, resPage, pracPage] =
+      await Promise.all([
+        fetchWithJar(`${CUIMS_BASE}/StudentHome.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmStudentProfile.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(attUrl, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmMyTimeTable.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmMyCourse.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmStudentDatesheet.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/result.aspx`, { method: 'GET' }, session.cookies),
+        fetchWithJar(`${CUIMS_BASE}/frmStudentPracticleDateSheet.aspx`, { method: 'GET' }, session.cookies),
+      ]);
 
     const profHtml = await profPage.res.text();
     if (isLoginRedirect(profPage.finalUrl, profHtml)) {
       return res.status(401).json({ error: 'SESSION_EXPIRED' });
     }
 
-    const [homeHtml, attHtml, ttHtml, dsHtml] = await Promise.all([
+    const [homeHtml, attHtml, ttHtml, courseHtml, dsHtml, resHtml, pracHtml] = await Promise.all([
       homePage.res.text(),
       attPage.res.text(),
       ttPage.res.text(),
+      coursePage.res.text(),
       dsPage.res.text(),
+      resPage.res.text(),
+      pracPage.res.text(),
     ]);
 
-    // Call real CUIMS Attendance WebMethod: GetReport
     const { encUid, session: sessCode } = extractAttendanceParams(attHtml);
     let attendance = [];
     let studentId = null;
@@ -379,19 +447,16 @@ export default async function handler(req, res) {
       studentId = attendance.find((a) => a.studentId)?.studentId || null;
     }
 
-    // Fetch Home DisplaySubjectDetails as backup/program name source
-    const homeSubjHtml = await callWebMethod(
-      `${CUIMS_BASE}/StudentHome.aspx/DisplaySubjectDetails`,
-      {},
-      homePage.cookies,
-      homePage.finalUrl
-    );
+    const [homeSubjHtml, annRaw, msgRaw] = await Promise.all([
+      callWebMethod(`${CUIMS_BASE}/StudentHome.aspx/DisplaySubjectDetails`, {}, homePage.cookies, homePage.finalUrl),
+      callWebMethod(`${CUIMS_BASE}/StudentHome.aspx/DisplayAnnouncements`, {}, homePage.cookies, homePage.finalUrl),
+      callWebMethod(`${CUIMS_BASE}/StudentHome.aspx/DisplayStudentMyMessages`, {}, homePage.cookies, homePage.finalUrl),
+    ]);
 
     if (attendance.length === 0 && typeof homeSubjHtml === 'string') {
       attendance = parseAttendanceHtmlFallback(homeSubjHtml);
     }
 
-    // Fetch real Mentor details server-side (bypasses browser CORS!)
     let mentor = null;
     if (studentId) {
       try {
@@ -423,7 +488,12 @@ export default async function handler(req, res) {
     if (mentor) student.mentor = mentor;
 
     const timetable = parseTimetable(ttHtml);
+    const courses = parseCourses(courseHtml);
     const datesheet = parseDatesheet(dsHtml);
+    const practicalDatesheet = parseDatesheet(pracHtml);
+    const results = parseResult(resHtml);
+    const announcements = parseAnnouncementsHtml(annRaw);
+    const messages = parseAnnouncementsHtml(msgRaw);
 
     return res.status(200).json({
       ok: true,
@@ -431,11 +501,17 @@ export default async function handler(req, res) {
       student,
       attendance,
       timetable,
+      courses,
       datesheet,
+      practicalDatesheet,
+      results,
+      announcements,
+      messages,
       meta: {
         hasEncUid: Boolean(encUid),
         attRows: attendance.length,
         ttSlots: timetable.length,
+        courseRows: courses.length,
         dsRows: datesheet.length,
       },
     });

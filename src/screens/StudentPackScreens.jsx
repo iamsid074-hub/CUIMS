@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useStudentData } from '../context/StudentDataContext';
 import {
   BookOpen,
   FileText,
@@ -81,164 +82,217 @@ const COURSES_DATA = [
 ];
 
 export function CoursesScreen() {
-  const [openCode, setOpenCode] = useState('25CSH-276');
+  const { courses: liveCourses, student, isLive } = useStudentData();
+  const [openCode, setOpenCode] = useState(null);
+  const displayCourses = isLive
+    ? liveCourses.map((c) => ({
+        ...c,
+        credits: null,
+        faculty: null,
+        progress: null,
+        units: [],
+      }))
+    : COURSES_DATA;
 
   return (
     <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
       <div style={HERO_STYLE}>
-        <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>ACADEMICS • SEMESTER 4</div>
+        <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>ACADEMICS • {(student.semester || 'CURRENT').toUpperCase()}</div>
         <div className="font-display" style={{ fontSize: 20, fontWeight: 800, marginTop: 4 }}>
           My Courses & Lecture Plan
         </div>
         <div style={{ fontSize: 12, opacity: 0.9, marginTop: 4 }}>
-          B.E. (Hons.) CSE (Cyber Security) • 4 Active Courses
+          {student.program} • {displayCourses.length} Active {displayCourses.length === 1 ? 'Course' : 'Courses'}
         </div>
       </div>
 
-      {COURSES_DATA.map((course) => {
-        const isOpen = openCode === course.code;
-        return (
-          <div key={course.code} style={{ ...CARD_STYLE, padding: 0, overflow: 'hidden' }}>
-            <button
-              type="button"
-              onClick={() => setOpenCode(isOpen ? null : course.code)}
-              style={{
-                width: '100%',
-                padding: 16,
-                background: 'transparent',
-                border: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 12,
-                textAlign: 'left',
-                cursor: 'pointer',
-              }}
-            >
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                  <span
-                    style={{
-                      fontSize: 10.5,
-                      fontWeight: 800,
-                      color: 'var(--accent-text)',
-                      background: 'var(--accent-soft)',
-                      padding: '3px 8px',
-                      borderRadius: 999,
-                    }}
-                  >
-                    {course.code}
-                  </span>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#475569' }}>
-                    {course.section}
-                  </span>
-                  <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>
-                    • {course.type}
-                  </span>
-                </div>
-                <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a', marginTop: 6 }}>
-                  {course.name}
-                </div>
-                <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
-                  {course.faculty} • Syllabus {course.progress}% covered
-                </div>
-              </div>
-              <ChevronDown
-                size={18}
-                color="#64748b"
+      {displayCourses.length === 0 ? (
+        <div style={{ ...CARD_STYLE, textAlign: 'center', padding: 28 }}>
+          <BookOpen size={26} color="var(--accent-text)" style={{ margin: '0 auto 8px' }} />
+          <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
+            No Courses Loaded
+          </div>
+          <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+            Your registered courses from CUIMS will appear here.
+          </p>
+        </div>
+      ) : (
+        displayCourses.map((course) => {
+          const isOpen = openCode === course.code;
+          return (
+            <div key={course.code} style={{ ...CARD_STYLE, padding: 0, overflow: 'hidden' }}>
+              <button
+                type="button"
+                onClick={() => setOpenCode(isOpen ? null : course.code)}
                 style={{
-                  transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                  transition: 'transform 0.22s ease',
-                  flexShrink: 0,
+                  width: '100%',
+                  padding: 16,
+                  background: 'transparent',
+                  border: 'none',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  textAlign: 'left',
+                  cursor: 'pointer',
                 }}
-              />
-            </button>
-
-            {isOpen && (
-              <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--border-subtle)' }}>
-                <div
-                  style={{
-                    height: 6,
-                    borderRadius: 999,
-                    background: '#f1f5f9',
-                    overflow: 'hidden',
-                    margin: '12px 0',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${course.progress}%`,
-                      height: '100%',
-                      background: 'var(--btn-grad)',
-                      borderRadius: 999,
-                    }}
-                  />
-                </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  {course.units.map((unit, idx) => (
-                    <div
-                      key={unit}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 10,
-                        fontSize: 12.5,
-                        color: '#334155',
-                        fontWeight: 600,
-                      }}
-                    >
-                      <CheckCircle2 size={15} color={idx < 3 ? '#16a34a' : '#cbd5e1'} />
-                      <span>
-                        Unit {idx + 1}: {unit}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-                <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>
-                    Lecture Plan ({course.credits} Credits)
-                  </span>
-                  {course.hasPdf ? (
+              >
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                     <span
                       style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 5,
-                        padding: '5px 10px',
-                        borderRadius: 999,
-                        background: 'var(--accent-soft)',
+                        fontSize: 10.5,
+                        fontWeight: 800,
                         color: 'var(--accent-text)',
-                        fontSize: 11.5,
-                        fontWeight: 700,
+                        background: 'var(--accent-soft)',
+                        padding: '3px 8px',
+                        borderRadius: 999,
                       }}
                     >
-                      <Download size={13} /> Download PDF
+                      {course.code}
                     </span>
-                  ) : (
-                    <span style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600 }}>
-                      Not Uploaded Yet
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#475569' }}>
+                      {course.section}
                     </span>
+                    <span style={{ fontSize: 11, fontWeight: 600, color: '#64748b' }}>
+                      • {course.type}
+                    </span>
+                  </div>
+                  <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a', marginTop: 6 }}>
+                    {course.name}
+                  </div>
+                  {(course.faculty || course.progress !== null) && (
+                    <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
+                      {course.faculty} • Syllabus {course.progress}% covered
+                    </div>
                   )}
                 </div>
-              </div>
-            )}
-          </div>
-        );
-      })}
+                <ChevronDown
+                  size={18}
+                  color="#64748b"
+                  style={{
+                    transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform 0.22s ease',
+                    flexShrink: 0,
+                  }}
+                />
+              </button>
+
+              {isOpen && (
+                <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--border-subtle)' }}>
+                  {course.progress !== null && (
+                    <div
+                      style={{
+                        height: 6,
+                        borderRadius: 999,
+                        background: '#f1f5f9',
+                        overflow: 'hidden',
+                        margin: '12px 0',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: `${course.progress}%`,
+                          height: '100%',
+                          background: 'var(--btn-grad)',
+                          borderRadius: 999,
+                        }}
+                      />
+                    </div>
+                  )}
+                  {course.units.length > 0 && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
+                      {course.units.map((unit, idx) => (
+                        <div
+                          key={unit}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 10,
+                            fontSize: 12.5,
+                            color: '#334155',
+                            fontWeight: 600,
+                          }}
+                        >
+                          <CheckCircle2 size={15} color={idx < 3 ? '#16a34a' : '#cbd5e1'} />
+                          <span>
+                            Unit {idx + 1}: {unit}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: '#64748b' }}>
+                      Lecture Plan{course.credits ? ` (${course.credits} Credits)` : ''}
+                    </span>
+                    {course.hasPdf ? (
+                      course.planHref ? (
+                        <a
+                          href={course.planHref}
+                          target="_blank"
+                          rel="noreferrer"
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 5,
+                            padding: '5px 10px',
+                            borderRadius: 999,
+                            background: 'var(--accent-soft)',
+                            color: 'var(--accent-text)',
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          <Download size={13} /> Download PDF
+                        </a>
+                      ) : (
+                        <span
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 5,
+                            padding: '5px 10px',
+                            borderRadius: 999,
+                            background: 'var(--accent-soft)',
+                            color: 'var(--accent-text)',
+                            fontSize: 11.5,
+                            fontWeight: 700,
+                          }}
+                        >
+                          <Download size={13} /> Download PDF
+                        </span>
+                      )
+                    ) : (
+                      <span style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600 }}>
+                        Not Uploaded Yet
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })
+      )}
     </div>
   );
 }
 
 /* 2. RESOURCE LIBRARY */
 export function ResourceLibraryScreen() {
+  const { isLive } = useStudentData();
   const [scope, setScope] = useState('My Resources');
   const [filter, setFilter] = useState('All');
-  const items = [
-    { title: 'OS Unit 1-3 Lecture Notes', subject: '25CSH-276', type: 'Notes', size: '2.4 MB', scope: 'My Resources' },
-    { title: 'Computer Networks Lab Manual', subject: '25CSH-282', type: 'Lab', size: '1.8 MB', scope: 'My Resources' },
-    { title: 'Cybersecurity MST-1 Question Bank', subject: '25CSH-290', type: 'PYQ', size: '940 KB', scope: 'All Resources' },
-    { title: 'Computer Architecture PPT Deck', subject: '25CST-265', type: 'Notes', size: '4.1 MB', scope: 'All Resources' },
-  ];
+  const items = isLive
+    ? []
+    : [
+        { title: 'OS Unit 1-3 Lecture Notes', subject: '25CSH-276', type: 'Notes', size: '2.4 MB', scope: 'My Resources' },
+        { title: 'Computer Networks Lab Manual', subject: '25CSH-282', type: 'Lab', size: '1.8 MB', scope: 'My Resources' },
+        { title: 'Cybersecurity MST-1 Question Bank', subject: '25CSH-290', type: 'PYQ', size: '940 KB', scope: 'All Resources' },
+        { title: 'Computer Architecture PPT Deck', subject: '25CST-265', type: 'Notes', size: '4.1 MB', scope: 'All Resources' },
+      ];
   const visible = items.filter(
     (i) => (scope === 'All Resources' || i.scope === scope) && (filter === 'All' || i.type === filter)
   );
@@ -639,13 +693,14 @@ export function NocDocsScreen() {
 
 /* 7. QUICK PORTAL SCREENS (CU LMS, UNI EMAIL, FACILITATION) */
 export function QuickPortalScreen({ mode }) {
+  const { student } = useStudentData();
   if (mode === 'uni-email') {
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={HERO_STYLE}>
           <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>MY UNIVERSITY EMAIL</div>
           <div className="font-display" style={{ fontSize: 18, fontWeight: 800, marginTop: 4 }}>
-            25adm00001@cuchd.in
+            {String(student.uid || 'student').toLowerCase()}@cuchd.in
           </div>
           <div style={{ fontSize: 12, opacity: 0.9, marginTop: 4 }}>
             Microsoft 365 Student Mailbox • Active

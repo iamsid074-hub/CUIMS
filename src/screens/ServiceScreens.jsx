@@ -1502,6 +1502,7 @@ export function LeaveScreen({ onBack, onRegisterSubBack }) {
 
 /* 4. MESSAGES & ANNOUNCEMENTS */
 export function MessagesScreen({ initialTab = 'messages', onBack }) {
+  const { announcements: liveAnnouncements, messages: liveMessages, isLive } = useStudentData();
   const [tab, setTab] = useState(initialTab);
   const [cat, setCat] = useState('All');
   const [q, setQ] = useState('');
@@ -1676,6 +1677,7 @@ export function EventsScreen({ onBack }) {
 
 /* 8. SRMS & QUERIES */
 export function QueriesScreen({ onBack }) {
+  const { isLive } = useStudentData();
   const [rating, setRating] = useState(0);
   const [saved, setSaved] = useState(false);
   const [issueRegarding, setIssueRegarding] = useState('Academics / Attendance');
@@ -1750,7 +1752,7 @@ export function QueriesScreen({ onBack }) {
           </button>
         </div>
       </div>
-      {!saved && (
+      {!isLive && !saved && (
         <div style={{ background: '#fff', borderRadius: 18, padding: 16, border: '1px solid #fcd34d' }}>
           <div style={{ fontSize: 11, fontWeight: 700, color: '#d97706' }}>SRMS • RATE CLOSED REQUEST (SW-489814)</div>
           <div className="font-display" style={{ fontSize: 14, fontWeight: 700, marginTop: 4 }}>Rate your resolved Hostel ticket</div>
@@ -1769,7 +1771,7 @@ export function QueriesScreen({ onBack }) {
           </button>
         </div>
       )}
-      {QUERIES.map((q) => (
+      {(isLive ? [] : QUERIES).map((q) => (
         <div key={q.id} style={{ background: '#fff', borderRadius: 18, padding: 15, border: '1px solid var(--border-subtle)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
             <span className="tabular font-display" style={{ fontWeight: 700, color: 'var(--accent-text)' }}>{q.id}</span>
@@ -1931,7 +1933,7 @@ export function SettingsScreen({ onBack, onReplayTour, theme = 'crimson', onChan
 
 /* 11. PROFILE / VIRTUAL ID */
 export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
-  const { student: STUDENT } = useStudentData();
+  const { student: STUDENT, isLive } = useStudentData();
   const [showLibraryCard, setShowLibraryCard] = useState(false);
   const [profileTab, setProfileTab] = useState('personal');
   const prevTriggerRef = React.useRef(libraryTrigger);
@@ -2330,7 +2332,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
       {/* Section 2: Qualification */}
       {profileTab === 'qualification' && (
         <div className="anim-tab" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {[
+          {isLive ? (<div style={{ background: '#fff', borderRadius: 20, padding: 22, textAlign: 'center', border: '1px solid var(--border-subtle)', fontSize: 12.5, color: '#64748b' }}>No Qualification Records Found on CUIMS</div>) : [
             { level: 'Class XII (Senior Secondary)', board: 'CBSE Board • 2025', score: '88.4%' },
             { level: 'Class X (Secondary)', board: 'CBSE Board • 2023', score: '91.2%' },
           ].map((q) => (
@@ -2376,7 +2378,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
             Facilities Availed
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 9 }}>
-            {[
+            {isLive ? (<div style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '10px 0', fontSize: 12.5, color: '#64748b' }}>No Facilities Record Found on CUIMS</div>) : [
               { name: 'Central Library', status: 'Active' },
               { name: 'CU Wi-Fi Access', status: 'Active' },
               { name: 'CU LMS SSO', status: 'Active' },

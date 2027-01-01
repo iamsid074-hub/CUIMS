@@ -11,7 +11,13 @@ import {
 import { useStudentData } from '../context/StudentDataContext';
 
 export default function ExaminationScreen({ onRegisterSubBack }) {
-  const { datesheet: DATESHEET_EXAMS, student: STUDENT } = useStudentData();
+  const {
+    datesheet: DATESHEET_EXAMS,
+    practicalDatesheet,
+    results,
+    student: STUDENT,
+    isLive,
+  } = useStudentData();
   const [subView, setSubView] = useState('hub'); // hub | datesheet | result | marks | practical | query | amcat
   const [expandedCode, setExpandedCode] = useState('25CSH-232');
   const [marksSession, setMarksSession] = useState('CurrentSession-26272');
@@ -58,6 +64,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
   ];
 
   if (subView === 'datesheet' || subView === 'practical') {
+    const activeExams = subView === 'practical' && isLive ? practicalDatesheet : DATESHEET_EXAMS;
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
 
@@ -91,7 +98,7 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
             }}
           >
             <div className="tabular font-display" style={{ fontSize: 18, fontWeight: 800 }}>
-              {DATESHEET_EXAMS.length}
+              {activeExams.length}
             </div>
             <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.85)' }}>Exams</div>
           </div>
@@ -99,7 +106,17 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
 
         {/* Exam Accordion Cards */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-          {DATESHEET_EXAMS.map((exam) => {
+          {activeExams.length === 0 ? (
+            <div style={{ background: '#ffffff', borderRadius: 24, padding: 28, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+              <div className="font-display" style={{ fontSize: 15, fontWeight: 800, color: '#0f172a' }}>
+                No Record Found
+              </div>
+              <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>
+                No {subView === 'practical' ? 'practical' : 'theory'} datesheet published for your ID yet.
+              </p>
+            </div>
+          ) : (
+            activeExams.map((exam) => {
             const isOpen = expandedCode === exam.code;
             return (
               <div
@@ -202,7 +219,8 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
                 )}
               </div>
             );
-          })}
+          })
+          )}
         </div>
       </div>
     );
@@ -297,27 +315,39 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
   }
 
   if (subView === 'amcat') {
+    const amcatRows = isLive
+      ? []
+      : [
+          { label: 'Logical Ability', score: '78%ile' },
+          { label: 'Quantitative Aptitude', score: '74%ile' },
+          { label: 'Automata / Coding', score: '82%ile' },
+        ];
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 12 }}>
         <div style={{ background: 'var(--hero-bg)', borderRadius: 22, padding: 18, color: '#fff' }}>
           <div style={{ fontSize: 11, fontWeight: 700, opacity: 0.85 }}>EMPLOYABILITY ASSESSMENT</div>
           <div className="font-display" style={{ fontSize: 19, fontWeight: 800, marginTop: 4 }}>AMCAT & Technical Result</div>
         </div>
-        {[
-          { label: 'Logical Ability', score: '78%ile' },
-          { label: 'Quantitative Aptitude', score: '74%ile' },
-          { label: 'Automata / Coding', score: '82%ile' },
-        ].map((r) => (
-          <div key={r.label} style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{r.label}</span>
-            <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800, color: 'var(--accent-text)' }}>{r.score}</span>
+        {amcatRows.length === 0 ? (
+          <div style={{ background: '#fff', borderRadius: 20, padding: 24, textAlign: 'center', border: '1px solid var(--border-subtle)' }}>
+            <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>No AMCAT Records Found</div>
+            <p style={{ fontSize: 12, color: '#64748b', marginTop: 4 }}>AMCAT scores appear here once published on CUIMS.</p>
           </div>
-        ))}
+        ) : (
+          amcatRows.map((r) => (
+            <div key={r.label} style={{ background: '#fff', borderRadius: 16, padding: '14px 16px', border: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: 13.5, fontWeight: 700, color: '#0f172a' }}>{r.label}</span>
+              <span className="tabular font-display" style={{ fontSize: 14, fontWeight: 800, color: 'var(--accent-text)' }}>{r.score}</span>
+            </div>
+          ))
+        )}
       </div>
     );
   }
 
   if (subView === 'result' || subView === 'marks') {
+    const cgpaDisplay = isLive ? (results?.cgpa || '—') : '8.42';
+    const subjectsCount = isLive ? (results?.subjects?.length || 0) : 64;
     return (
       <div style={{ padding: '6px 18px 24px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         {subView === 'marks' && (
@@ -344,22 +374,30 @@ export default function ExaminationScreen({ onRegisterSubBack }) {
           }}
         >
           <div className="font-display" style={{ fontSize: 17, fontWeight: 800, color: '#0f172a' }}>
-            {subView === 'result' ? 'Result (Regular) — Sem 3' : `Session Marks (${marksSession})`}
+            {subView === 'result' ? `Result (Regular) — ${STUDENT.semester}` : `Session Marks (${marksSession})`}
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
-            <div style={{ padding: 14, borderRadius: 14, background: '#ecfdf5' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#16a34a' }}>CGPA</div>
-              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: '#16a34a' }}>
-                8.42
+          {subView === 'marks' && isLive ? (
+            <p style={{ fontSize: 12.5, color: '#64748b', marginTop: 8 }}>
+              No internal/MST marks uploaded for {marksSession} yet.
+            </p>
+          ) : (
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginTop: 14 }}>
+              <div style={{ padding: 14, borderRadius: 14, background: '#ecfdf5' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: '#16a34a' }}>CGPA</div>
+                <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: '#16a34a' }}>
+                  {cgpaDisplay}
+                </div>
+              </div>
+              <div style={{ padding: 14, borderRadius: 14, background: 'var(--accent-soft)' }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)' }}>
+                  {isLive ? 'SUBJECTS' : 'CREDITS'}
+                </div>
+                <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: 'var(--accent-text)' }}>
+                  {subjectsCount}
+                </div>
               </div>
             </div>
-            <div style={{ padding: 14, borderRadius: 14, background: 'var(--accent-soft)' }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent-text)' }}>CREDITS</div>
-              <div className="tabular font-display" style={{ fontSize: 24, fontWeight: 800, color: 'var(--accent-text)' }}>
-                64
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     );

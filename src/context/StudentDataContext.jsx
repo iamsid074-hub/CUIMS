@@ -4,6 +4,8 @@ import {
   SUBJECTS_ATTENDANCE as MOCK_ATTENDANCE,
   TODAY_CLASSES as MOCK_TIMETABLE,
   DATESHEET_EXAMS as MOCK_DATESHEET,
+  ANNOUNCEMENTS as MOCK_ANNOUNCEMENTS,
+  MESSAGES as MOCK_MESSAGES,
 } from '../data/mockData';
 
 const StudentDataContext = createContext({
@@ -12,7 +14,12 @@ const StudentDataContext = createContext({
   student: MOCK_STUDENT,
   attendance: MOCK_ATTENDANCE,
   timetable: MOCK_TIMETABLE,
+  courses: [],
   datesheet: MOCK_DATESHEET,
+  practicalDatesheet: [],
+  results: { cgpa: null, subjects: [] },
+  announcements: MOCK_ANNOUNCEMENTS,
+  messages: MOCK_MESSAGES,
   loadLiveStudentData: async () => false,
   resetToDemo: () => {},
 });
@@ -23,7 +30,12 @@ export function StudentDataProvider({ children }) {
   const [student, setStudent] = useState(MOCK_STUDENT);
   const [attendance, setAttendance] = useState(MOCK_ATTENDANCE);
   const [timetable, setTimetable] = useState(MOCK_TIMETABLE);
+  const [courses, setCourses] = useState([]);
   const [datesheet, setDatesheet] = useState(MOCK_DATESHEET);
+  const [practicalDatesheet, setPracticalDatesheet] = useState([]);
+  const [results, setResults] = useState({ cgpa: null, subjects: [] });
+  const [announcements, setAnnouncements] = useState(MOCK_ANNOUNCEMENTS);
+  const [messages, setMessages] = useState(MOCK_MESSAGES);
 
   const loadLiveStudentData = useCallback(async () => {
     setLoading(true);
@@ -46,21 +58,20 @@ export function StudentDataProvider({ children }) {
             },
           });
         }
-        if (Array.isArray(data.attendance)) {
-          setAttendance(data.attendance);
-        }
-        if (Array.isArray(data.timetable)) {
-          setTimetable(data.timetable);
-        }
-        if (Array.isArray(data.datesheet)) {
-          setDatesheet(data.datesheet);
-        }
+        setAttendance(Array.isArray(data.attendance) ? data.attendance : []);
+        setTimetable(Array.isArray(data.timetable) ? data.timetable : []);
+        setCourses(Array.isArray(data.courses) ? data.courses : []);
+        setDatesheet(Array.isArray(data.datesheet) ? data.datesheet : []);
+        setPracticalDatesheet(Array.isArray(data.practicalDatesheet) ? data.practicalDatesheet : []);
+        setResults(data.results || { cgpa: null, subjects: [] });
+        setAnnouncements(Array.isArray(data.announcements) ? data.announcements : []);
+        setMessages(Array.isArray(data.messages) ? data.messages : []);
         setIsLive(true);
         setLoading(false);
         return true;
       }
     } catch {
-      // Fallback safely if offline or local Vite without /api
+      // Fallback safely if offline
     }
     setLoading(false);
     return false;
@@ -71,7 +82,12 @@ export function StudentDataProvider({ children }) {
     setStudent(MOCK_STUDENT);
     setAttendance(MOCK_ATTENDANCE);
     setTimetable(MOCK_TIMETABLE);
+    setCourses([]);
     setDatesheet(MOCK_DATESHEET);
+    setPracticalDatesheet([]);
+    setResults({ cgpa: null, subjects: [] });
+    setAnnouncements(MOCK_ANNOUNCEMENTS);
+    setMessages(MOCK_MESSAGES);
   }, []);
 
   return (
@@ -82,7 +98,12 @@ export function StudentDataProvider({ children }) {
         student,
         attendance,
         timetable,
+        courses,
         datesheet,
+        practicalDatesheet,
+        results,
+        announcements,
+        messages,
         loadLiveStudentData,
         resetToDemo,
       }}
