@@ -39,19 +39,20 @@ export function StudentDataProvider({ children }) {
           setStudent({
             ...MOCK_STUDENT,
             ...data.student,
-            mentor: {
-              ...MOCK_STUDENT.mentor,
-              ...(data.student.mentor || {}),
+            mentor: data.student.mentor || {
+              name: 'Mentor Assigned on CUIMS',
+              empId: 'CU',
+              email: 'studentcare@cumail.in',
             },
           });
         }
-        if (Array.isArray(data.attendance) && data.attendance.length > 0) {
+        if (Array.isArray(data.attendance)) {
           setAttendance(data.attendance);
         }
-        if (Array.isArray(data.timetable) && data.timetable.length > 0) {
+        if (Array.isArray(data.timetable)) {
           setTimetable(data.timetable);
         }
-        if (Array.isArray(data.datesheet) && data.datesheet.length > 0) {
+        if (Array.isArray(data.datesheet)) {
           setDatesheet(data.datesheet);
         }
         setIsLive(true);

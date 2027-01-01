@@ -34,8 +34,23 @@ function getAttendanceColor(pct) {
 }
 
 export default function HomeScreen({ onNavigate }) {
-  const { student: STUDENT, attendance: SUBJECTS_ATTENDANCE } = useStudentData();
-  const currentClass = TODAY_CLASSES[0];
+  const { student: STUDENT, attendance: SUBJECTS_ATTENDANCE, timetable, isLive } = useStudentData();
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const todayName = days[new Date().getDay()];
+  const todayLiveClasses = isLive
+    ? timetable.filter((c) => c.day === todayName)
+    : TODAY_CLASSES;
+  const activeClasses = todayLiveClasses.length > 0 ? todayLiveClasses : isLive ? timetable.slice(0, 5) : TODAY_CLASSES;
+  const currentClass = activeClasses[0] || {
+    code: 'CUIMS',
+    name: 'No Classes Scheduled Today',
+    room: 'Campus',
+    faculty: STUDENT.name,
+    time: '09:30 AM - 04:25 PM',
+  };
+  const totalAttended = SUBJECTS_ATTENDANCE.reduce((a, b) => a + (b.attended || 0), 0);
+  const totalDelivered = SUBJECTS_ATTENDANCE.reduce((a, b) => a + (b.total || 0), 0);
+  const overallPct = totalDelivered > 0 ? Math.round((totalAttended / totalDelivered) * 100) : 0;
 
   return (
     <div style={{ padding: '8px 18px 34px', display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -235,7 +250,7 @@ export default function HomeScreen({ onNavigate }) {
           </div>
           <div style={{ fontSize: 12.5, lineHeight: 1.1 }}>
             <span className="tabular font-display" style={{ fontWeight: 800, color: '#0f172a' }}>
-              5 Classes
+              {activeClasses.length} {activeClasses.length === 1 ? 'Class' : 'Classes'}
             </span>{' '}
             <span style={{ fontWeight: 500, color: '#64748b', fontSize: 11.5 }}>today</span>
           </div>
@@ -274,7 +289,7 @@ export default function HomeScreen({ onNavigate }) {
           </div>
           <div style={{ fontSize: 12.5, lineHeight: 1.1 }}>
             <span className="tabular font-display" style={{ fontWeight: 800, color: '#0f172a' }}>
-              82%
+              {overallPct}%
             </span>{' '}
             <span style={{ fontWeight: 500, color: '#64748b', fontSize: 11.5 }}>till today</span>
           </div>

@@ -685,6 +685,7 @@ const TIMELINE_MARKS = [
 ];
 
 export function TimetableScreen({ onBack }) {
+  const { timetable: liveTimetable, isLive } = useStudentData();
   const [selectedDay, setSelectedDay] = useState('30');
   const nowMin = 642; // 10:42 AM
   const isWeekend = selectedDay === '2' || selectedDay === '3';
@@ -2259,14 +2260,14 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
               {[
-                { label: "Father's Name", val: 'Admin Guardian' },
-                { label: 'Mother Name', val: 'Admin Guardian' },
-                { label: 'D.O.B.', val: '01 Jan 2006' },
-                { label: 'Blood Group', val: 'O+' },
-                { label: 'Admission Year', val: '2025' },
-                { label: 'Current Section', val: '25BCY-101' },
-                { label: 'Program Code', val: 'CS230' },
-                { label: 'Student Status', val: 'Active' },
+                { label: "Father's Name", val: STUDENT.fatherName || '—' },
+                { label: 'Mother Name', val: STUDENT.motherName || '—' },
+                { label: 'D.O.B.', val: STUDENT.dob || '—' },
+                { label: 'Blood Group', val: STUDENT.bloodGroup || '—' },
+                { label: 'Admission Year', val: STUDENT.admissionYear || '—' },
+                { label: 'Current Section', val: STUDENT.section || '—' },
+                { label: 'Program Code', val: STUDENT.programCode || '—' },
+                { label: 'Student Status', val: STUDENT.status || 'Active' },
               ].map((item) => (
                 <div key={item.label} style={{ padding: '9px 11px', borderRadius: 13, background: '#f8fafc' }}>
                   <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>{item.label}</div>
@@ -2277,7 +2278,7 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
             <div style={{ marginTop: 10, padding: '9px 11px', borderRadius: 13, background: '#f8fafc' }}>
               <div style={{ fontSize: 10, fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>University & Address</div>
               <div style={{ fontSize: 12, fontWeight: 600, color: '#334155', marginTop: 2 }}>
-                Chandigarh University • CU Campus, Gharuan, Mohali, Punjab 140413
+                {STUDENT.address || 'CU Campus, Gharuan, Mohali, Punjab'}
               </div>
             </div>
           </div>
@@ -2285,8 +2286,8 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>STUDENT MENTOR</div>
-              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', marginTop: 4 }}>Faculty Mentor</div>
-              <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>CSE Cyber Security</div>
+              <div className="font-display" style={{ fontSize: 13.5, fontWeight: 800, color: '#0f172a', marginTop: 4 }}>{STUDENT.mentor?.name || 'Faculty Mentor'}</div>
+              <div style={{ fontSize: 11.5, color: '#64748b', marginTop: 2 }}>{STUDENT.mentor?.email || 'mentor@cumail.in'}</div>
             </div>
             <div style={{ background: '#fff', borderRadius: 18, padding: 14, border: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: 10.5, fontWeight: 700, color: '#64748b' }}>SUSPENSION DETAILS</div>
@@ -2323,11 +2324,11 @@ export function ProfileScreen({ onBack, libraryTrigger = 0 }) {
           <div className="font-display" style={{ fontSize: 14.5, fontWeight: 800, color: '#0f172a' }}>
             Contact Details
           </div>
-          {[
-            { role: 'Student', phone: '+91 98XXX-XXX01', email: '25adm00001@cuchd.in' },
-            { role: 'Father', phone: '+91 98XXX-XXX02', email: 'guardian@cuims.demo' },
-            { role: 'Mother', phone: '+91 98XXX-XXX03', email: 'guardian2@cuims.demo' },
-          ].map((c) => (
+          {(STUDENT.contacts && STUDENT.contacts.length > 0 ? STUDENT.contacts : [
+            { role: 'Student', phone: '—', email: `${STUDENT.uid}@cuchd.in` },
+            { role: 'Father', phone: '—', email: '—' },
+            { role: 'Mother', phone: '—', email: '—' },
+          ]).map((c) => (
             <div key={c.role} style={{ padding: '11px 12px', borderRadius: 14, background: '#f8fafc', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
               <span className="font-display" style={{ fontSize: 13, fontWeight: 800, color: '#0f172a' }}>{c.role}</span>
               <div style={{ textAlign: 'right', fontSize: 11.5, color: '#475569', fontWeight: 600 }}>
