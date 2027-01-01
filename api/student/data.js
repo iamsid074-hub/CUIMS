@@ -54,11 +54,13 @@ function parseAttendance(html) {
   return subjects;
 }
 
-function parseProfile(html, fallbackUid) {
+function parseProfile(html, fallbackUid, homeHtml = '') {
   const $ = cheerio.load(html);
   const fields = {};
-  $('table tr, .row').each((_, el) => {
-    const tds = $(el).find('td');
+
+  // 1. Table key-value pairs
+  $('table tr').each((_, el) => {
+    const tds = $(el).find('td, th');
     if (tds.length >= 2) {
       for (let i = 0; i + 1 < tds.length; i += 2) {
         const k = $(tds[i]).text().replace(/[:*]/g, '').trim();
@@ -68,7 +70,22 @@ function parseProfile(html, fallbackUid) {
     }
   });
 
-  const fullName = fields['name'] || fallbackUid;
+  // 2. Label / Span / Strong grid pairs (common in ASP.NET Bootstrap profiles)
+  $('label, strong, b, .control-label').each((_, el) => {
+    const k = $(el).text().replace(/[:*]/g, '').trim().toLowerCase();
+    if (!k || k.length > 40) return;
+    const nextVal = $(el).next('span, div, p').text().replace(/^:/, '').trim()
+      || $(el).parent().next().text().replace(/^:/, '').trim();
+    if (nextVal && !fields[k]) fields[k] = nextVal;
+  });
+
+  // 3. Direct ASP.NET lbl* IDs
+  const byId = (pat) => $(`[id*="${pat}" i]`).first().text().replace(/^:/, '').trim();
+  const fullName =
+    fields['name'] ||
+    byId('lblStudentName') ||
+    byId('lblName') ||
+    fallbackUid;
   const firstName = fullName.split(/\s+/)[0] || fullName;
   const parts = fullName.split(/\s+/).filter(Boolean);
   const initials =
@@ -80,18 +97,20 @@ function parseProfile(html, fallbackUid) {
     name: firstName,
     fullName,
     initials,
-    uid: fields['uid'] || fallbackUid,
-    semester: fields['current semester'] ? `Semester ${fields['current semester']}` : 'Current Semester',
-    program: fields['program code'] || 'Chandigarh University',
-    fatherName: fields["father's name"] || '—',
-    motherName: fields['mother name'] || '—',
-    dob: fields['d.o.b.'] || '—',
-    bloodGroup: fields['blood group'] || '—',
-    admissionYear: fields['admission year'] || '—',
-    section: fields['current section'] || '—',
-    programCode: fields['program code'] || '—',
-    status: fields['student status'] || 'Active',
-    address: fields['address'] || 'CU Campus, Gharuan, Mohali, Punjab',
+    uid: fields['uid'] || byId('lblUID') || fallbackUid,
+    semester: fields['current semester'] || byId('lblSem')
+      ? `Semester ${fields['current semester'] || byId('lblSem')}`
+      : 'Current Semester',
+    program: fields['program code'] || byId('lblProgram') || 'Chandigarh University',
+    fatherName: fields["father's name"] || byId('lblFather') || '—',
+    motherName: fields['mother name'] || byId('lblMother') || '—',
+    dob: fields['d.o.b.'] || fields['dob'] || byId('lblDOB') || '—',
+    bloodGroup: fields['blood group'] || byId('lblBlood') || '—',
+    admissionYear: fields['admission year'] || byId('lblAdmYear') || '—',
+    section: fields['current section'] || byId('lblSection') || '—',
+    programCode: fields['program code'] || byId('lblProgCode') || '—',
+    status: fields['student status'] || byId('lblStatus') || 'Active',
+    address: fields['address'] || byId('lblAddress') || 'CU Campus, Gharuan, Mohali, Punjab',
   };
 }
 
@@ -179,13 +198,23 @@ export default async function handler(req, res) {
       dsPage.res.text(),
     ]);
 
+    const attendance = parseAttendance(attHtml);
+    const timetable = parseTimetable(ttHtml);
+    const datesheet = parseDatesheet(dsHtml);
+
     return res.status(200).json({
       ok: true,
       live: true,
       student: parseProfile(profHtml, session.uid),
-      attendance: parseAttendance(attHtml),
-      timetable: parseTimetable(ttHtml),
-      datesheet: parseDatesheet(dsHtml),
+      attendance,
+      timetable,
+      datesheet,
+      meta: {
+        profFinalUrl: profPage.finalUrl,
+        attRows: attendance.length,
+        ttSlots: timetable.length,
+        dsRows: datesheet.length,
+      },
     });
   } catch (err) {
     return res.status(502).json({
